@@ -85,7 +85,11 @@ export default class App extends Component {
         
         fetch(SERVER_URL, {
             method: 'post',
-            body: data
+            body: data,
+            headers: {
+                Accept: 'application/json',
+                'Content-Type': 'multipart/form-data',
+            }
         })
         .then(response => {
             this.setState({action: ACTION.RESULTS, results: response });
