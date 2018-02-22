@@ -1,59 +1,148 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- * @flow
- */
-
 import React, { Component } from 'react';
 import {
-  Platform,
-  StyleSheet,
-  Text,
-  View,
-  Alert,
-  Dimensions,
+    Platform,
+    Text,
+    View,
+    Alert,
 } from 'react-native';
-import Camera from 'react-native-camera';
 import { ThemeProvider, Button } from 'react-native-material-ui';
+import Camera from 'react-native-camera';
+import ImagePicker from 'react-native-image-crop-picker';
+import CaptureButton from './CaptureButton';
+import PicturePreview from './PicturePreview';
+import Results from './Results';
 
-var Props = {};
+import STYLES from '../styles/Style'
+import {SERVER_URL, CROP_SIZE} from '../config';
+
+const ACTION = {
+    CAMERA: 1,
+    PICTURE_PREVIEW: 2,
+    LOADING: 3,
+    ERROR: 6,
+    NONE: 42,
+};
+
 export default class App extends Component {
-  render() {
-    return (
-        <ThemeProvider uiTheme={{}}>
-        <Camera
-            style = {styles.camera}
-            ref={(cam) => { this.camera = cam; }}
-            aspect= {Camera.constants.Aspect.fill}>
-            <Button onPress={ () => {Alert.alert("asd");}} text=""  icon="camera" />
-          </Camera>
-        </ThemeProvider>
-    );
-  }
-}
+    constructor() {
+        super();
+        this.state = {
+        action: ACTION.CAMERA,
+        imagePath: '',
+        results: {}
+        };
+    }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    height: Dimensions.get('window').height,
-    width:  Dimensions.get('window').width,
-  },
-  welcome: {
-    fontSize: 20,
-    textAlign: 'center',
-    margin: 10,
-  },
-  instructions: {
-    textAlign: 'center',
-    color: '#333333',
-    marginBottom: 5,
-  },
-  camera: {
-    flex:           1,
-    width:          '100%',
-    justifyContent: 'flex-end',
-    alignItems:     'center',
-},
-});
+    handleError = (error) => {
+        console.log(error);
+        this.setState({ action: ACTION.ERROR });
+    }
+
+    capture = () => {
+        this.camera.capture()
+            .then((data) => {
+                this.setState({ imagePath: data.path, action: ACTION.NONE });
+
+                ImagePicker.openCropper({
+                    path: this.state.imagePath,
+                    width: CROP_SIZE,
+                    height: CROP_SIZE,
+                    cropperToolbarTitle: 'Edit Your Fridge',
+                    showCropGuidelines: false,
+                    freeStyleCropEnabled: true,
+                    hideBottomControls: true,
+                    enableRotationGesture: true,
+                    })
+                    .then((data) => {
+                        console.log("PATH:");
+                        console.log(data.path);
+                        this.setState({
+                            imagePath: data.path,
+                            action: ACTION.PICTURE_PREVIEW,
+                        });
+                    })
+                    .catch(err => {
+                        this.setState({action: ACTION.CAMERA });
+                    });
+
+            })
+            .catch((err) => { this.handleError(err) });
+    }
+
+    cancelSend = () => {
+        this.setState({action: ACTION.CAMERA});
+    }
+
+    doSend = () => {
+        this.setState({action: ACTION.LOADING});
+
+        const data = new FormData();
+        data.append('image', {
+            uri: this.state.imagePath,
+            type: 'image/jpeg',
+            name: 'fridgePhoto'
+        });
+        
+        fetch(SERVER_URL, {
+            method: 'post',
+            body: data
+        })
+        .then(response => {
+            this.setState({action: ACTION.RESULTS, results: response });
+        })
+        .catch((err) => { this.handleError(err) });
+    }
+
+    getComponent = () => {
+        switch (this.state.action) {
+            case ACTION.CAMERA:
+                return (
+                    <Camera
+                        ref={(camera) => { this.camera = camera; }}
+                        style={STYLES.CAMERA_VIEW}
+                        aspect={Camera.constants.Aspect.fill}>
+                        <CaptureButton onClickMethod={this.capture} />
+                    </Camera>
+                    );
+
+            case ACTION.NONE:
+                return (null);
+
+            case ACTION.PICTURE_PREVIEW:
+                return (
+                    <PicturePreview 
+                        path={this.state.imagePath} 
+                        onSendMethod={this.doSend}
+                        onCancelMethod={this.cancelSend}
+                        loading={false}/>
+                );
+            
+            case ACTION.LOADING:
+                return (
+                    <PicturePreview 
+                        path={this.state.imagePath} 
+                        onSendMethod={this.doSend}
+                        onCancelMethod={this.cancelSend} 
+                        loading={true}/>
+                );
+
+            case ACTION.RESULTS:
+                return (
+                    <Results data={this.state.results} />
+                );
+
+            case ACTION.ERROR:
+                return (<Text style={{ color: 'gray' }}>Something went wrong. Please restart the app.</Text>);
+            }
+    }
+
+    render() {
+        return (
+            <ThemeProvider uiTheme={{}}>
+                <View style={STYLES.CONTAINER}>
+                    {this.getComponent()}
+                </View>
+            </ThemeProvider>
+        );
+    }
+}
