@@ -37,6 +37,18 @@
 		832341BD1AAA6AB300B99B32 /* libRCTText.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 832341B51AAA6A8300B99B32 /* libRCTText.a */; };
 		ADBDB9381DFEBF1600ED6528 /* libRCTBlob.a in Frameworks */ = {isa = PBXBuildFile; fileRef = ADBDB9271DFEBF0700ED6528 /* libRCTBlob.a */; };
 		CD44C5D9EB24443DA20D0CC4 /* libRNCamera.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A05D8D1587864A10A73A3047 /* libRNCamera.a */; };
+		720EF35D5D104D9981C4C737 /* libRNVectorIcons.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D31959DECF56488D8659D2C8 /* libRNVectorIcons.a */; };
+		E5DB6A027BDA4598838E4A5A /* Entypo.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9FDFD749F27842C09D616BF2 /* Entypo.ttf */; };
+		A4E0E06C22814A37BEDDA401 /* EvilIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 703E7D81225148C4B55706F2 /* EvilIcons.ttf */; };
+		6BFD0665DAC04163B3D0CF52 /* Feather.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B5DA393C093446888B0323F5 /* Feather.ttf */; };
+		932F9165284C4FF19EC45024 /* FontAwesome.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B9AD1B6348C94D43AD6D415A /* FontAwesome.ttf */; };
+		4E1F7984DF7C4BD596CF29C7 /* Foundation.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9382CEF64B8A4AC4B5BF2FC1 /* Foundation.ttf */; };
+		553F442D9C884ED2BE0699BE /* Ionicons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E3A9E91CE2584E449C8C312C /* Ionicons.ttf */; };
+		758F9FD7D0B4413190C4299B /* MaterialCommunityIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A6A720D2A0D046E1AFE5E0EA /* MaterialCommunityIcons.ttf */; };
+		F91861424B0C407AA366DE59 /* MaterialIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2B063855D74D458BB25F0EB5 /* MaterialIcons.ttf */; };
+		2D38C3D78E5A4DD8A7CF0D7A /* Octicons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8C751ADC057D41D681E5F373 /* Octicons.ttf */; };
+		66498EE567EC41C7AE291117 /* SimpleLineIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 444E57A416A1467E91C36C42 /* SimpleLineIcons.ttf */; };
+		F87F4596E8D942E59A8CEC1C /* Zocial.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A6CD9EEAE76249D59D776CBB /* Zocial.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -288,6 +300,19 @@
 		ADBDB91F1DFEBF0600ED6528 /* RCTBlob.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTBlob.xcodeproj; path = "../node_modules/react-native/Libraries/Blob/RCTBlob.xcodeproj"; sourceTree = "<group>"; };
 		F68B679D937B4134941FB77F /* RNCamera.xcodeproj */ = {isa = PBXFileReference; name = "RNCamera.xcodeproj"; path = "../node_modules/react-native-camera/ios/RNCamera.xcodeproj"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = wrapper.pb-project; explicitFileType = undefined; includeInIndex = 0; };
 		A05D8D1587864A10A73A3047 /* libRNCamera.a */ = {isa = PBXFileReference; name = "libRNCamera.a"; path = "libRNCamera.a"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = archive.ar; explicitFileType = undefined; includeInIndex = 0; };
+		575E913BA66C49BCA19D3F13 /* RNVectorIcons.xcodeproj */ = {isa = PBXFileReference; name = "RNVectorIcons.xcodeproj"; path = "../node_modules/react-native-vector-icons/RNVectorIcons.xcodeproj"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = wrapper.pb-project; explicitFileType = undefined; includeInIndex = 0; };
+		D31959DECF56488D8659D2C8 /* libRNVectorIcons.a */ = {isa = PBXFileReference; name = "libRNVectorIcons.a"; path = "libRNVectorIcons.a"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = archive.ar; explicitFileType = undefined; includeInIndex = 0; };
+		9FDFD749F27842C09D616BF2 /* Entypo.ttf */ = {isa = PBXFileReference; name = "Entypo.ttf"; path = "../node_modules/react-native-vector-icons/Fonts/Entypo.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		703E7D81225148C4B55706F2 /* EvilIcons.ttf */ = {isa = PBXFileReference; name = "EvilIcons.ttf"; path = "../node_modules/react-native-vector-icons/Fonts/EvilIcons.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		B5DA393C093446888B0323F5 /* Feather.ttf */ = {isa = PBXFileReference; name = "Feather.ttf"; path = "../node_modules/react-native-vector-icons/Fonts/Feather.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		B9AD1B6348C94D43AD6D415A /* FontAwesome.ttf */ = {isa = PBXFileReference; name = "FontAwesome.ttf"; path = "../node_modules/react-native-vector-icons/Fonts/FontAwesome.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		9382CEF64B8A4AC4B5BF2FC1 /* Foundation.ttf */ = {isa = PBXFileReference; name = "Foundation.ttf"; path = "../node_modules/react-native-vector-icons/Fonts/Foundation.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		E3A9E91CE2584E449C8C312C /* Ionicons.ttf */ = {isa = PBXFileReference; name = "Ionicons.ttf"; path = "../node_modules/react-native-vector-icons/Fonts/Ionicons.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		A6A720D2A0D046E1AFE5E0EA /* MaterialCommunityIcons.ttf */ = {isa = PBXFileReference; name = "MaterialCommunityIcons.ttf"; path = "../node_modules/react-native-vector-icons/Fonts/MaterialCommunityIcons.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		2B063855D74D458BB25F0EB5 /* MaterialIcons.ttf */ = {isa = PBXFileReference; name = "MaterialIcons.ttf"; path = "../node_modules/react-native-vector-icons/Fonts/MaterialIcons.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		8C751ADC057D41D681E5F373 /* Octicons.ttf */ = {isa = PBXFileReference; name = "Octicons.ttf"; path = "../node_modules/react-native-vector-icons/Fonts/Octicons.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		444E57A416A1467E91C36C42 /* SimpleLineIcons.ttf */ = {isa = PBXFileReference; name = "SimpleLineIcons.ttf"; path = "../node_modules/react-native-vector-icons/Fonts/SimpleLineIcons.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		A6CD9EEAE76249D59D776CBB /* Zocial.ttf */ = {isa = PBXFileReference; name = "Zocial.ttf"; path = "../node_modules/react-native-vector-icons/Fonts/Zocial.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -317,6 +342,7 @@
 				00C302EA1ABCBA2D00DB3ED1 /* libRCTVibration.a in Frameworks */,
 				139FDEF61B0652A700C62182 /* libRCTWebSocket.a in Frameworks */,
 				CD44C5D9EB24443DA20D0CC4 /* libRNCamera.a in Frameworks */,
+				720EF35D5D104D9981C4C737 /* libRNVectorIcons.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -495,6 +521,7 @@
 				00C302DF1ABCB9EE00DB3ED1 /* RCTVibration.xcodeproj */,
 				139FDEE61B06529A00C62182 /* RCTWebSocket.xcodeproj */,
 				F68B679D937B4134941FB77F /* RNCamera.xcodeproj */,
+				575E913BA66C49BCA19D3F13 /* RNVectorIcons.xcodeproj */,
 			);
 			name = Libraries;
 			sourceTree = "<group>";
@@ -516,6 +543,7 @@
 				00E356EF1AD99517003FC87E /* CamCookTests */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
+				F12B4F3D2C9D48E4AB676BE8 /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -541,6 +569,25 @@
 			);
 			name = Products;
 			sourceTree = "<group>";
+		};
+		F12B4F3D2C9D48E4AB676BE8 /* Resources */ = {
+			isa = "PBXGroup";
+			children = (
+				9FDFD749F27842C09D616BF2 /* Entypo.ttf */,
+				703E7D81225148C4B55706F2 /* EvilIcons.ttf */,
+				B5DA393C093446888B0323F5 /* Feather.ttf */,
+				B9AD1B6348C94D43AD6D415A /* FontAwesome.ttf */,
+				9382CEF64B8A4AC4B5BF2FC1 /* Foundation.ttf */,
+				E3A9E91CE2584E449C8C312C /* Ionicons.ttf */,
+				A6A720D2A0D046E1AFE5E0EA /* MaterialCommunityIcons.ttf */,
+				2B063855D74D458BB25F0EB5 /* MaterialIcons.ttf */,
+				8C751ADC057D41D681E5F373 /* Octicons.ttf */,
+				444E57A416A1467E91C36C42 /* SimpleLineIcons.ttf */,
+				A6CD9EEAE76249D59D776CBB /* Zocial.ttf */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+			path = "";
 		};
 /* End PBXGroup section */
 
@@ -932,6 +979,17 @@
 			files = (
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				13B07FBD1A68108700A75B9A /* LaunchScreen.xib in Resources */,
+				E5DB6A027BDA4598838E4A5A /* Entypo.ttf in Resources */,
+				A4E0E06C22814A37BEDDA401 /* EvilIcons.ttf in Resources */,
+				6BFD0665DAC04163B3D0CF52 /* Feather.ttf in Resources */,
+				932F9165284C4FF19EC45024 /* FontAwesome.ttf in Resources */,
+				4E1F7984DF7C4BD596CF29C7 /* Foundation.ttf in Resources */,
+				553F442D9C884ED2BE0699BE /* Ionicons.ttf in Resources */,
+				758F9FD7D0B4413190C4299B /* MaterialCommunityIcons.ttf in Resources */,
+				F91861424B0C407AA366DE59 /* MaterialIcons.ttf in Resources */,
+				2D38C3D78E5A4DD8A7CF0D7A /* Octicons.ttf in Resources */,
+				66498EE567EC41C7AE291117 /* SimpleLineIcons.ttf in Resources */,
+				F87F4596E8D942E59A8CEC1C /* Zocial.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1066,10 +1124,12 @@
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
+					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 				);
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/../node_modules/react-native-camera/ios/**",
+					"$(SRCROOT)/../node_modules/react-native-vector-icons/RNVectorIconsManager",
 				);
 			};
 			name = Debug;
@@ -1091,10 +1151,12 @@
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
+					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 				);
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/../node_modules/react-native-camera/ios/**",
+					"$(SRCROOT)/../node_modules/react-native-vector-icons/RNVectorIconsManager",
 				);
 			};
 			name = Release;
@@ -1117,6 +1179,7 @@
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/../node_modules/react-native-camera/ios/**",
+					"$(SRCROOT)/../node_modules/react-native-vector-icons/RNVectorIconsManager",
 				);
 			};
 			name = Debug;
@@ -1138,6 +1201,7 @@
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/../node_modules/react-native-camera/ios/**",
+					"$(SRCROOT)/../node_modules/react-native-vector-icons/RNVectorIconsManager",
 				);
 			};
 			name = Release;
@@ -1168,10 +1232,12 @@
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
+					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 				);
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/../node_modules/react-native-camera/ios/**",
+					"$(SRCROOT)/../node_modules/react-native-vector-icons/RNVectorIconsManager",
 				);
 			};
 			name = Debug;
@@ -1202,10 +1268,12 @@
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
+					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 				);
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/../node_modules/react-native-camera/ios/**",
+					"$(SRCROOT)/../node_modules/react-native-vector-icons/RNVectorIconsManager",
 				);
 			};
 			name = Release;
@@ -1231,6 +1299,7 @@
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
+					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 				);
 			};
 			name = Debug;
@@ -1255,6 +1324,7 @@
 				TVOS_DEPLOYMENT_TARGET = 10.1;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
+					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 					"\"$(SRCROOT)/$(TARGET_NAME)\"",
 				);
 			};

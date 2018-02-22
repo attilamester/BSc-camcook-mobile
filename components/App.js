@@ -14,19 +14,20 @@ import {
   Dimensions,
 } from 'react-native';
 import Camera from 'react-native-camera';
-
+import { ThemeProvider, Button } from 'react-native-material-ui';
 
 var Props = {};
 export default class App extends Component {
   render() {
-    
     return (
+        <ThemeProvider uiTheme={{}}>
         <Camera
             style = {styles.camera}
             ref={(cam) => { this.camera = cam; }}
             aspect= {Camera.constants.Aspect.fill}>
-
-          </Camera> 
+            <Button onPress={ () => {Alert.alert("asd");}} text=""  icon="camera" />
+          </Camera>
+        </ThemeProvider>
     );
   }
 }
