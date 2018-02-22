@@ -90,7 +90,10 @@ export default class App extends Component {
         .then(response => {
             this.setState({action: ACTION.RESULTS, results: response });
         })
-        .catch((err) => { this.handleError(err) });
+        .catch((err) => {
+            Alert.alert("Something went wrong", "Check yout internet connection and try again.");
+            this.setState({action: ACTION.CAMERA});
+        });
     }
 
     getComponent = () => {

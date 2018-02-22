@@ -23,5 +23,6 @@ export default STYLES = StyleSheet.create({
     BUTTON_CONTAINER: {
         backgroundColor: 'rgba(0,0,0,0.5)',
         flex: 1,
+        height: 60,
     },
 });
