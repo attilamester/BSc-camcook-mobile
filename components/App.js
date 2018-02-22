@@ -22,14 +22,14 @@ var Props = {};
 const ACTION = {
   CAMERA: 1,
   BEFORE_SEND: 2,
-  IDLE: 5,
   ERROR: 6,
+  NONE: 42,
 };
 export default class App extends Component {
   constructor() {
     super();
     this.state = {
-      action: ACTION.ERROR,
+      action: ACTION.CAMERA,
       imagePath: '',
     };
   }
@@ -41,9 +41,9 @@ export default class App extends Component {
 
   capture = () => {
     this.camera.capture()
-      .then((data) => {
-        this.setState({imagePath: data.path});
-
+      .then((data) => {        
+        this.setState({imagePath: data.path, action: ACTION.NONE});
+        this.forceUpdate();
         ImagePicker.openCropper({
           path:   this.state.imagePath,
           width:  224,
@@ -53,32 +53,41 @@ export default class App extends Component {
           freeStyleCropEnabled: true,
           hideBottomControls: true,
           enableRotationGesture: true,
-        }).then((data) => {
+        })
+        .then((data) => {
           this.setState({
             imagePath: data.path,
             action: ACTION.BEFORE_SEND,
           });
         })
-        .catch(err => { this.handleError(err)});
+        .catch(err => {
+          this.setState({action: ACTION.CAMERA});
+        });
+      
       })
-      .catch(err => { this.handleError(err)});
+      .catch((err) => { this.handleError(err)});
   }
 
   getComponent = () => {
     switch (this.state.action) {
-      case ACTION.IDLE:
-        return (<Text>IDLE</Text>);
-
       case ACTION.CAMERA:
         return (
           <Camera
-            style = {styles.cameraView}
             ref={(camera) => { this.camera = camera; }}
+            style = {styles.cameraView}
             aspect= {Camera.constants.Aspect.fill}>
             <CaptureButton onClickMethod={this.capture} />
           </Camera>
         );
       
+      case ACTION.NONE:
+        return (null);
+      
+      case ACTION.BEFORE_SEND:
+        return (
+          <PicturePreview />
+        );
+
       case ACTION.ERROR:
         return (<Text style={{color: 'gray'}}>Something went wrong. Please restart the app.</Text>);
     }
