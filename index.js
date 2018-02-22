@@ -1,4 +1,4 @@
 import { AppRegistry } from 'react-native';
-import App from './App';
+import App from './components/App';
 
-AppRegistry.registerComponent('mobile_client', () => App);
+AppRegistry.registerComponent('CamCook', () => App);

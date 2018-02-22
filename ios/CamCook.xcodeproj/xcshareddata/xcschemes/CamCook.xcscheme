@@ -29,9 +29,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-               BuildableName = "mobile_client.app"
-               BlueprintName = "mobile_client"
-               ReferencedContainer = "container:mobile_client.xcodeproj">
+               BuildableName = "CamCook.app"
+               BlueprintName = "CamCook"
+               ReferencedContainer = "container:CamCook.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -43,9 +43,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "00E356ED1AD99517003FC87E"
-               BuildableName = "mobile_clientTests.xctest"
-               BlueprintName = "mobile_clientTests"
-               ReferencedContainer = "container:mobile_client.xcodeproj">
+               BuildableName = "CamCookTests.xctest"
+               BlueprintName = "CamCookTests"
+               ReferencedContainer = "container:CamCook.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -61,9 +61,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "00E356ED1AD99517003FC87E"
-               BuildableName = "mobile_clientTests.xctest"
-               BlueprintName = "mobile_clientTests"
-               ReferencedContainer = "container:mobile_client.xcodeproj">
+               BuildableName = "CamCookTests.xctest"
+               BlueprintName = "CamCookTests"
+               ReferencedContainer = "container:CamCook.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -71,9 +71,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "mobile_client.app"
-            BlueprintName = "mobile_client"
-            ReferencedContainer = "container:mobile_client.xcodeproj">
+            BuildableName = "CamCook.app"
+            BlueprintName = "CamCook"
+            ReferencedContainer = "container:CamCook.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <AdditionalOptions>
@@ -94,9 +94,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "mobile_client.app"
-            BlueprintName = "mobile_client"
-            ReferencedContainer = "container:mobile_client.xcodeproj">
+            BuildableName = "CamCook.app"
+            BlueprintName = "CamCook"
+            ReferencedContainer = "container:CamCook.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <AdditionalOptions>
@@ -113,9 +113,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "mobile_client.app"
-            BlueprintName = "mobile_client"
-            ReferencedContainer = "container:mobile_client.xcodeproj">
+            BuildableName = "CamCook.app"
+            BlueprintName = "CamCook"
+            ReferencedContainer = "container:CamCook.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

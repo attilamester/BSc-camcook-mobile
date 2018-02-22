@@ -16,11 +16,11 @@
 #define TIMEOUT_SECONDS 600
 #define TEXT_TO_LOOK_FOR @"Welcome to React Native!"
 
-@interface mobile_clientTests : XCTestCase
+@interface CamCookTests : XCTestCase
 
 @end
 
-@implementation mobile_clientTests
+@implementation CamCookTests
 
 - (BOOL)findSubviewInView:(UIView *)view matching:(BOOL(^)(UIView *view))test
 {
