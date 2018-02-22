@@ -1,4 +1,4 @@
-package com.mobile_client;
+package com.camcook;
 
 import com.facebook.react.ReactActivity;
 
@@ -10,6 +10,6 @@ public class MainActivity extends ReactActivity {
      */
     @Override
     protected String getMainComponentName() {
-        return "mobile_client";
+        return "CamCook";
     }
 }
