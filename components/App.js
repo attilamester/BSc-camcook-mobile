@@ -13,7 +13,7 @@ import PicturePreview from './PicturePreview';
 import Results from './Results';
 
 import STYLES from '../styles/Style'
-import {SERVER_URL, CROP_SIZE} from '../config';
+import {SERVER_URL, CROP_SIZE, UPLOAD_IMAGE_NAME} from '../config';
 
 const ACTION = {
     CAMERA: 1,
@@ -77,10 +77,10 @@ export default class App extends Component {
         this.setState({action: ACTION.LOADING});
 
         const data = new FormData();
-        data.append('image', {
+        data.append(UPLOAD_IMAGE_NAME, {
             uri: this.state.imagePath,
             type: 'image/jpeg',
-            name: 'fridgePhoto'
+            name: UPLOAD_IMAGE_NAME
         });
         
         fetch(SERVER_URL, {
