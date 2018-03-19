@@ -106,8 +106,11 @@ export default class App extends Component {
             data = JSON.parse(response["_bodyInit"])
             // console.log(data["recipes"])
             
-
-            this.setState({action: ACTION.RECIPES, recipes: data["recipes"]});
+            this.setState({
+                action: ACTION.RECIPES, 
+                recipes: data["recipes"],
+                base64_segmented_img: data["base64_segmented_img"]
+            });
         })
         .catch((err) => {
             console.log(err)
@@ -153,7 +156,9 @@ export default class App extends Component {
                 return (<Text style={{ color: 'gray' }}>Something went wrong. Please restart the app.</Text>);
             
             case ACTION.RECIPES:
-                return (<RecipeListView recipes={this.state.recipes} />)
+                return (<RecipeListView 
+                            base64_segmented_img={this.state.base64_segmented_img} 
+                            recipes={this.state.recipes} />)
 
             }
     }
