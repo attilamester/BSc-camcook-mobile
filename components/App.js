@@ -10,10 +10,10 @@ import Camera from 'react-native-camera';
 import ImagePicker from 'react-native-image-crop-picker';
 import CaptureButton from './CaptureButton';
 import PicturePreview from './PicturePreview';
-import Results from './Results';
+import RecipeListView from './RecipeListView';
 
 import STYLES from '../styles/Style'
-import {SERVER_URL, CROP_SIZE} from '../config';
+import {SERVER_URL, CROP_SIZE, UPLOAD_IMAGE_NAME} from '../config';
 
 const ACTION = {
     CAMERA: 1,
@@ -21,16 +21,24 @@ const ACTION = {
     LOADING: 3,
     ERROR: 6,
     NONE: 42,
+    RECIPES: 5,
 };
 
 export default class App extends Component {
     constructor() {
         super();
+
         this.state = {
-        action: ACTION.CAMERA,
-        imagePath: '',
-        results: {}
+            action: ACTION.RECIPES,
+            imagePath: '',
+            base64_segmented_img: '',
+            recipes: [],
         };
+        
+    }
+
+    componentDidMount = () => {
+        this.doSend();
     }
 
     handleError = (error) => {
@@ -74,23 +82,38 @@ export default class App extends Component {
     }
 
     doSend = () => {
-        this.setState({action: ACTION.LOADING});
+        this.setState({action: ACTION.NONE});
 
-        const data = new FormData();
-        data.append('image', {
-            uri: this.state.imagePath,
-            type: 'image/jpeg',
-            name: 'fridgePhoto'
-        });
+        // const data = new FormData();
+        // data.append(UPLOAD_IMAGE_NAME, {
+        //     uri: this.state.imagePath,
+        //     type: 'image/jpeg',
+        //     name: UPLOAD_IMAGE_NAME
+        // });
         
         fetch(SERVER_URL, {
             method: 'post',
-            body: data
+            body: "",
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'multipart/form-data',
+            }
         })
         .then(response => {
-            this.setState({action: ACTION.RESULTS, results: response });
+            console.log("=== Response ===")
+            // console.log(response)
+            console.log("================")
+            data = JSON.parse(response["_bodyInit"])
+            // console.log(data["recipes"])
+            
+
+            this.setState({action: ACTION.RECIPES, recipes: data["recipes"]});
         })
-        .catch((err) => { this.handleError(err) });
+        .catch((err) => {
+            console.log(err)
+            Alert.alert("Something went wrong", "Check yout internet connection and try again.");
+            this.setState({action: ACTION.CAMERA});
+        });
     }
 
     getComponent = () => {
@@ -126,13 +149,12 @@ export default class App extends Component {
                         loading={true}/>
                 );
 
-            case ACTION.RESULTS:
-                return (
-                    <Results data={this.state.results} />
-                );
-
             case ACTION.ERROR:
                 return (<Text style={{ color: 'gray' }}>Something went wrong. Please restart the app.</Text>);
+            
+            case ACTION.RECIPES:
+                return (<RecipeListView recipes={this.state.recipes} />)
+
             }
     }
 
