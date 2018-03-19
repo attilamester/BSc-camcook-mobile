@@ -104,7 +104,7 @@ export default class App extends Component {
             // console.log(response)
             console.log("================")
             data = JSON.parse(response["_bodyInit"])
-            console.log(data["recipes"])
+            // console.log(data["recipes"])
             
 
             this.setState({action: ACTION.RECIPES, recipes: data["recipes"]});
