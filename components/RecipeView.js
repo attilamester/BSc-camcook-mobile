@@ -9,15 +9,28 @@ export default class RecipeView extends Component {
         this.state = this.props.data;
     }
 
+    componentDidMount = () => {
+        // this.setState({error: 'could not load img'});
+    }
+
     render () {
         return (
             <View style={STYLES.CONTAINER}>
                 <Image
-                    style={{}}
-                    source={{uri: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADMAAAAzCAYAAAA6oTAqAAAAEXRFWHRTb2Z0d2FyZQBwbmdjcnVzaEB1SfMAAABQSURBVGje7dSxCQBACARB+2/ab8BEeQNhFi6WSYzYLYudDQYGBgYGBgYGBgYGBgYGBgZmcvDqYGBgmhivGQYGBgYGBgYGBgYGBgYGBgbmQw+P/eMrC5UTVAAAAABJRU5ErkJggg=='}}
+                    // resizeMethod="resize"
+                    onError={(er) => { console.log("Edd:");console.log(er); console.log("END"); }}
+                    style={{
+                        flex: 1,
+                        alignSelf: 'stretch'
+                    }}
+                    source={{uri: 
+                        this.state["img_src"]
+                    }}
                 />
+                
                 <Text style={{flex:1}}>
                     {this.state["title"]}
+                    {this.state["img_src"]}
                 </Text>
             </View>
         );

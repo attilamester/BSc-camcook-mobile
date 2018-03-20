@@ -21,8 +21,27 @@ export default STYLES = StyleSheet.create({
         width:  Dimensions.get('window').width,
     },
     BUTTON_CONTAINER: {
-        backgroundColor: 'rgba(0,0,0,0.5)',
+        backgroundColor: 'rgba(0, 0, 0, 0.5)',
         flex: 1,
         height: 60,
     },
+
+    // =================================
+    PREVIEW_BOTTOM_TEXT_CONTAINER: {
+        flex: 1,
+        flexGrow: 1,
+        height: '100%',
+        position: 'absolute',
+        bottom: 0,
+        left: 0,
+        right: 0,
+        backgroundColor: 'rgba(0, 0, 0, 0.5)',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    PREVIEW_BOTTOM_TEXT: {
+        color: 'white',
+        fontWeight: 'bold',
+        fontSize: 15
+    }
 });
