@@ -10,7 +10,7 @@ import Camera from 'react-native-camera';
 import ImagePicker from 'react-native-image-crop-picker';
 import CaptureButton from './CaptureButton';
 import PicturePreview from './PicturePreview';
-import RecipeListView from './RecipeListView';
+import ResultView from './ResultView';
 
 import STYLES from '../styles/Style'
 import {SERVER_URL, CROP_SIZE, UPLOAD_IMAGE_NAME} from '../config';
@@ -21,7 +21,7 @@ const ACTION = {
     LOADING: 3,
     ERROR: 6,
     NONE: 42,
-    RECIPES: 5,
+    RESULT_ARRIVED: 5,
 };
 
 export default class App extends Component {
@@ -107,7 +107,7 @@ export default class App extends Component {
             // console.log(data["recipes"])
             
             this.setState({
-                action: ACTION.RECIPES, 
+                action: ACTION.RESULT_ARRIVED, 
                 recipes: data["recipes"],
                 base64_segmented_img: data["base64_segmented_img"]
             });
@@ -155,8 +155,8 @@ export default class App extends Component {
             case ACTION.ERROR:
                 return (<Text style={{ color: 'gray' }}>Something went wrong. Please restart the app.</Text>);
             
-            case ACTION.RECIPES:
-                return (<RecipeListView 
+            case ACTION.RESULT_ARRIVED:
+                return (<ResultView
                             base64_segmented_img={this.state.base64_segmented_img} 
                             recipes={this.state.recipes} />)
 

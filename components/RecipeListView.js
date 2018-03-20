@@ -7,39 +7,26 @@ import RecipeView from './RecipeView';
 export default class RecipeListView extends Component {
     constructor(props) {
         super(props);
-        
+        console.log(this.props.recipes.length);
         // Need to add key attr. to each object - required by FlatList
         this.state = {
-            'base64_segmented_img': this.props.base64_segmented_img,
             'recipes': this.props.recipes.map(
                 (recipe) => { recipe["key"] = recipe["title"]; return recipe; }
-        )};
-        console.log(this.state.base64_segmented_img);
+            )
+        };
+        console.log(this.state);
     }
     render () {
         return (
-            // <FlatList
-            //     data={this.state.recipes}
-            //     pagingEnabled={true}
-            //     horizontal={true}
-            //     showsHorizontalScrollIndicator={false}
-            //     renderItem={
-            //         ({item}) => (<RecipeView data={item} />)}
-            // />
-            <Image style={{
-                // width: 100, 
-                // height: 100, 
-                // resizeMode: Image.resizeMode.contain, 
-                // borderWidth: 1, 
-                // borderColor: 'red'
-                flex: 1,
-                alignSelf: 'stretch'
-                }} 
-                source={{uri: 'data:image/png;base64,' + this.state.base64_segmented_img}}/>
-            // This works
-            // <Image source={{uri: 'https://facebook.github.io/react/logo-og.png'}}
-            //      style={{flex: 1,
-            //         alignSelf: 'stretch'}} />
+            <FlatList
+                listKey='1.2'
+                contentContainerStyle={{ flexGrow: 1}}
+                data={this.state.recipes}
+                // pagingEnabled={true}
+                // horizontal={false}
+                renderItem={
+                    ({item}) => (<RecipeView data={item} />)}
+            />
         );
     };
 }
