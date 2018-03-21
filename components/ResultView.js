@@ -38,8 +38,8 @@ export default class ResultView extends Component {
     render () {
         return (
             <FlatList
-                removeClippedSubviews={true} 
-                scrollEventThrottle={16}
+                removeClippedSubviews={false} 
+                scrollEventThrottle={0}
                 data={this.state.pages}
                 pagingEnabled={true}
                 horizontal={true}

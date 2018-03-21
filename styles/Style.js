@@ -43,5 +43,43 @@ export default STYLES = StyleSheet.create({
         color: 'white',
         fontWeight: 'bold',
         fontSize: 15
+    },
+
+    // =================================
+    RECIPE_HEAD: {
+        flex: 1,
+        alignSelf: 'stretch'
+    },
+    RECIPE_BODY: {
+        flex: 2,
+        width:'100%',
+        justifyContent: 'flex-start',
+        alignItems: 'flex-start',
+    },
+   
+    RECIPE_TITLE: {
+        position: 'absolute',
+        bottom: 0,
+        paddingBottom: 5,
+        paddingLeft: 10,
+
+        color: 'white',
+        textShadowOffset: {width: 1, height: 1},
+        textShadowColor: 'black',
+        textShadowRadius: 2,
+
+        fontWeight: 'bold',
+        fontFamily: 'serif',
+        fontSize: 30,     
+    },
+
+    RECIPE_INGREDIENTS_CONTAINER: {
+        paddingLeft: 10,
+        paddingTop: 20,
+    },
+    RECIPE_INGREDIENTS_TITLE: {
+        fontFamily: 'serif',
+        color: 'black',
+        fontSize: 20,
     }
 });

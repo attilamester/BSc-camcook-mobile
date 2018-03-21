@@ -15,6 +15,8 @@ import ResultView from './ResultView';
 import STYLES from '../styles/Style'
 import {SERVER_URL, CROP_SIZE, UPLOAD_IMAGE_NAME} from '../config';
 
+import DEFAULT_RECIPES from './default_recipes.json';
+
 const ACTION = {
     CAMERA: 1,
     PICTURE_PREVIEW: 2,
@@ -29,7 +31,7 @@ export default class App extends Component {
         super();
 
         this.state = {
-            action: ACTION.RECIPES,
+            action: ACTION.NONE,
             imagePath: '',
             base64_segmented_img: '',
             recipes: [],
@@ -38,7 +40,12 @@ export default class App extends Component {
     }
 
     componentDidMount = () => {
-        this.doSend();
+        // this.doSend();
+        this.setState({
+            base64_segmented_img: DEFAULT_RECIPES["base64_segmented_img"],
+            recipes: DEFAULT_RECIPES["recipes"],
+            action: ACTION.RESULT_ARRIVED
+        })
     }
 
     handleError = (error) => {
@@ -84,7 +91,7 @@ export default class App extends Component {
     doSend = () => {
         this.setState({action: ACTION.NONE});
 
-        // const data = new FormData();
+        const data = new FormData();
         // data.append(UPLOAD_IMAGE_NAME, {
         //     uri: this.state.imagePath,
         //     type: 'image/jpeg',
@@ -103,7 +110,7 @@ export default class App extends Component {
             console.log("=== Response ===")
             // console.log(response)
             console.log("================")
-            data = JSON.parse(response["_bodyInit"])
+            // data = JSON.parse(response["_bodyInit"])
             // console.log(data["recipes"])
             
             this.setState({
