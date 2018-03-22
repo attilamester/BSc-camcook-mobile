@@ -74,12 +74,35 @@ export default STYLES = StyleSheet.create({
     },
 
     RECIPE_INGREDIENTS_CONTAINER: {
-        paddingLeft: 10,
-        paddingTop: 20,
+        flex: 1,
+        flexDirection: 'row',
+        padding: 10,        
+    },
+    RECIPE_INGREDIENTS_ALL_CONTAINER: {
+      flex: 1  
+    },
+    RECIPE_INGREDIENTS_MISSING_CONTAINER: {
+        flex: 1,
     },
     RECIPE_INGREDIENTS_TITLE: {
         fontFamily: 'serif',
         color: 'black',
         fontSize: 20,
+    },
+
+    RECIPE_STEPS_CONTAINER: {
+        flex: 2,
+        padding: 10,
+    },
+
+    RECIPE_STEPS_TITLE: {
+        fontFamily: 'serif',
+        color: 'black',
+        fontSize: 20,
+    },
+    // =================================
+    // Classes for Text components
+    BLACK: {
+        color: 'black',
     }
 });
