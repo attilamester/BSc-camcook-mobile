@@ -23,7 +23,7 @@ export default class RecipeView extends Component {
     componentDidMount = () => {
     }
 
-    renderIngredient = ({item}) => (<Text style={STYLES.BLACK}>{`\u2022 ${item.text}`}</Text>)
+    renderRecipeListItem = ({item}) => (<Text style={[STYLES.BLACK, STYLES.RECIPE_LIST_ITEM]}>{`\u2022 ${item.text}`}</Text>)
 
     render () {
         return (
@@ -40,6 +40,8 @@ export default class RecipeView extends Component {
                     </Text>
                 </ImageBackground>
 
+                <View style={STYLES.RECIPE_SEPARATOR}></View>
+
                 <View style={STYLES.RECIPE_BODY}>
 
                     <View style={STYLES.RECIPE_INGREDIENTS_CONTAINER}>
@@ -49,7 +51,7 @@ export default class RecipeView extends Component {
                             </Text>
                             <FlatList
                                 data={this.state['ingredients_all']}
-                                renderItem={this.renderIngredient}
+                                renderItem={this.renderRecipeListItem}
                             />
                         </View>
                         {
@@ -62,25 +64,35 @@ export default class RecipeView extends Component {
                                     </Text>
                                     <FlatList
                                         data={this.state['ingredients_missing']}
-                                        renderItem={this.renderIngredient}
+                                        renderItem={this.renderRecipeListItem}
                                     />
                                 </View>
                             ) : (null)
                         }
                     </View>
 
+                    <View style={STYLES.RECIPE_SEPARATOR}></View>
+                    
                     <View style={STYLES.RECIPE_STEPS_CONTAINER}>
+                        <ScrollView 
+                            style={{flex: 1}}
+                        >
+                        {/* style={{height: WINDOW_HEIGHT * 0.444}} */}
+                        
                         <Text style={STYLES.RECIPE_STEPS_TITLE}>
                             Steps:
                         </Text>
                         {/* ScrollView hack: need to set height absolutely.
                         This 0.444 comes from flex calculation: 0.66 * 0.66, parent items flex properties. */}
-                        <ScrollView style={{flex: 1}}>
+                        
                         <FlatList
-                            style={{height: WINDOW_HEIGHT * 0.444}}
+                            style={{flex: 1}}
+                            scrollEnabled={false}
                             data={this.state['steps']}
-                            renderItem={this.renderIngredient}
+                            renderItem={this.renderRecipeListItem}
                         />
+                        
+                        
                         </ScrollView>
                     </View>                
                 </View>                

@@ -16,10 +16,10 @@ export default class ResultView extends Component {
 
         // Need to add key attr. to each object - required by FlatList
         pages = [
-            {
-                'key': preview_page_id,
-                'base64_segmented_img': this.props.base64_segmented_img
-            }
+            // {
+            //     'key': preview_page_id,
+            //     'base64_segmented_img': this.props.base64_segmented_img
+            // }
         ];
         pages = pages.concat(this.props.recipes.map(
             (recipe) => { recipe["key"] = recipe["title"]; return recipe; })

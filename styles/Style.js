@@ -48,7 +48,9 @@ export default STYLES = StyleSheet.create({
     // =================================
     RECIPE_HEAD: {
         flex: 1,
-        alignSelf: 'stretch'
+        alignSelf: 'stretch',
+        borderBottomWidth:1,
+        borderBottomColor: 'rgb(230,230,230)',
     },
     RECIPE_BODY: {
         flex: 2,
@@ -57,6 +59,12 @@ export default STYLES = StyleSheet.create({
         alignItems: 'flex-start',
     },
    
+    RECIPE_SEPARATOR: {
+        width: '100%',
+        height: 10,
+        backgroundColor: 'rgb(220, 220, 220)',
+    },
+
     RECIPE_TITLE: {
         position: 'absolute',
         bottom: 0,
@@ -89,10 +97,14 @@ export default STYLES = StyleSheet.create({
         color: 'black',
         fontSize: 20,
     },
+    RECIPE_LIST_ITEM: {
+        fontSize: 18,
+    },
+
 
     RECIPE_STEPS_CONTAINER: {
-        flex: 2,
-        padding: 10,
+        flex: 3,
+        paddingHorizontal: 10,
     },
 
     RECIPE_STEPS_TITLE: {
