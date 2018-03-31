@@ -36,6 +36,7 @@ export default class ResultView extends Component {
             <RecipeView          data={item}/>)
 
     render () {
+        console.log("== Rendering ResultView ==");
         return (
             <FlatList
                 removeClippedSubviews={false} 

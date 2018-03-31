@@ -47,13 +47,27 @@ export default STYLES = StyleSheet.create({
 
     // =================================
     RECIPE_HEAD: {
-        flex: 1,
-        alignSelf: 'stretch',
-        borderBottomWidth:1,
-        borderBottomColor: 'rgb(230,230,230)',
+        // flex: 1,
+        // alignSelf: 'stretch',
+        // borderBottomWidth:1,
+        // borderBottomColor: 'rgb(230,230,230)',
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        // backgroundColor: 'cyan',
+        overflow: 'hidden',
+    },
+    RECIPE_HEAD_IMAGE: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        width: null,
+        resizeMode: 'cover',
     },
     RECIPE_BODY: {
-        flex: 2,
+        flex: 1,
         width:'100%',
         justifyContent: 'flex-start',
         alignItems: 'flex-start',
@@ -67,6 +81,7 @@ export default STYLES = StyleSheet.create({
 
     RECIPE_TITLE: {
         position: 'absolute',
+        left: 0,
         bottom: 0,
         paddingBottom: 5,
         paddingLeft: 10,
@@ -82,7 +97,7 @@ export default STYLES = StyleSheet.create({
     },
 
     RECIPE_INGREDIENTS_CONTAINER: {
-        flex: 1,
+        // flex: 1,
         flexDirection: 'row',
         padding: 10,        
     },
