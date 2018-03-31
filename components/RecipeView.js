@@ -26,12 +26,15 @@ export default class RecipeView extends Component {
         this.state = {
             'ingredients_all':      this.props.data['ingredients_all']    .map(ingr => ({key: ingr, text: ingr})),
             'ingredients_missing':  this.props.data['ingredients_missing'].map(ingr => ({key: ingr, text: ingr})),
-            'title':                this.props.data['title'] + " random string to longify it bababa more random text to support",
-            'title_no_of_lines':    5,
+            'title':                this.props.data['title'],
             'img_src':              this.props.data['img_src'],
             'steps':                this.props.data['steps']              .map(step => ({key: step, text: step})),
             'scrollVertical':       new Animated.Value(0),
+            'title_no_of_lines_anim':new Animated.Value(4)
         };
+        this.state["scrollVertical"].addListener((e) => {
+            this.updateTitleNoOfLines(e.value);
+        })
         // console.log('=== Rendering Recipe ===');
         // console.log(this.state);
     }
@@ -47,7 +50,7 @@ export default class RecipeView extends Component {
 
     renderRecipeListItem = ({item}, icon_name, icon_color, icon_size) => {
         return (
-        <View style={{flex: 1, flexDirection: 'row', justifyContent:'flex-start', alignItems: 'center', paddingRight: LIST_ICON_SIZE}}>
+        <View style={{flex: 1, flexDirection: 'row', justifyContent:'flex-start', alignItems: 'flex-start', paddingRight: LIST_ICON_SIZE}}>
             <Icon name={icon_name} size={icon_size} color={icon_color} fontWeight={'bold'}/>
             <Text style={[STYLES.BLACK, STYLES.RECIPE_LIST_ITEM]}>            
                 {item.text}
@@ -56,32 +59,19 @@ export default class RecipeView extends Component {
         )
     }
 
-    scrollEventWrapper = (e) => {
-        console.log(e.nativeEvent.contentOffset.y);
-        if (e.nativeEvent.contentOffset.y >= 120) {
-            if (this.state["title_no_of_lines"] != 1) {
-                this.setState({
-                    title_no_of_lines: 1
-                });
-            }
-        } else if (e.nativeEvent.contentOffset.y >= 70)  {
-            if (this.state["title_no_of_lines"] != 2) {
-                this.setState({
-                    title_no_of_lines: 2
-                });
-            }
-        } else if (e.nativeEvent.contentOffset.y >= 30)  {
-            if (this.state["title_no_of_lines"] != 3) {
-                this.setState({
-                    title_no_of_lines: 3
-                });
-            }
-        } else if (this.state["title_no_of_lines"] != 4) {
-            this.setState({
-                title_no_of_lines: 4
-            });
+    updateTitleNoOfLines = (offsetY) => {
+        if (offsetY >= 120) {
+            this.state["title_no_of_lines_anim"].setValue(1);
+        } else if (offsetY >= 70)  {
+            this.state["title_no_of_lines_anim"].setValue(2);
+        } else if (offsetY >= 30)  {
+            this.state["title_no_of_lines_anim"].setValue(3);
+        } else {
+            this.state["title_no_of_lines_anim"].setValue(4);
         }
+    }
 
+    scrollEventWrapper = (e) => {
         Animated.event(
             [
               {nativeEvent: {contentOffset: {y: this.state["scrollVertical"]}}}
@@ -136,7 +126,7 @@ export default class RecipeView extends Component {
                     ]}
                     // allowFontScaling={true}
                     // adjustFontSizeToFit={true}
-                    numberOfLines={this.state["title_no_of_lines"]}
+                    numberOfLines={this.state["title_no_of_lines_anim"]}
                 >
                     {this.state['title']}
                 </Animated.Text>
