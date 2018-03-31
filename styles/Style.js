@@ -87,7 +87,7 @@ export default STYLES = StyleSheet.create({
         padding: 10,        
     },
     RECIPE_INGREDIENTS_ALL_CONTAINER: {
-      flex: 1  
+        flex: 1  
     },
     RECIPE_INGREDIENTS_MISSING_CONTAINER: {
         flex: 1,
@@ -104,7 +104,8 @@ export default STYLES = StyleSheet.create({
 
     RECIPE_STEPS_CONTAINER: {
         flex: 3,
-        paddingHorizontal: 10,
+        padding: 10,
+        paddingBottom: 30,
     },
 
     RECIPE_STEPS_TITLE: {

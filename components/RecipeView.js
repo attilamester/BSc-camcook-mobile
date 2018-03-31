@@ -40,8 +40,6 @@ export default class RecipeView extends Component {
                     </Text>
                 </ImageBackground>
 
-                <View style={STYLES.RECIPE_SEPARATOR}></View>
-
                 <View style={STYLES.RECIPE_BODY}>
 
                     <View style={STYLES.RECIPE_INGREDIENTS_CONTAINER}>
@@ -50,6 +48,7 @@ export default class RecipeView extends Component {
                                 Ingredients:
                             </Text>
                             <FlatList
+                                showsVerticalScrollIndicator={true}
                                 data={this.state['ingredients_all']}
                                 renderItem={this.renderRecipeListItem}
                             />
@@ -73,27 +72,15 @@ export default class RecipeView extends Component {
 
                     <View style={STYLES.RECIPE_SEPARATOR}></View>
                     
-                    <View style={STYLES.RECIPE_STEPS_CONTAINER}>
-                        <ScrollView 
-                            style={{flex: 1}}
-                        >
-                        {/* style={{height: WINDOW_HEIGHT * 0.444}} */}
-                        
+                    <View style={STYLES.RECIPE_STEPS_CONTAINER}>                       
                         <Text style={STYLES.RECIPE_STEPS_TITLE}>
                             Steps:
                         </Text>
-                        {/* ScrollView hack: need to set height absolutely.
-                        This 0.444 comes from flex calculation: 0.66 * 0.66, parent items flex properties. */}
-                        
                         <FlatList
-                            style={{flex: 1}}
-                            scrollEnabled={false}
+                            showsVerticalScrollIndicator={true}
                             data={this.state['steps']}
                             renderItem={this.renderRecipeListItem}
                         />
-                        
-                        
-                        </ScrollView>
                     </View>                
                 </View>                
             </View>
