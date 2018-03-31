@@ -11,9 +11,13 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import STYLES from '../styles/Style'
 
 const WINDOW_HEIGHT = Dimensions.get('window').height;
-const LIST_ITEM_SIZE = 30;
-const LIST_ITEM_COLOR = "rgb(100, 100, 100)";
+const LIST_ICON_SIZE = 30;
+const LIST_ICON_COLOR = "rgb(100, 100, 100)";
 const MAGIC_RED_COLOR = "rgb(90,5,5)";
+
+const HEADER_MAX_HEIGHT = Math.floor(WINDOW_HEIGHT * 30 / 100);
+const HEADER_MIN_HEIGHT = 60;
+const HEADER_SCROLL_DISTANCE = HEADER_MAX_HEIGHT - HEADER_MIN_HEIGHT;
 
 export default class RecipeView extends Component {
     constructor(props) {
@@ -22,7 +26,8 @@ export default class RecipeView extends Component {
         this.state = {
             'ingredients_all':      this.props.data['ingredients_all']    .map(ingr => ({key: ingr, text: ingr})),
             'ingredients_missing':  this.props.data['ingredients_missing'].map(ingr => ({key: ingr, text: ingr})),
-            'title':                this.props.data['title'],
+            'title':                this.props.data['title'] + " random string to longify it bababa more random text to support",
+            'title_no_of_lines':    5,
             'img_src':              this.props.data['img_src'],
             'steps':                this.props.data['steps']              .map(step => ({key: step, text: step})),
             'scrollVertical':       new Animated.Value(0),
@@ -34,21 +39,54 @@ export default class RecipeView extends Component {
     componentDidMount = () => {
     }
 
-    renderRecipeListItem_all = ({item}) => this.renderRecipeListItem({item}, 'add-circle-outline', MAGIC_RED_COLOR, LIST_ITEM_SIZE)
+    renderRecipeListItem_all = ({item}) => this.renderRecipeListItem({item}, 'add-circle-outline', MAGIC_RED_COLOR, LIST_ICON_SIZE)
 
-    renderRecipeListItem_missing = ({item}) => this.renderRecipeListItem({item}, 'clear', 'red', LIST_ITEM_SIZE)
+    renderRecipeListItem_missing = ({item}) => this.renderRecipeListItem({item}, 'clear', 'red', LIST_ICON_SIZE)
 
-    renderRecipeListItem_steps = ({item}) => this.renderRecipeListItem({item}, 'chevron-right', MAGIC_RED_COLOR, LIST_ITEM_SIZE)
+    renderRecipeListItem_steps = ({item}) => this.renderRecipeListItem({item}, 'chevron-right', MAGIC_RED_COLOR, LIST_ICON_SIZE)
 
     renderRecipeListItem = ({item}, icon_name, icon_color, icon_size) => {
         return (
-        <View style={{flex: 1, flexDirection: 'row', justifyContent:'flex-start', alignItems: 'center', paddingRight: LIST_ITEM_SIZE}}>
+        <View style={{flex: 1, flexDirection: 'row', justifyContent:'flex-start', alignItems: 'center', paddingRight: LIST_ICON_SIZE}}>
             <Icon name={icon_name} size={icon_size} color={icon_color} fontWeight={'bold'}/>
             <Text style={[STYLES.BLACK, STYLES.RECIPE_LIST_ITEM]}>            
                 {item.text}
             </Text>
         </View>
         )
+    }
+
+    scrollEventWrapper = (e) => {
+        console.log(e.nativeEvent.contentOffset.y);
+        if (e.nativeEvent.contentOffset.y >= 120) {
+            if (this.state["title_no_of_lines"] != 1) {
+                this.setState({
+                    title_no_of_lines: 1
+                });
+            }
+        } else if (e.nativeEvent.contentOffset.y >= 70)  {
+            if (this.state["title_no_of_lines"] != 2) {
+                this.setState({
+                    title_no_of_lines: 2
+                });
+            }
+        } else if (e.nativeEvent.contentOffset.y >= 30)  {
+            if (this.state["title_no_of_lines"] != 3) {
+                this.setState({
+                    title_no_of_lines: 3
+                });
+            }
+        } else if (this.state["title_no_of_lines"] != 4) {
+            this.setState({
+                title_no_of_lines: 4
+            });
+        }
+
+        Animated.event(
+            [
+              {nativeEvent: {contentOffset: {y: this.state["scrollVertical"]}}}
+            ],
+        )(e)
     }
 
     renderRecipeParallaxHeader = (
@@ -84,18 +122,22 @@ export default class RecipeView extends Component {
                 }} />
             <Animated.View style={{
                 position: 'absolute', top:0, bottom:0, left:0, right:0, 
-                height: header_height, 
-                // backgroundColor: 'rgb(164, 40, 42)', 
+                height: header_height,                 
                 backgroundColor: MAGIC_RED_COLOR, 
                 opacity: header_red_overlay_opacity}} />
             <Animated.View style={{flex: 1}}>
                 <Animated.Text style={[
-                    STYLES.RECIPE_TITLE, 
-                    {
-                        fontSize: header_title_size,
-                        paddingBottom: header_title_padding_bottom
-                    }
-                ]}>
+                        STYLES.RECIPE_TITLE, 
+                        {
+                            fontSize: header_title_size,
+                            paddingBottom: header_title_padding_bottom,
+                            paddingRight: 10
+                        }
+                    ]}
+                    // allowFontScaling={true}
+                    // adjustFontSizeToFit={true}
+                    numberOfLines={this.state["title_no_of_lines"]}
+                >
                     {this.state['title']}
                 </Animated.Text>
             </Animated.View>
@@ -149,12 +191,8 @@ export default class RecipeView extends Component {
         </View>
         );
     }
-
-    render () {
-        const HEADER_MAX_HEIGHT = WINDOW_HEIGHT * 30 / 100;
-        const HEADER_MIN_HEIGHT = 60;
-        const HEADER_SCROLL_DISTANCE = HEADER_MAX_HEIGHT - HEADER_MIN_HEIGHT;
-        
+    
+    render () {        
         const HEADER_ACTUAL_HEIGHT = this.state["scrollVertical"].interpolate({
             inputRange: [0, HEADER_SCROLL_DISTANCE],
             outputRange: [HEADER_MAX_HEIGHT, HEADER_MIN_HEIGHT],
@@ -185,14 +223,27 @@ export default class RecipeView extends Component {
             outputRange: [0, 0, 20],
             extrapolate: 'clamp',
         });
+
+        // noOfLines expects int values, so need to map each event to an int number
+        // var input_range  = Array(HEADER_SCROLL_DISTANCE + 1).fill().map((_, i) => i); // [0 .. HEADER_SCROLL_DISTANCE]
+        // var output_range = input_range.map((i) => (i <= HEADER_SCROLL_DISTANCE * 2/3 ? 5 : 1));
+        // console.log(input_range.toString())
+        // console.log(output_range.toString())
+        // const HEADER_NO_OF_LINES = this.state["scrollVertical"].interpolate({
+        //     // inputRange: [0, HEADER_SCROLL_DISTANCE *0.999, HEADER_SCROLL_DISTANCE],
+        //     // outputRange: [3, 3, 1],
+        //     inputRange:  input_range,
+        //     outputRange: output_range,
+        //     extrapolate: 'clamp',
+        // });
         
         return (
         <View style={STYLES.CONTAINER}>
             <Animated.ScrollView style={{flex: 1}}
                 scrollEventThrottle={16}
-                onScroll={Animated.event(
-                  [{nativeEvent: {contentOffset: {y: this.state["scrollVertical"]}}}]
-                )}>
+                onScroll={
+                    this.scrollEventWrapper.bind(this)
+                }>
                 <View style={[STYLES.RECIPE_BODY, {paddingTop: HEADER_MAX_HEIGHT}]}>
                     {this.renderRecipeBodyIngredients()}
 
@@ -201,7 +252,7 @@ export default class RecipeView extends Component {
                     {this.renderRecipeBodySteps()}
                 </View>
             </Animated.ScrollView>
-                
+
             {this.renderRecipeParallaxHeader(
                 HEADER_ACTUAL_HEIGHT, 
                 HEADER_RED_OVERLAY_OPACITY, 
