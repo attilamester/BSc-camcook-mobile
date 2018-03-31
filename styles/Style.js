@@ -55,7 +55,6 @@ export default STYLES = StyleSheet.create({
         top: 0,
         left: 0,
         right: 0,
-        // backgroundColor: 'cyan',
         overflow: 'hidden',
     },
     RECIPE_HEAD_IMAGE: {
