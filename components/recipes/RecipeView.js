@@ -1,23 +1,24 @@
-import React, {Component} from 'react';
+import React, {Component}           from 'react';
 import {Dimensions, 
     Animated,
     View, 
     Text, 
     FlatList, 
     ScrollView, 
-    ImageBackground} from 'react-native';
-import {Button} from 'react-native-material-ui';
-import Icon from 'react-native-vector-icons/MaterialIcons';
-import STYLES from '../styles/Style'
-import {ResolveLanguage} from '../util'
+    ImageBackground}                from 'react-native';
+import {Button}                     from 'react-native-material-ui';
+import Icon                         from 'react-native-vector-icons/MaterialIcons';
+import {STYLES,
+    MAGIC_RED_COLOR,
+    NAV_HEIGHT}                     from '../../styles/Style'
+import {ResolveLanguage}            from '../../util'
 
 const WINDOW_HEIGHT = Dimensions.get('window').height;
 const LIST_ICON_SIZE = 30;
 const LIST_ICON_COLOR = "rgb(100, 100, 100)";
-const MAGIC_RED_COLOR = "rgb(90,5,5)";
 
 const HEADER_MAX_HEIGHT = Math.floor(WINDOW_HEIGHT * 30 / 100);
-const HEADER_MIN_HEIGHT = 60;
+const HEADER_MIN_HEIGHT = NAV_HEIGHT + 50;
 const HEADER_SCROLL_DISTANCE = HEADER_MAX_HEIGHT - HEADER_MIN_HEIGHT;
 
 var LANG;
@@ -113,7 +114,7 @@ export default class RecipeView extends Component {
                 ]}
                 onError={(er) => {
                     this.setState({
-                        "img_src": require('../styles/not-found.jpg')
+                        "img_src": require('../../styles/not-found.jpg')
                     });
                 }}
                 source={this.state["img_src"]} />

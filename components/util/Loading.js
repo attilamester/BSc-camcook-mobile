@@ -1,6 +1,6 @@
-import React, {Component} from 'react';
-import {View, Text, ActivityIndicator} from 'react-native';
-import STYLES from '../styles/Style'
+import React, {Component}               from 'react';
+import {View, Text, ActivityIndicator}  from 'react-native';
+import {STYLES}                         from '../../styles/Style'
 
 
 export default class Loading extends Component {

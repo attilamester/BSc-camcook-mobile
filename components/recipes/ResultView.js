@@ -1,9 +1,9 @@
-import React, {Component} from 'react';
-import {View, Text, FlatList, Image} from 'react-native';
-import {Button} from 'react-native-material-ui';
-import STYLES from '../styles/Style'
-import SegmentationPreview from './SegmentationPreview'
-import RecipeView from './RecipeView';
+import React, {Component}               from 'react';
+import {View, Text, FlatList, Image}    from 'react-native';
+import {Button}                         from 'react-native-material-ui';
+import {STYLES}                         from '../../styles/Style'
+import SegmentationPreview              from './SegmentationPreview'
+import RecipeView                       from './RecipeView';
 
 
 
