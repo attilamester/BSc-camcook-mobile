@@ -22,6 +22,11 @@ export default class Settings extends Component {
         ),
       };
 
+    constructor() {
+        super();
+        console.log("=== Settings. const ===");
+    }
+
     render () {
         return (
         <View style={STYLES.CONTAINER}>

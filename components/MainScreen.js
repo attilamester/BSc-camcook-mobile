@@ -18,6 +18,7 @@ import {STYLES,
     MAGIC_RED_COLOR_HEX,
     MAGIC_BLACK_OVERLAY}            from '../styles/Style'
 import NavigationBar                from './util/NavigationBar'
+import Loading                      from './util/Loading'
 import {ResolveLanguage, 
     ReadDatabase}                   from '../util'
 import {SERVER_URL, CROP_SIZE, UPLOAD_IMAGE_NAME} from '../config';
@@ -45,18 +46,21 @@ export default class MainScreen extends Component {
             <Icon name="home" size={27} color={tintColor}/>
         ),
       };
+    
+    static renderedCamera = null;
 
     constructor() {
         super();
-
-
+        
+        console.log("=== Main Scr. const ===");
+        
         this.state = {
             action: ACTION.CAMERA,
             imagePath: '',
             base64_segmented_img: '',
             recipes: [],
-        };
-        
+            delayCameraLoading: true,
+        };        
     }
 
     componentDidMount = () => {
@@ -65,9 +69,12 @@ export default class MainScreen extends Component {
             base64_segmented_img: DEFAULT_RECIPES["base64_segmented_img"],
             detected_objects: DEFAULT_RECIPES["detected_objects"],
             recipes: DEFAULT_RECIPES["recipes"],
-            // action: ACTION.RESULT_ARRIVED
+            // action: ACTION.RESULT_ARRIVED,
         });
         // this.props.navigation.navigate('DrawerOpen');
+        setTimeout(() => {
+            this.setState({delayCameraLoading: false});
+        }, 500);
     }
 
     handleError = (error) => {
@@ -182,13 +189,20 @@ export default class MainScreen extends Component {
         switch (this.state.action) {
             case ACTION.CAMERA:
                 return (
-                    <Camera
-                        ref={(camera) => { this.camera = camera; }}
-                        style={STYLES.CAMERA_VIEW}
-                        aspect={Camera.constants.Aspect.fill}>
+                    <View style={{flex:1, width: '100%'}}>
+                    {
+                        this.state.delayCameraLoading ? (<Loading />) :
+                        (
+                        <Camera
+                            ref={(camera) => { this.camera = camera; }}
+                            style={STYLES.CAMERA_VIEW}
+                            aspect={Camera.constants.Aspect.fill}>
+                        </Camera>
+                        )
+                    }
                         <CaptureButton onClickMethod={this.capture} />
-                    </Camera>
-                    );
+                    </View>
+                );
 
             case ACTION.NONE:
                 return (null);
@@ -227,7 +241,7 @@ export default class MainScreen extends Component {
     render() {
         return (
             <View style={STYLES.CONTAINER}>
-                <NavigationBar 
+                <NavigationBar
                     onClickMethod={() => this.props.navigation.navigate('DrawerOpen')}
                     navBarStyle={this.getNavBarStyle()}
                     hamburgerColor={this.getHamburgerColor()}
