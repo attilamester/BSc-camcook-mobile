@@ -1,0 +1,17 @@
+{
+    "ingredients": {
+        "milk":     "tej",
+        "cheese":   "sajt",
+        "butter":   "vaj"
+    },
+    "segmentationResult": {
+        "message": "A receptek jobbra találhatók",
+        "detected": "azonosítva: ",
+        "recipe_no": "receptek száma: "
+    },
+    "recipe": {
+        "ingredients": "Hozzávalók:",
+        "missing": "Ami még hiányzik:",
+        "steps": "Útmutató:"
+    }
+}

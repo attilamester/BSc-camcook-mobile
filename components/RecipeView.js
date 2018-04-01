@@ -9,6 +9,7 @@ import {Dimensions,
 import {Button} from 'react-native-material-ui';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import STYLES from '../styles/Style'
+import {ResolveLanguage} from '../util'
 
 const WINDOW_HEIGHT = Dimensions.get('window').height;
 const LIST_ICON_SIZE = 30;
@@ -19,9 +20,16 @@ const HEADER_MAX_HEIGHT = Math.floor(WINDOW_HEIGHT * 30 / 100);
 const HEADER_MIN_HEIGHT = 60;
 const HEADER_SCROLL_DISTANCE = HEADER_MAX_HEIGHT - HEADER_MIN_HEIGHT;
 
+var LANG;
+
 export default class RecipeView extends Component {
     constructor(props) {
         super(props);
+
+        console.log('=== Rendering Recipe ===');
+
+        LANG = ResolveLanguage(this.props.lang);
+
         // Some values must be mapped to an object containing key field - required by FlatList
         this.state = {
             'ingredients_all':      this.props.data['ingredients_all']    .map(ingr => ({key: ingr, text: ingr})),
@@ -36,8 +44,6 @@ export default class RecipeView extends Component {
         this.state["scrollVertical"].addListener((e) => {
             this.updateTitleNoOfLines(e.value);
         })
-        // console.log('=== Rendering Recipe ===');
-        // console.log(this.state);
     }
 
     renderRecipeListItem_all = ({item}) => this.renderRecipeListItem({item}, 'add-circle-outline', MAGIC_RED_COLOR, LIST_ICON_SIZE)
@@ -146,7 +152,7 @@ export default class RecipeView extends Component {
         <View style={STYLES.RECIPE_INGREDIENTS_CONTAINER}>
             <View style={STYLES.RECIPE_INGREDIENTS_ALL_CONTAINER}>
                 <Text style={STYLES.RECIPE_INGREDIENTS_TITLE}>
-                    Ingredients:
+                    {LANG.recipe.ingredients}
                 </Text>
                 <FlatList
                     scrollEnabled={false}
@@ -159,7 +165,7 @@ export default class RecipeView extends Component {
                 (
                     <View style={STYLES.RECIPE_INGREDIENTS_MISSING_CONTAINER}>
                         <Text style={STYLES.RECIPE_INGREDIENTS_TITLE}>
-                            What's missing:
+                            {LANG.recipe.missing}
                         </Text>
                         <FlatList
                             scrollEnabled={false}
@@ -177,7 +183,7 @@ export default class RecipeView extends Component {
         return (
         <View style={STYLES.RECIPE_STEPS_CONTAINER}>                       
             <Text style={STYLES.RECIPE_STEPS_TITLE}>
-                Steps:
+                {LANG.recipe.steps}
             </Text>
             <FlatList
                 scrollEnabled={false}

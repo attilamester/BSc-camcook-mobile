@@ -43,6 +43,7 @@ export default class App extends Component {
         // this.doSend();
         this.setState({
             base64_segmented_img: DEFAULT_RECIPES["base64_segmented_img"],
+            detected_objects: DEFAULT_RECIPES["detected_objects"],
             recipes: DEFAULT_RECIPES["recipes"],
             action: ACTION.RESULT_ARRIVED
         })
@@ -164,8 +165,10 @@ export default class App extends Component {
             
             case ACTION.RESULT_ARRIVED:
                 return (<ResultView
-                            base64_segmented_img={this.state.base64_segmented_img} 
-                            recipes={this.state.recipes} />)
+                            base64_segmented_img={this.state.base64_segmented_img}
+                            detected_objects={this.state.detected_objects}
+                            recipes={this.state.recipes}
+                            lang="hu" />)
 
             }
     }

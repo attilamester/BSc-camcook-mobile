@@ -38,11 +38,17 @@ export default STYLES = StyleSheet.create({
         backgroundColor: 'rgba(0, 0, 0, 0.5)',
         alignItems: 'center',
         justifyContent: 'center',
+        paddingHorizontal: 10,
     },
     PREVIEW_BOTTOM_TEXT: {
         color: 'white',
+        textShadowOffset: {width: 1, height: 1},
+        textShadowColor: 'black',
+        textShadowRadius: 2,
+
         fontWeight: 'bold',
-        fontSize: 15
+        fontFamily: 'serif',
+        fontSize: 24,
     },
 
     // =================================
