@@ -27,7 +27,8 @@ export default class RecipeView extends Component {
             'ingredients_all':      this.props.data['ingredients_all']    .map(ingr => ({key: ingr, text: ingr})),
             'ingredients_missing':  this.props.data['ingredients_missing'].map(ingr => ({key: ingr, text: ingr})),
             'title':                this.props.data['title'],
-            'img_src':              this.props.data['img_src'],
+            'img_src':              {uri: this.props.data["img_src"]},
+            'img_load_error':       true,
             'steps':                this.props.data['steps']              .map(step => ({key: step, text: step})),
             'scrollVertical':       new Animated.Value(0),
             'title_no_of_lines':    new Animated.Value(4)
@@ -104,10 +105,12 @@ export default class RecipeView extends Component {
                         // }]
                     }
                 ]}
-                onError={(er) => { console.log('!!!!Err!!:');console.log(er); console.log('END'); }}
-                source={{uri: 
-                    this.state['img_src']
-                }} />
+                onError={(er) => {
+                    this.setState({
+                        "img_src": require('../styles/not-found.jpg')
+                    });
+                }}
+                source={this.state["img_src"]} />
             <Animated.View style={{
                 position: 'absolute', top:0, bottom:0, left:0, right:0, 
                 height: header_height,                 
