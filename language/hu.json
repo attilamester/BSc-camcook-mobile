@@ -4,6 +4,10 @@
         "cheese":   "sajt",
         "butter":   "vaj"
     },
+    "drawerLabel": {
+        "main": "Főoldal",
+        "settings": "Beállítások",
+    },
     "segmentationResult": {
         "message": "A receptek jobbra találhatók",
         "detected": "azonosítva: ",
@@ -13,5 +17,9 @@
         "ingredients": "Hozzávalók:",
         "missing": "Ami még hiányzik:",
         "steps": "Útmutató:"
+    },
+    "settings": {
+        "language": "Nyelv: ",
+        "site": "Recept-weboldal: "
     }
 }

@@ -12,11 +12,14 @@ import ImagePicker                  from 'react-native-image-crop-picker';
 import CaptureButton                from './take_picture/CaptureButton';
 import PicturePreview               from './take_picture/PicturePreview';
 import ResultView                   from './recipes/ResultView';
+import Icon                         from 'react-native-vector-icons/MaterialIcons';
 import {STYLES, 
     MAGIC_RED_COLOR, 
     MAGIC_RED_COLOR_HEX,
     MAGIC_BLACK_OVERLAY}            from '../styles/Style'
 import NavigationBar                from './util/NavigationBar'
+import {ResolveLanguage, 
+    ReadDatabase}                   from '../util'
 import {SERVER_URL, CROP_SIZE, UPLOAD_IMAGE_NAME} from '../config';
 
 import DEFAULT_RECIPES from './default_recipes.json';
@@ -30,19 +33,22 @@ const ACTION = {
     RESULT_ARRIVED: 5,
 };
 
-export default class App extends Component {
+var LANG = ResolveLanguage("hu");
+
+export default class MainScreen extends Component {
     /**
      * For DrawerNavigator
      */
     static navigationOptions = {
-        drawerLabel: 'Home',
-        drawerIcon: ({ tintColor }) => (
-          null
+        drawerLabel: LANG.drawerLabel.main,
+        drawerIcon: ({tintColor}) => (
+            <Icon name="home" size={27} color={tintColor}/>
         ),
       };
 
     constructor() {
         super();
+
 
         this.state = {
             action: ACTION.CAMERA,
@@ -97,7 +103,7 @@ export default class App extends Component {
                 //     .catch(err => {
                 //         this.setState({action: ACTION.CAMERA });
                 //     });
-                
+
                 this.setState({
                     imagePath: data.path,
                     action: ACTION.PICTURE_PREVIEW,
@@ -114,44 +120,43 @@ export default class App extends Component {
     doSend = () => {
         this.setState({action: ACTION.NONE});
 
-        // const data = new FormData();
-        // data.append(UPLOAD_IMAGE_NAME, {
-        //     uri: this.state.imagePath,
-        //     type: 'image/jpeg',
-        //     name: UPLOAD_IMAGE_NAME
-        // });
-        
-        // fetch(SERVER_URL, {
-        //     method: 'post',
-        //     body: data,
-        //     headers: {
-        //         'Accept': 'application/json',
-        //         'Content-Type': 'multipart/form-data',
-        //     }
-        // })
-        // .then(response => {
-        //     console.log("=== Response ===")
-        //     // console.log(response)
-        //     console.log("================")
-        //     // data = JSON.parse(response["_bodyInit"])
-        //     // console.log(data["recipes"])
-            
-        //     this.setState({
-        //         action: ACTION.RESULT_ARRIVED, 
-        //         recipes: data["recipes"],
-        //         base64_segmented_img: data["base64_segmented_img"]
-        //     });
-        // })
-        // .catch((err) => {
-        //     console.log(err)
-        //     Alert.alert("Something went wrong", "Check yout internet connection and try again.");
-        //     this.setState({action: ACTION.CAMERA});
-        // });
-
-        this.setState({
-            action: ACTION.RESULT_ARRIVED
+        const data = new FormData();
+        data.append(UPLOAD_IMAGE_NAME, {
+            uri: this.state.imagePath,
+            type: 'image/jpeg',
+            name: UPLOAD_IMAGE_NAME
         });
+        
+        fetch(SERVER_URL, {
+            method: 'post',
+            body: data,
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'multipart/form-data',
+            }
+        })
+        .then(response => {
+            console.log("=== Response ===")
+            // console.log(response)
+            console.log("================")
+            // data = JSON.parse(response["_bodyInit"])
+            // console.log(data["recipes"])
+            
+            this.setState({
+                action: ACTION.RESULT_ARRIVED, 
+                recipes:                data["recipes"],
+                base64_segmented_img:   data["base64_segmented_img"],
+                detected_objects:       data["detected_objects"]
+            });
+        })
+        .catch((err) => {
+            console.log(err)
+            // Alert.alert("Something went wrong", "Check yout internet connection and try again.");
+            // this.setState({action: ACTION.CAMERA});
 
+            Alert.alert("Network failure", "Showing results for default scenario.");
+            this.setState({action: ACTION.RESULT_ARRIVED});
+        });
     }
 
     getNavBarStyle = () => {
@@ -223,7 +228,7 @@ export default class App extends Component {
         return (
             <View style={STYLES.CONTAINER}>
                 <NavigationBar 
-                    onClickMethod={() => this.props.navigation.navigate('DrawerToggle')}
+                    onClickMethod={() => this.props.navigation.navigate('DrawerOpen')}
                     navBarStyle={this.getNavBarStyle()}
                     hamburgerColor={this.getHamburgerColor()}
                     />
