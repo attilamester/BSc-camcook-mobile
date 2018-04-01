@@ -30,16 +30,13 @@ export default class RecipeView extends Component {
             'img_src':              this.props.data['img_src'],
             'steps':                this.props.data['steps']              .map(step => ({key: step, text: step})),
             'scrollVertical':       new Animated.Value(0),
-            'title_no_of_lines_anim':new Animated.Value(4)
+            'title_no_of_lines':    new Animated.Value(4)
         };
         this.state["scrollVertical"].addListener((e) => {
             this.updateTitleNoOfLines(e.value);
         })
         // console.log('=== Rendering Recipe ===');
         // console.log(this.state);
-    }
-
-    componentDidMount = () => {
     }
 
     renderRecipeListItem_all = ({item}) => this.renderRecipeListItem({item}, 'add-circle-outline', MAGIC_RED_COLOR, LIST_ICON_SIZE)
@@ -61,13 +58,13 @@ export default class RecipeView extends Component {
 
     updateTitleNoOfLines = (offsetY) => {
         if (offsetY >= 120) {
-            this.state["title_no_of_lines_anim"].setValue(1);
+            this.state["title_no_of_lines"].setValue(1);
         } else if (offsetY >= 70)  {
-            this.state["title_no_of_lines_anim"].setValue(2);
+            this.state["title_no_of_lines"].setValue(2);
         } else if (offsetY >= 30)  {
-            this.state["title_no_of_lines_anim"].setValue(3);
+            this.state["title_no_of_lines"].setValue(3);
         } else {
-            this.state["title_no_of_lines_anim"].setValue(4);
+            this.state["title_no_of_lines"].setValue(4);
         }
     }
 
@@ -80,8 +77,9 @@ export default class RecipeView extends Component {
     }
 
     renderRecipeParallaxHeader = (
-        header_height, 
-        header_red_overlay_opacity, 
+        header_height,
+        header_red_overlay_opacity,
+        header_black_overlay_opacity,
         header_title_size, 
         header_title_padding_bottom, 
         header_elevation) => {
@@ -113,6 +111,11 @@ export default class RecipeView extends Component {
             <Animated.View style={{
                 position: 'absolute', top:0, bottom:0, left:0, right:0, 
                 height: header_height,                 
+                backgroundColor: 'rgba(0, 0, 0, 0.5)',
+                opacity: header_black_overlay_opacity}} />
+            <Animated.View style={{
+                position: 'absolute', top:0, bottom:0, left:0, right:0, 
+                height: header_height,                 
                 backgroundColor: MAGIC_RED_COLOR, 
                 opacity: header_red_overlay_opacity}} />
             <Animated.View style={{flex: 1}}>
@@ -126,7 +129,7 @@ export default class RecipeView extends Component {
                     ]}
                     // allowFontScaling={true}
                     // adjustFontSizeToFit={true}
-                    numberOfLines={this.state["title_no_of_lines_anim"]}
+                    numberOfLines={this.state["title_no_of_lines"]}
                 >
                     {this.state['title']}
                 </Animated.Text>
@@ -198,6 +201,11 @@ export default class RecipeView extends Component {
             outputRange: [0, 0, 0.7],
             extrapolate: 'clamp',
         });
+        const HEADER_BLACK_OVERLAY_OPACITY = this.state["scrollVertical"].interpolate({
+            inputRange: [0, HEADER_SCROLL_DISTANCE / 2, HEADER_SCROLL_DISTANCE],
+            outputRange: [0.7, 0.7, 0],
+            extrapolate: 'clamp',
+        });
         const HEADER_TITLE_SIZE = this.state["scrollVertical"].interpolate({
             inputRange: [0, HEADER_SCROLL_DISTANCE / 2, HEADER_SCROLL_DISTANCE],
             outputRange: [30, 30, 24],
@@ -245,7 +253,8 @@ export default class RecipeView extends Component {
 
             {this.renderRecipeParallaxHeader(
                 HEADER_ACTUAL_HEIGHT, 
-                HEADER_RED_OVERLAY_OPACITY, 
+                HEADER_RED_OVERLAY_OPACITY,
+                HEADER_BLACK_OVERLAY_OPACITY,
                 HEADER_TITLE_SIZE, 
                 HEADER_TITLE_PADDING_BOTTOM,
                 HEADER_ELEVATION)}
