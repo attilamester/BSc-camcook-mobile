@@ -10,10 +10,12 @@ import Camera from 'react-native-camera';
 import ImagePicker from 'react-native-image-crop-picker';
 import CaptureButton from './CaptureButton';
 import PicturePreview from './PicturePreview';
-import RecipeListView from './RecipeListView';
+import ResultView from './ResultView';
 
 import STYLES from '../styles/Style'
 import {SERVER_URL, CROP_SIZE, UPLOAD_IMAGE_NAME} from '../config';
+
+import DEFAULT_RECIPES from './default_recipes.json';
 
 const ACTION = {
     CAMERA: 1,
@@ -21,7 +23,7 @@ const ACTION = {
     LOADING: 3,
     ERROR: 6,
     NONE: 42,
-    RECIPES: 5,
+    RESULT_ARRIVED: 5,
 };
 
 export default class App extends Component {
@@ -29,7 +31,7 @@ export default class App extends Component {
         super();
 
         this.state = {
-            action: ACTION.RECIPES,
+            action: ACTION.NONE,
             imagePath: '',
             base64_segmented_img: '',
             recipes: [],
@@ -38,7 +40,12 @@ export default class App extends Component {
     }
 
     componentDidMount = () => {
-        this.doSend();
+        // this.doSend();
+        this.setState({
+            base64_segmented_img: DEFAULT_RECIPES["base64_segmented_img"],
+            recipes: DEFAULT_RECIPES["recipes"],
+            action: ACTION.RESULT_ARRIVED
+        })
     }
 
     handleError = (error) => {
@@ -84,7 +91,7 @@ export default class App extends Component {
     doSend = () => {
         this.setState({action: ACTION.NONE});
 
-        // const data = new FormData();
+        const data = new FormData();
         // data.append(UPLOAD_IMAGE_NAME, {
         //     uri: this.state.imagePath,
         //     type: 'image/jpeg',
@@ -103,11 +110,14 @@ export default class App extends Component {
             console.log("=== Response ===")
             // console.log(response)
             console.log("================")
-            data = JSON.parse(response["_bodyInit"])
+            // data = JSON.parse(response["_bodyInit"])
             // console.log(data["recipes"])
             
-
-            this.setState({action: ACTION.RECIPES, recipes: data["recipes"]});
+            this.setState({
+                action: ACTION.RESULT_ARRIVED, 
+                recipes: data["recipes"],
+                base64_segmented_img: data["base64_segmented_img"]
+            });
         })
         .catch((err) => {
             console.log(err)
@@ -152,8 +162,10 @@ export default class App extends Component {
             case ACTION.ERROR:
                 return (<Text style={{ color: 'gray' }}>Something went wrong. Please restart the app.</Text>);
             
-            case ACTION.RECIPES:
-                return (<RecipeListView recipes={this.state.recipes} />)
+            case ACTION.RESULT_ARRIVED:
+                return (<ResultView
+                            base64_segmented_img={this.state.base64_segmented_img} 
+                            recipes={this.state.recipes} />)
 
             }
     }
