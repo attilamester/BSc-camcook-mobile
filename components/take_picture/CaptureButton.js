@@ -16,6 +16,7 @@ export default class CaptureButton extends Component {
                     color={MAGIC_RED_COLOR} 
                     backgroundColor={'rgba(0,0,0,0)'}
                     fontWeight={'bold'}
+                    style={{left: 5}}
                     onPress={this.props.onClickMethod} >
                 </Icon.Button>
             </View>

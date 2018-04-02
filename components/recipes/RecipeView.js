@@ -11,7 +11,7 @@ import Icon                         from 'react-native-vector-icons/MaterialIcon
 import {STYLES,
     MAGIC_RED_COLOR,
     NAV_HEIGHT}                     from '../../styles/Style'
-import {ResolveLanguage}            from '../../util'
+import {ResolveLanguage}            from '../../util/Util'
 
 const WINDOW_HEIGHT = Dimensions.get('window').height;
 const LIST_ICON_SIZE = 30;

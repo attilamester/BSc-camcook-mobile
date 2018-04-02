@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React, { Component }         from 'react';
 import {
     Platform,
     Text,
@@ -20,10 +20,10 @@ import {STYLES,
 import NavigationBar                from './util/NavigationBar'
 import Loading                      from './util/Loading'
 import {ResolveLanguage, 
-    ReadDatabase}                   from '../util'
-import {SERVER_URL, CROP_SIZE, UPLOAD_IMAGE_NAME} from '../config';
+    ReadDatabase}                   from '../util/Util'
+import {SERVER_URL, CROP_SIZE, UPLOAD_IMAGE_NAME} from '../util/Config';
 
-import DEFAULT_RECIPES from './default_recipes.json';
+import DEFAULT_RECIPES from '../util/default_recipes.json';
 
 const ACTION = {
     CAMERA: 1,
@@ -35,6 +35,7 @@ const ACTION = {
 };
 
 var LANG = ResolveLanguage("hu");
+var previousState = null;
 
 export default class MainScreen extends Component {
     /**
@@ -47,20 +48,18 @@ export default class MainScreen extends Component {
         ),
       };
     
-    static renderedCamera = null;
-
     constructor() {
         super();
         
         console.log("=== Main Scr. const ===");
         
-        this.state = {
+        this.state = previousState ? previousState : {
             action: ACTION.CAMERA,
             imagePath: '',
             base64_segmented_img: '',
             recipes: [],
             delayCameraLoading: true,
-        };        
+        };
     }
 
     componentDidMount = () => {
@@ -75,6 +74,11 @@ export default class MainScreen extends Component {
         setTimeout(() => {
             this.setState({delayCameraLoading: false});
         }, 500);
+    }
+
+    componentWillUnmount = () => {
+        previousState = this.state;
+        previousState.delayCameraLoading = true;
     }
 
     handleError = (error) => {

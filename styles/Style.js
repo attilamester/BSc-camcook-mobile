@@ -167,5 +167,15 @@ export const STYLES = StyleSheet.create({
     // Classes for Text components
     BLACK: {
         color: 'black',
+    },
+
+    // =================================
+    // Settings
+    // =================================
+
+    SETTINGS_LABEL: {
+        fontFamily: 'serif',
+        color: MAGIC_RED_COLOR,
+        fontSize: 20,
     }
 });

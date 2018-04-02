@@ -18,6 +18,7 @@ const RootDrawer = DrawerNavigator(
         }
     },
     {
+        initialRouteName: 'Settings',
         drawerBackgroundColor: MAGIC_BLACK_OVERLAY,
         style: {
         },

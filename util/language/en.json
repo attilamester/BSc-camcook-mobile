@@ -1,0 +1,30 @@
+{
+    "ingredients": {
+        "milk":     "milk",
+        "cheese":   "cheese",
+        "butter":   "butter"
+    },
+    "drawerLabel": {
+        "main": "Main page",
+        "settings": "Settings"
+    },
+    "segmentationResult": {
+        "message": "Swipe right to see suggested recipes",
+        "detected": "detected: ",
+        "recipe_no": "recipes found: "
+    },
+    "recipe": {
+        "ingredients": "Ingredients:",
+        "missing": "What's missing:",
+        "steps": "Steps:"
+    },
+    "settings": {
+        "language": "App language:",
+        "site": "Recipe-site:",
+        "recipeCount": "No. of shown recipes:"
+    },
+    "languageBindings": {
+        "hu": "Hungarian",
+        "en": "English"
+    }
+}

@@ -2,7 +2,7 @@ import React, {Component}               from 'react';
 import {View, Text, FlatList, Image}    from 'react-native';
 import {Button}                         from 'react-native-material-ui';
 import Icon                             from 'react-native-vector-icons/MaterialIcons';
-import {ResolveLanguage}                from '../../util'
+import {ResolveLanguage}                from '../../util/Util'
 import {STYLES}                         from '../../styles/Style'
 
 var LANG;
