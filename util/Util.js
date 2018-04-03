@@ -1,22 +1,25 @@
 import {AsyncStorage} from 'react-native'
+import DATABASE       from './database.json';
 
-export function ResolveLanguage(language_code) {
-    switch (language_code) {
-        case "hu": return require("./language/hu.json");
-        case "en": return require("./language/en.json");
-    }
+export function GetDefaultLanguage() {
+    return DATABASE.defaultLanguage;
+}
+
+export async function GetAppLanguage(callback) {
+    let language = await ReadDatabase("language");
+    language = DATABASE.languages.indexOf(language) != -1 ? language : DATABASE.defaultLanguage;
+    callback(language);
+}
+
+export function GetLanguageFromLocale(locale) {
+    // ex. en-..., hu-HU
+    let language = locale.substring(0, 2);
+    return DATABASE.languages.indexOf(language) != -1 ? language : DATABASE.defaultLanguage;
 }
 
 export async function ReadDatabase(key) {
     try {
-        const value = await AsyncStorage.getItem(key, (e, r) => {
-            // console.log("promise");
-            // console.log(e);
-            // console.log(r);
-        });
-        // const keys = await AsyncStorage.getAllKeys();
-        // console.log("keys");
-        // console.log(keys);
+        const value = await AsyncStorage.getItem(key);
         return value;
     } catch (error) {
         return null;

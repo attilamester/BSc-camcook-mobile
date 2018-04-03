@@ -9,21 +9,20 @@ import {
 import { ThemeProvider, Button }    from 'react-native-material-ui';
 import Camera                       from 'react-native-camera';
 import ImagePicker                  from 'react-native-image-crop-picker';
-import CaptureButton                from './take_picture/CaptureButton';
-import PicturePreview               from './take_picture/PicturePreview';
-import ResultView                   from './recipes/ResultView';
+import CaptureButton                from '../take_picture/CaptureButton';
+import PicturePreview               from '../take_picture/PicturePreview';
+import ResultView                   from '../recipes/ResultView';
 import Icon                         from 'react-native-vector-icons/MaterialIcons';
 import {STYLES, 
     MAGIC_RED_COLOR, 
     MAGIC_RED_COLOR_HEX,
-    MAGIC_BLACK_OVERLAY}            from '../styles/Style'
-import NavigationBar                from './util/NavigationBar'
-import Loading                      from './util/Loading'
-import {ResolveLanguage, 
-    ReadDatabase}                   from '../util/Util'
-import {SERVER_URL, CROP_SIZE, UPLOAD_IMAGE_NAME} from '../util/Config';
-
-import DEFAULT_RECIPES from '../util/default_recipes.json';
+    MAGIC_BLACK_OVERLAY}            from '../../styles/Style'
+import NavigationBar                from '../util/NavigationBar'
+import Loading                      from '../util/Loading'
+import {ReadDatabase}               from '../../util/Util'
+import {SERVER_URL, CROP_SIZE, UPLOAD_IMAGE_NAME} from '../../util/Config';
+import DEFAULT_RECIPES              from '../../util/default_recipes.json';
+import I18n                         from '../../util/i18n/i18n';
 
 const ACTION = {
     CAMERA: 1,
@@ -34,25 +33,15 @@ const ACTION = {
     RESULT_ARRIVED: 5,
 };
 
-var LANG = ResolveLanguage("hu");
 var previousState = null;
 
-export default class MainScreen extends Component {
-    /**
-     * For DrawerNavigator
-     */
-    static navigationOptions = {
-        drawerLabel: LANG.drawerLabel.main,
-        drawerIcon: ({tintColor}) => (
-            <Icon name="home" size={27} color={tintColor}/>
-        ),
-      };
-    
+export default class MainScreen extends Component {    
     constructor() {
         super();
         
         console.log("=== Main Scr. const ===");
-        
+
+        this._unmounted = false;
         this.state = previousState ? previousState : {
             action: ACTION.CAMERA,
             imagePath: '',
@@ -63,22 +52,24 @@ export default class MainScreen extends Component {
     }
 
     componentDidMount = () => {
-        // this.doSend();
         this.setState({
             base64_segmented_img: DEFAULT_RECIPES["base64_segmented_img"],
             detected_objects: DEFAULT_RECIPES["detected_objects"],
             recipes: DEFAULT_RECIPES["recipes"],
             // action: ACTION.RESULT_ARRIVED,
         });
-        // this.props.navigation.navigate('DrawerOpen');
+
         setTimeout(() => {
-            this.setState({delayCameraLoading: false});
+            if (!this._unmounted) {
+                this.setState({delayCameraLoading: false});
+            }
         }, 500);
     }
 
     componentWillUnmount = () => {
         previousState = this.state;
         previousState.delayCameraLoading = true;
+        this._unmounted = true;
     }
 
     handleError = (error) => {
@@ -237,7 +228,7 @@ export default class MainScreen extends Component {
                             base64_segmented_img={this.state.base64_segmented_img}
                             detected_objects={this.state.detected_objects}
                             recipes={this.state.recipes}
-                            lang="hu" />)
+                        />)
 
             }
     }

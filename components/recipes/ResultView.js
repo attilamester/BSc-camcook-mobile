@@ -34,14 +34,14 @@ export default class ResultView extends Component {
 
     renderPreviewOrRecipe = ({item}) => (
         item.key == preview_page_id ? 
-            <SegmentationPreview lang={this.props.lang} {...item} recipe_no={this.state.recipes.length}/> :
-            <RecipeView          lang={this.props.lang} data={item} />)
+            <SegmentationPreview {...item} recipe_no={this.state.recipes.length}/> :
+            <RecipeView data={item} />)
 
     render () {
         console.log("== Rendering ResultView ==");
         return (
             <FlatList
-                removeClippedSubviews={false} 
+                removeClippedSubviews={false}
                 scrollEventThrottle={0}
                 data={this.state.pages}
                 pagingEnabled={true}

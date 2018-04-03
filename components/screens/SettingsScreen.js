@@ -2,98 +2,96 @@ import React, {Component}               from 'react';
 import {View, Text, Alert, Picker}      from 'react-native';
 import {Button}                         from 'react-native-material-ui';
 import Icon                             from 'react-native-vector-icons/MaterialIcons';
-import NavigationBar                    from './util/NavigationBar'
-import Loading                          from './util/Loading'
-import {ResolveLanguage,
+import NavigationBar                    from '../util/NavigationBar'
+import Loading                          from '../util/Loading'
+import {
     ReadDatabase,
     MultiWriteDatabase,
-    WriteDatabase}                      from '../util/Util';
+    GetLanguageFromLocale,
+    WriteDatabase}                      from '../../util/Util';
 import {STYLES, 
     MAGIC_RED_COLOR, 
-    NAV_HEIGHT}                         from '../styles/Style';
-import {APP_DEFAULT_LANGUAGE}           from '../util/Config';
-import DATABASE                         from '../util/database.json';
+    NAV_HEIGHT}                         from '../../styles/Style';
+import {APP_DEFAULT_LANGUAGE}           from '../../util/Config';
+import DATABASE                         from '../../util/database.json';
 import RadioForm                        from 'react-native-simple-radio-button'
-
-var LANG = ResolveLanguage(DATABASE.languages[0]);
-var PickerBugUpdateFromUser = true;
+import I18n                             from '../../util/i18n/i18n';
 
 export default class Settings extends Component {
-    /**
-     * For DrawerNavigator
-     */
-    static navigationOptions = ({navigation}) => ({
-        drawerLabel: ({tintColor, focused}) => /*navigation.state.params.label*/LANG.drawerLabel.settings,
-        drawerIcon: ({tintColor}) => (
-            <Icon name="settings" size={27} color={tintColor}/>
-        ),
-      });
+
 
     constructor() {
         super();
-        console.log("=== Settings. const ===");
-        // const { params } = this.props.navigation.state;
-        // console.log(params);
-        this.state = {
-            loadingDatabase: true
-        };
         
-        this.getSettings().then((settings) => {
-            console.log(settings);
-            
-            let language =   settings.language    ? settings.language    : DATABASE.languages[0];
-            LANG = ResolveLanguage(language);
+        // console.log("=== Settings. const ===");
+        
+        this._unmounted = false;
+        this.state = {
+            loadingDatabase: true,
+            language: '',
+            site: '',
+            recipeCount: ''
+        };
 
-            this.setState({
-                loadingDatabase: false,
-                language:    language,
-                site:        settings.site        ? settings.site        : DATABASE.sites[0],
-                recipeCount: settings.recipeCount ? settings.recipeCount : DATABASE.recipeCountMin
-            });
-        })
     }
 
+    componentDidMount = () => {
+        this.getSettings().then((settings) => {
+            // console.log(settings);
+    
+            if (!this._unmounted) {
+                /**
+                 * This is a callback method. 
+                 * During this wait, component may have been reinitialized, due to local change.
+                 * This does happen, on app start.
+                 */
+                this.setState({
+                    loadingDatabase: false,
+                    language:    settings.language,
+                    site:        settings.site        ? settings.site        : DATABASE.sites[0],
+                    recipeCount: settings.recipeCount ? settings.recipeCount : DATABASE.recipeCountMin
+                });
+            }
+        });
+    }
+
+    componentWillUnmount() {
+        this._unmounted = true;
+     }
+
     getSettings = async () => {
-        let language    = await ReadDatabase("language");
+        let language    = GetLanguageFromLocale(I18n.locale);
         let site        = await ReadDatabase("site");
         let recipeCount = await ReadDatabase("recipeCount");
         return {language: language, site: site, recipeCount: recipeCount};
     }
 
     updateLanguage = (newLang) => {
-        // console.log("Update lang:" + oldLang + " " + newLang);
-        // if (!PickerBugUpdateFromUser) {
-        //     PickerBugUpdateFromUser = true;
-        //     return;
-        // }
-        // PickerBugUpdateFromUser = false;
-        LANG = ResolveLanguage(newLang);
-        Settings.navigationOptions.drawerLabel = "LO";//LANG.drawerLabel.settings;
+        I18n.locale = newLang;
+        
         this.setState({"language": newLang}, () => {
-            WriteDatabase("language", newLang);
+            if (!WriteDatabase("language", newLang)) {
+                Alert("Warning", "Some settings could not be saved");
+            }
+            this.props.screenProps.languageUpdate(newLang);
         });
     }
 
     updateSite = (itemValue, itemKey) => {
         this.setState({"site": itemValue}, () => {
-            WriteDatabase("site", itemValue);
+            if (!WriteDatabase("site", itemValue)) {
+                Alert("Warning", "Some settings could not be saved");
+            }
         });
     }
 
     updateRecipeCount = (itemValue, itemKey) => {
         this.setState({"recipeCount": itemValue}, () => {
-            WriteDatabase("recipeCount", itemValue);
+            if (!WriteDatabase("recipeCount", itemValue)) {
+                Alert("Warning", "Some settings could not be saved");
+            }
         });
     }
-
-    // componentWillUnmount() {
-    //     console.log("Saving dbase");
-    //     if (!MultiWriteDatabase([
-    //         ["language", this.state.language], 
-    //         ["site", this.state.site]])) {
-    //         Alert("Warning", "Could not save settings in app database.");
-    //     }
-    // }
 
     render () {
         return (
@@ -112,26 +110,13 @@ export default class Settings extends Component {
                 <View style={{width: '100%', justifyContent: "flex-start"}}>
                     <View style={{flexDirection: 'row'}}>
                         <Icon name="chevron-right" size={27} color={MAGIC_RED_COLOR} fontWeight={'bold'}/>
-                        <Text style={STYLES.SETTINGS_LABEL}>{LANG.settings.language}</Text>
+                        <Text style={STYLES.SETTINGS_LABEL}>{I18n.t('settings.language')}</Text>
                     </View>
                     <Picker selectedValue={this.state.language}
                             onValueChange={(itemValue, intemKey) => this.updateLanguage(itemValue)}>
                         <Picker.Item label={"HU"} value="hu" />
                         <Picker.Item label={"EN"} value="en" />
                     </Picker>
-                    {/* <View style={{justifyContent: 'center', alignItems: 'flex-start'}}>
-                    <RadioForm
-                        animation={false}
-                        buttonColor={MAGIC_RED_COLOR}
-                        selectedButtonColor={MAGIC_RED_COLOR}
-                        radio_props={[
-                            {label: LANG.languageBindings["hu"], value: "hu" },
-                            {label: LANG.languageBindings["en"], value: "en" }
-                            ]}
-                        initial={this.state.language == "hu" ? 0 : 1}
-                        onPress={(value) => {this.updateLanguage(value)}}
-                    />
-                    </View> */}
                 </View>
 
                 {/* Scraper-site */}
@@ -139,7 +124,7 @@ export default class Settings extends Component {
                 <View style={{width: '100%', justifyContent: "flex-start"}}>
                     <View style={{flexDirection: 'row'}}>
                         <Icon name="chevron-right" size={27} color={MAGIC_RED_COLOR} fontWeight={'bold'}/>
-                        <Text style={STYLES.SETTINGS_LABEL}>{LANG.settings.site}</Text>
+                        <Text style={STYLES.SETTINGS_LABEL}>{I18n.t('settings.site')}</Text>
                     </View>
                     <Picker selectedValue={this.state.site}
                             onValueChange={this.updateSite}>
@@ -156,7 +141,7 @@ export default class Settings extends Component {
                 <View style={{width: '100%', justifyContent: "flex-start"}}>
                     <View style={{flexDirection: 'row'}}>
                         <Icon name="chevron-right" size={27} color={MAGIC_RED_COLOR} fontWeight={'bold'}/>
-                        <Text style={STYLES.SETTINGS_LABEL}>{LANG.settings.recipeCount}</Text>
+                        <Text style={STYLES.SETTINGS_LABEL}>{I18n.t('settings.recipeCount')}</Text>
                     </View>
                     <Picker selectedValue={this.state.recipeCount}
                             onValueChange={this.updateRecipeCount}>
