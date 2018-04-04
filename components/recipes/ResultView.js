@@ -1,9 +1,10 @@
 import React, {Component}               from 'react';
-import {View, Text, FlatList, Image}    from 'react-native';
+import {View, FlatList, Text}                 from 'react-native';
 import {Button}                         from 'react-native-material-ui';
 import {STYLES}                         from '../../styles/Style'
 import SegmentationPreview              from './SegmentationPreview'
 import RecipeView                       from './RecipeView';
+import Icon                             from 'react-native-vector-icons/MaterialIcons';
 
 
 
@@ -40,15 +41,28 @@ export default class ResultView extends Component {
     render () {
         console.log("== Rendering ResultView ==");
         return (
-            <FlatList
-                removeClippedSubviews={false}
-                scrollEventThrottle={0}
-                data={this.state.pages}
-                pagingEnabled={true}
-                horizontal={true}
-                showsHorizontalScrollIndicator={true}
-                renderItem={this.renderPreviewOrRecipe}
-            />
+        <View>
+            <View style={{flex: 1}}>
+                <FlatList
+                    removeClippedSubviews={false}
+                    scrollEventThrottle={0}
+                    data={this.state.pages}
+                    pagingEnabled={true}
+                    horizontal={true}
+                    showsHorizontalScrollIndicator={true}
+                    renderItem={this.renderPreviewOrRecipe}
+                />
+            </View>
+        <View style={{position: 'absolute', top: 0, right: 0, width: 60}}>
+            <Icon.Button 
+                name="more-vert"
+                size={40} 
+                color="white"
+                backgroundColor={'rgba(0, 0, 0, 0)'}
+                onPress={() => {}} >
+            </Icon.Button>
+        </View>
+        </View>
         );
     };
 }

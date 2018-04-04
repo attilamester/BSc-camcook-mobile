@@ -3,7 +3,7 @@ import {View}                       from 'react-native';
 import {Button}                     from 'react-native-material-ui';
 import Icon                         from 'react-native-vector-icons/MaterialIcons';
 import {STYLES, 
-    MAGIC_RED_COLOR,
+    CAPTURE_BUTTON_COLOR,
     MAGIC_BLACK_OVERLAY}            from '../../styles/Style';
 
 export default class CaptureButton extends Component {
@@ -13,7 +13,7 @@ export default class CaptureButton extends Component {
                 <Icon.Button 
                     name="camera"
                     size={40} 
-                    color={MAGIC_RED_COLOR} 
+                    color={CAPTURE_BUTTON_COLOR} 
                     backgroundColor={'rgba(0,0,0,0)'}
                     fontWeight={'bold'}
                     style={{left: 5}}
