@@ -13,6 +13,8 @@ import Icon                             from 'react-native-vector-icons/Material
 import ModalDropdown                    from 'react-native-modal-dropdown';
 
 
+const MODAL_WIDTH = 100;
+
 export default class ResultView extends Component {
     constructor(props) {
         super(props);
@@ -37,6 +39,8 @@ export default class ResultView extends Component {
             'pages': pages,
             'moreIconIsSelected': false,
         };
+
+        this._modalActions = [this._modal_returnToCameraView, this._modal_loadMoreResults];
     }
 
     renderPreviewOrRecipe = ({item}) => (
@@ -59,9 +63,8 @@ export default class ResultView extends Component {
                     renderItem={this.renderPreviewOrRecipe}
                 />
             </View>
-        <View style={{position: 'absolute', top: 0, right: 0, width: 100}}>
-            <View style={{flex: 1, flexDirection: 'row', justifyContent: 'flex-end', 
-                width: 100
+        <View style={{position: 'absolute', top: 0, right: 0, width: MODAL_WIDTH}}>
+            <View style={{flex: 1, flexDirection: 'row', justifyContent: 'flex-end', width: MODAL_WIDTH
                 }}>
                 <Icon.Button
                     name="more-vert"
@@ -89,6 +92,7 @@ export default class ResultView extends Component {
                 
                 renderRow={this._renderModalOption}
                 renderSeparator={() => (null)}
+                onSelect={(index, value) => this._modalActions[index - 1]()}
             />
         </View>
         </View>
@@ -105,41 +109,50 @@ export default class ResultView extends Component {
     }
 
     _renderModalOption = (option, index, isSelected) => {
-        return index == 0 ? 
-            (
+        if (index == 0) {
+            return (
                 <View style={{
                     flex: 1,
                     flexDirection: 'row',
                     justifyContent: 'flex-end',
                     backgroundColor: 'white',
                     height: SIDE_BAR_ITEM_HEIGHT,
-                    width: 100}}>
+                    width: MODAL_WIDTH}}>
                     <Icon.Button
-                    name="more-vert"
-                    size={40}
-                    color={this.state.moreIconIsSelected ? MAGIC_RED_COLOR : "white"}
-                    backgroundColor='rgba(0, 0, 0, 0)'
-                    borderRadius={0}>
-                </Icon.Button>
+                        name="more-vert"
+                        size={40}
+                        color={this.state.moreIconIsSelected ? MAGIC_RED_COLOR : "white"}
+                        backgroundColor='rgba(0, 0, 0, 0)'
+                        borderRadius={0}>
+                    </Icon.Button>
+                </View>);
+        } else {
+            return (
+                <TouchableOpacity
+                    activeOpacity={0.5}
+                    onPress={() => this._modalActions[index - 1]}>
+                    <View style={{
+                        flex: 1,
+                        justifyContent: 'center',
+                        alignItems: 'flex-end',
+                        paddingHorizontal: 20,
+                        height: SIDE_BAR_ITEM_HEIGHT,
+                        width: 100}}>
+                        <Text style={{
+                            fontSize: SIDE_BAR_FONT_SIZE
+                        }}>{option}</Text>
                     </View>
-            ):
-            (
-            <TouchableOpacity
-                activeOpacity={0.8}
-                onPress={() => {
-                }}>
-                <View style={{
-                    flex: 1,
-                    justifyContent: 'center',
-                    alignItems: 'flex-end',
-                    paddingHorizontal: 20,
-                    height: SIDE_BAR_ITEM_HEIGHT,
-                    width: 100}}>
-                    <Text style={{
-                        fontSize: SIDE_BAR_FONT_SIZE
-                    }}>{option}</Text>
-                </View>
-            </TouchableOpacity>
-            )
+                </TouchableOpacity>
+            );
+        }
     }
+
+    _modal_returnToCameraView = () => {
+        
+    }
+
+    _modal_loadMoreResults = () => {
+
+    }
+
 }
