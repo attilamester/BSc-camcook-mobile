@@ -7,7 +7,10 @@ import {
 import {SafeAreaView}                   from 'react-navigation'
 import {Button}                         from 'react-native-material-ui';
 import Icon                             from 'react-native-vector-icons/MaterialIcons';
-import {STYLES, MAGIC_RED_COLOR}        from '../../styles/Style'
+import {STYLES,
+    SIDE_BAR_FONT_SIZE,
+    SIDE_BAR_ITEM_HEIGHT,
+    MAGIC_RED_COLOR}                    from '../../styles/Style'
 import I18n                             from '../../util/i18n/i18n';
 
 export default class SideBar extends Component {
@@ -35,7 +38,7 @@ export default class SideBar extends Component {
             <View style={{
                 flexDirection: 'row', 
                 alignItems: 'center', 
-                height: 54,
+                height: SIDE_BAR_ITEM_HEIGHT,
                 paddingLeft: 10,
                 backgroundColor: backgroundColor,
                 }}
@@ -43,7 +46,7 @@ export default class SideBar extends Component {
                 <Icon name={iconName} size={27} color={tintColor}/>
                 <Text style={{
                     color: tintColor,
-                    fontSize: 14,
+                    fontSize: SIDE_BAR_FONT_SIZE,
                     fontWeight: 'bold',
                     paddingLeft: 25,
                 }}>{label}</Text>

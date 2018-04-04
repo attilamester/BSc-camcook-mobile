@@ -1,11 +1,16 @@
 import React, {Component}               from 'react';
-import {View, FlatList, Text}                 from 'react-native';
+import {View, FlatList, Text, Picker,
+    TouchableOpacity}                   from 'react-native';
 import {Button}                         from 'react-native-material-ui';
-import {STYLES}                         from '../../styles/Style'
-import SegmentationPreview              from './SegmentationPreview'
+import {
+    STYLES,
+    SIDE_BAR_FONT_SIZE,
+    SIDE_BAR_ITEM_HEIGHT,
+    MAGIC_RED_COLOR}                    from '../../styles/Style';
+import SegmentationPreview              from './SegmentationPreview';
 import RecipeView                       from './RecipeView';
 import Icon                             from 'react-native-vector-icons/MaterialIcons';
-
+import ModalDropdown                    from 'react-native-modal-dropdown';
 
 
 export default class ResultView extends Component {
@@ -28,8 +33,9 @@ export default class ResultView extends Component {
         );
         
         this.state = {
-            "recipes": this.props.recipes,
-            "pages": pages
+            'recipes': this.props.recipes,
+            'pages': pages,
+            'moreIconIsSelected': false,
         };
     }
 
@@ -53,16 +59,87 @@ export default class ResultView extends Component {
                     renderItem={this.renderPreviewOrRecipe}
                 />
             </View>
-        <View style={{position: 'absolute', top: 0, right: 0, width: 60}}>
-            <Icon.Button 
-                name="more-vert"
-                size={40} 
-                color="white"
-                backgroundColor={'rgba(0, 0, 0, 0)'}
-                onPress={() => {}} >
-            </Icon.Button>
+        <View style={{position: 'absolute', top: 0, right: 0, width: 100}}>
+            <View style={{flex: 1, flexDirection: 'row', justifyContent: 'flex-end', 
+                width: 100
+                }}>
+                <Icon.Button
+                    name="more-vert"
+                    size={40}
+                    color={this.state.moreIconIsSelected ? MAGIC_RED_COLOR : "white"}
+                    backgroundColor='rgba(0, 0, 0, 0)'
+                    borderRadius={0}
+                    onPress={this._modalWillOpen}>
+                </Icon.Button>
+            </View>
+            <ModalDropdown
+                ref={(modal) => { this._modal = modal; }}
+                options={['opt0', 'option 1', 'option 2']}
+                animated={true}
+
+                style={{height: 0, 
+                    position: 'absolute',
+                    top:0,
+                    right: 0,
+
+                }}
+                dropdownStyle={{height: 3 * SIDE_BAR_ITEM_HEIGHT + 2, borderWidth: 0}}
+                showsVerticalScrollIndicator={false}
+                onDropdownWillHide={this._modalWillHide}
+                
+                renderRow={this._renderModalOption}
+                renderSeparator={() => (null)}
+            />
         </View>
         </View>
         );
     };
+
+    _modalWillOpen = () => {
+        this.setState({moreIconIsSelected: true});
+        this._modal.show();
+    }
+
+    _modalWillHide = () => {
+        this.setState({moreIconIsSelected: false});
+    }
+
+    _renderModalOption = (option, index, isSelected) => {
+        return index == 0 ? 
+            (
+                <View style={{
+                    flex: 1,
+                    flexDirection: 'row',
+                    justifyContent: 'flex-end',
+                    backgroundColor: 'white',
+                    height: SIDE_BAR_ITEM_HEIGHT,
+                    width: 100}}>
+                    <Icon.Button
+                    name="more-vert"
+                    size={40}
+                    color={this.state.moreIconIsSelected ? MAGIC_RED_COLOR : "white"}
+                    backgroundColor='rgba(0, 0, 0, 0)'
+                    borderRadius={0}>
+                </Icon.Button>
+                    </View>
+            ):
+            (
+            <TouchableOpacity
+                activeOpacity={0.8}
+                onPress={() => {
+                }}>
+                <View style={{
+                    flex: 1,
+                    justifyContent: 'center',
+                    alignItems: 'flex-end',
+                    paddingHorizontal: 20,
+                    height: SIDE_BAR_ITEM_HEIGHT,
+                    width: 100}}>
+                    <Text style={{
+                        fontSize: SIDE_BAR_FONT_SIZE
+                    }}>{option}</Text>
+                </View>
+            </TouchableOpacity>
+            )
+    }
 }
