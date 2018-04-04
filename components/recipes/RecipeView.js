@@ -1,27 +1,32 @@
-import React, {Component} from 'react';
+import React, {Component}           from 'react';
 import {Dimensions, 
     Animated,
     View, 
     Text, 
     FlatList, 
     ScrollView, 
-    ImageBackground} from 'react-native';
-import {Button} from 'react-native-material-ui';
-import Icon from 'react-native-vector-icons/MaterialIcons';
-import STYLES from '../styles/Style'
+    ImageBackground}                from 'react-native';
+import {Button}                     from 'react-native-material-ui';
+import Icon                         from 'react-native-vector-icons/MaterialIcons';
+import {STYLES,
+    MAGIC_RED_COLOR,
+    NAV_HEIGHT}                     from '../../styles/Style';
+import I18n                         from '../../util/i18n/i18n';
 
 const WINDOW_HEIGHT = Dimensions.get('window').height;
 const LIST_ICON_SIZE = 30;
 const LIST_ICON_COLOR = "rgb(100, 100, 100)";
-const MAGIC_RED_COLOR = "rgb(90,5,5)";
 
 const HEADER_MAX_HEIGHT = Math.floor(WINDOW_HEIGHT * 30 / 100);
-const HEADER_MIN_HEIGHT = 60;
+const HEADER_MIN_HEIGHT = NAV_HEIGHT + 50;
 const HEADER_SCROLL_DISTANCE = HEADER_MAX_HEIGHT - HEADER_MIN_HEIGHT;
 
 export default class RecipeView extends Component {
     constructor(props) {
         super(props);
+
+        console.log('=== Rendering Recipe ===');
+
         // Some values must be mapped to an object containing key field - required by FlatList
         this.state = {
             'ingredients_all':      this.props.data['ingredients_all']    .map(ingr => ({key: ingr, text: ingr})),
@@ -36,8 +41,6 @@ export default class RecipeView extends Component {
         this.state["scrollVertical"].addListener((e) => {
             this.updateTitleNoOfLines(e.value);
         })
-        // console.log('=== Rendering Recipe ===');
-        // console.log(this.state);
     }
 
     renderRecipeListItem_all = ({item}) => this.renderRecipeListItem({item}, 'add-circle-outline', MAGIC_RED_COLOR, LIST_ICON_SIZE)
@@ -107,7 +110,7 @@ export default class RecipeView extends Component {
                 ]}
                 onError={(er) => {
                     this.setState({
-                        "img_src": require('../styles/not-found.jpg')
+                        "img_src": require('../../styles/not-found.jpg')
                     });
                 }}
                 source={this.state["img_src"]} />
@@ -146,7 +149,7 @@ export default class RecipeView extends Component {
         <View style={STYLES.RECIPE_INGREDIENTS_CONTAINER}>
             <View style={STYLES.RECIPE_INGREDIENTS_ALL_CONTAINER}>
                 <Text style={STYLES.RECIPE_INGREDIENTS_TITLE}>
-                    Ingredients:
+                    {I18n.t('recipe.ingredients')}
                 </Text>
                 <FlatList
                     scrollEnabled={false}
@@ -159,7 +162,7 @@ export default class RecipeView extends Component {
                 (
                     <View style={STYLES.RECIPE_INGREDIENTS_MISSING_CONTAINER}>
                         <Text style={STYLES.RECIPE_INGREDIENTS_TITLE}>
-                            What's missing:
+                            {I18n.t('recipe.missing')}
                         </Text>
                         <FlatList
                             scrollEnabled={false}
@@ -177,7 +180,7 @@ export default class RecipeView extends Component {
         return (
         <View style={STYLES.RECIPE_STEPS_CONTAINER}>                       
             <Text style={STYLES.RECIPE_STEPS_TITLE}>
-                Steps:
+                {I18n.t('recipe.steps')}
             </Text>
             <FlatList
                 scrollEnabled={false}

@@ -1,0 +1,7 @@
+{
+    "languages": ["hu", "en"],
+    "defaultLanguage": "hu",
+    "sites": ["Nosalty (HU)"],
+    "recipeCountMin": "3",
+    "recipeCountMax": "10"
+}

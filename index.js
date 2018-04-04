@@ -1,4 +1,4 @@
 import { AppRegistry } from 'react-native';
-import App from './components/App';
+import RootComponent from './components/RootComponent';
 
-AppRegistry.registerComponent('CamCook', () => App);
+AppRegistry.registerComponent('CamCook', () => RootComponent);
