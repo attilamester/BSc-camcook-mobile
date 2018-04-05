@@ -21,7 +21,7 @@ export const STYLES = StyleSheet.create({
         top:  0,
         left: 0,
         right:0,
-        width: 60,
+        width: '100%',
         height: NAV_HEIGHT,
         backgroundColor: 'rgba(0, 0, 0, 0)'
     },

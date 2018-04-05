@@ -16,16 +16,18 @@ import I18n                             from '../../util/i18n/i18n';
 export default class SideBar extends Component {
     constructor() {
         super();
+        // console.log("=== Side bar constr ===");
 
         this.state = {
+            activeIndex: 0,
             activeTintColor: 'white',
             inactiveTintColor: 'rgb(200, 200, 200)',
             activeBackgroundColor: MAGIC_RED_COLOR,
-            inactiveBackgroundColor: 'black'
+            inactiveBackgroundColor: 'transparent'
         }
     }
 
-    renderSideBarItem = (active, label, iconName, route) => {
+    renderSideBarItem = (active, label, iconName, route, index) => {
         let tintColor       = active ? this.state.activeTintColor       : this.state.inactiveTintColor;
         let backgroundColor = active ? this.state.activeBackgroundColor : this.state.inactiveBackgroundColor;
 
@@ -33,6 +35,9 @@ export default class SideBar extends Component {
         <TouchableOpacity
             activeOpacity={0.8}
             onPress={() => {
+                if (this.state.activeIndex != index) {
+                    this.setState({activeIndex: index});
+                }
                 this.props.navigation.navigate(route);
             }}>
             <View style={{
@@ -56,13 +61,12 @@ export default class SideBar extends Component {
     }
 
     render () {
-        // console.log("== SideBar render ==");
         return (
         <ScrollView>
             <SafeAreaView forceInset={{ top: 'always', horizontal: 'never' }}>
                 <View style={{paddingTop: 8,}}>
-                    {this.renderSideBarItem(true,  I18n.t('drawerLabel.main'),     "home",     "MainScreen")}
-                    {this.renderSideBarItem(false, I18n.t('drawerLabel.settings'), "settings", "SettingsScreen")}
+                    {this.renderSideBarItem(this.state.activeIndex == 0, I18n.t('drawerLabel.main'),     "home",     "MainScreen", 0)}
+                    {this.renderSideBarItem(this.state.activeIndex == 1, I18n.t('drawerLabel.settings'), "settings", "SettingsScreen", 1)}
                 </View>
             </SafeAreaView>
         </ScrollView>

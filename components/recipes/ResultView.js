@@ -1,6 +1,6 @@
 import React, {Component}               from 'react';
 import {View, FlatList, Text, Picker,
-    TouchableOpacity}                   from 'react-native';
+    TouchableOpacity, Alert}            from 'react-native';
 import {Button}                         from 'react-native-material-ui';
 import {
     STYLES,
@@ -11,14 +11,17 @@ import SegmentationPreview              from './SegmentationPreview';
 import RecipeView                       from './RecipeView';
 import Icon                             from 'react-native-vector-icons/MaterialIcons';
 import ModalDropdown                    from 'react-native-modal-dropdown';
+import I18n from 'react-native-i18n';
 
 
-const MODAL_WIDTH = 100;
+const MODAL_WIDTH = 250;
 
 export default class ResultView extends Component {
     constructor(props) {
         super(props);
 
+        console.log("=== ResultView constr. ===");
+console.log(I18n.locale)
         // Generate random key-string for preview page; not to ever happen, that a recipe has same title as this key
         preview_page_id = (Math.floor(Math.random() * 1000 + 1000)).toString();
 
@@ -40,7 +43,9 @@ export default class ResultView extends Component {
             'moreIconIsSelected': false,
         };
 
+        this._modalOptions = ['', I18n.t('segmentationResult.backToCamera'), I18n.t('segmentationResult.loadMore')];
         this._modalActions = [this._modal_returnToCameraView, this._modal_loadMoreResults];
+        this._modalIcons   = ["camera-alt", "more-horiz"];
     }
 
     renderPreviewOrRecipe = ({item}) => (
@@ -63,7 +68,7 @@ export default class ResultView extends Component {
                     renderItem={this.renderPreviewOrRecipe}
                 />
             </View>
-        <View style={{position: 'absolute', top: 0, right: 0, width: MODAL_WIDTH}}>
+        <View style={{position: 'absolute', top: 0, right: 0, width: MODAL_WIDTH, zIndex: 200}}>
             <View style={{flex: 1, flexDirection: 'row', justifyContent: 'flex-end', width: MODAL_WIDTH
                 }}>
                 <Icon.Button
@@ -77,14 +82,13 @@ export default class ResultView extends Component {
             </View>
             <ModalDropdown
                 ref={(modal) => { this._modal = modal; }}
-                options={['opt0', 'option 1', 'option 2']}
+                options={this._modalOptions}
                 animated={true}
 
                 style={{height: 0, 
                     position: 'absolute',
                     top:0,
                     right: 0,
-
                 }}
                 dropdownStyle={{height: 3 * SIDE_BAR_ITEM_HEIGHT + 2, borderWidth: 0}}
                 showsVerticalScrollIndicator={false}
@@ -137,10 +141,16 @@ export default class ResultView extends Component {
                         alignItems: 'flex-end',
                         paddingHorizontal: 20,
                         height: SIDE_BAR_ITEM_HEIGHT,
-                        width: 100}}>
-                        <Text style={{
-                            fontSize: SIDE_BAR_FONT_SIZE
-                        }}>{option}</Text>
+                        width: MODAL_WIDTH}}>
+                        <View style={{width:'100%', flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center'}}>
+                            <Icon name={this._modalIcons[index - 1]} size={30} style={{marginRight: 5}}/>
+                            <Text 
+                                numberOfLines={1}
+                                style={{
+                                fontWeight: 'bold',
+                                fontSize: SIDE_BAR_FONT_SIZE
+                            }}>{option}</Text>
+                        </View>
                     </View>
                 </TouchableOpacity>
             );
@@ -148,11 +158,13 @@ export default class ResultView extends Component {
     }
 
     _modal_returnToCameraView = () => {
-        
+        this.props.navigation.navigate("MainScreen", {
+            navigatedFromResultView: true
+        });
     }
 
     _modal_loadMoreResults = () => {
-
+        Alert.alert("Feature unimplemented", "Sorry, maybe later :)");
     }
 
 }

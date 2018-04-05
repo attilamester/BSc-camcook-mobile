@@ -16,9 +16,9 @@ export default class PicturePreview extends Component {
             <View style={{flex: 1, justifyContent: 'flex-end', alignItems: 'center', backgroundColor: MAGIC_BLACK_OVERLAY}}>
                 <Image source={{uri: this.props.path}} style={STYLES.PREVIEW} resizeMode="contain"/>
                 <View style={{flex: 1, width: '100%', flexDirection: 'row', position: 'absolute', bottom: 0, backgroundColor: MAGIC_BLACK_OVERLAY}}>
-                    <Button primary style={{container: STYLES.PREVIEW_BUTTON_CONTAINER, text: {color: MAGIC_RED_COLOR, fontSize: 15}}}
+                    <Button primary style={{container: STYLES.PREVIEW_BUTTON_CONTAINER, text: {color: 'white', fontSize: 14}}}
                         text={I18n.t('preview.cancel')} icon="delete" onPress={this.props.onCancelMethod} />
-                    <Button primary style={{container: STYLES.PREVIEW_BUTTON_CONTAINER, text: {color: MAGIC_GREEN_COLOR, fontSize: 15}}}
+                    <Button primary style={{container: STYLES.PREVIEW_BUTTON_CONTAINER, text: {color: 'white', fontSize: 14}}}
                         text={I18n.t('preview.upload')} icon="check-circle" onPress={this.props.onSendMethod} />
                 </View>
             </View>

@@ -226,13 +226,19 @@ export default class MainScreen extends Component {
                 return (<ResultView
                             base64_segmented_img={this.state.base64_segmented_img}
                             detected_objects={this.state.detected_objects}
+                            navigation={this.props.navigation}
                             recipes={this.state.recipes}
                         />)
 
             }
     }
-
+    
     render() {
+        if (this.props.navigation.state.params && this.props.navigation.state.params.navigatedFromResultView) {
+            this.props.navigation.state.params.navigatedFromResultView = false;
+            this.state.action = ACTION.CAMERA;
+        }
+        
         return (
             <View style={STYLES.CONTAINER}>
                 <NavigationBar

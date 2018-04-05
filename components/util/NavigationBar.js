@@ -9,6 +9,7 @@ export default class NavigationBar extends Component {
     render () {
         return (
         <View style={[STYLES.NAVIGATION_BAR, this.props.navBarStyle]}>
+            <View style={{width: 60}}>
             <Icon.Button 
                 name="menu"
                 size={40} 
@@ -16,6 +17,7 @@ export default class NavigationBar extends Component {
                 backgroundColor={'rgba(0,0,0,0)'}
                 onPress={this.props.onClickMethod} >
             </Icon.Button>
+            </View>
         </View>
         );
     }

@@ -26,7 +26,9 @@ export default {
     segmentationResult: {
         message: "A receptek jobbra találhatók",
         detected: "azonosítva: ",
-        recipe_no: "receptek száma: "
+        recipe_no: "receptek száma: ",
+        backToCamera: "Vissza a kamerához",
+        loadMore: "További receptek betöltése"
     },
     recipe: {
         ingredients: "Hozzávalók:",

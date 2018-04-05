@@ -19,7 +19,9 @@ import {
 import I18n                     from '../util/i18n/i18n';
 import SideBar                  from './util/SideBar';
 
-function createDrawerNavigatorWithLocale(locale, defaultScreen) {
+let screens = ["MainScreen", "SettingsScreen"];
+
+function createDrawerNavigatorWithLocale(locale, activeIndex) {
     return DrawerNavigator(
         {
             MainScreen: {
@@ -33,12 +35,12 @@ function createDrawerNavigatorWithLocale(locale, defaultScreen) {
             }
         },
         {
-            initialRouteName: defaultScreen,
+            initialRouteName: screens[activeIndex],
             drawerBackgroundColor: MAGIC_BLACK_OVERLAY,
             // drawerWidth: 60,
             style: {},
             containerConfig: '',
-            contentComponent: (props) => (<SideBar {...props} locale={locale}/>),
+            contentComponent: (props) => (<SideBar {...props}  /*activeIndex={activeIndex} */ />),
             contentOptions: {
                 activeTintColor: 'white',
                 activeBackgroundColor: MAGIC_RED_COLOR,
@@ -53,10 +55,10 @@ function createDrawerNavigatorWithLocale(locale, defaultScreen) {
     );
 }
 
-const RootDrawerHU_main     = createDrawerNavigatorWithLocale("hu", "MainScreen");
-const RootDrawerHU_settings = createDrawerNavigatorWithLocale("hu", "SettingsScreen");
-const RootDrawerEN_main     = createDrawerNavigatorWithLocale("en", "MainScreen");
-const RootDrawerEN_settings = createDrawerNavigatorWithLocale("en", "SettingsScreen");
+const RootDrawerHU_main     = createDrawerNavigatorWithLocale("hu", 0);
+const RootDrawerHU_settings = createDrawerNavigatorWithLocale("hu", 1);
+const RootDrawerEN_main     = createDrawerNavigatorWithLocale("en", 0);
+const RootDrawerEN_settings = createDrawerNavigatorWithLocale("en", 1);
 
 export default class RootComponent extends Component {
     constructor() {
@@ -130,12 +132,12 @@ export default class RootComponent extends Component {
             {
                 GetLanguageFromLocale(I18n.locale) == "hu" ? 
                     (this.state.onMainScreen ? 
-                        (<RootDrawerHU_main     screenProps={_screenProps} />) :
-                        (<RootDrawerHU_settings screenProps={_screenProps} />)
+                        (<RootDrawerHU_main     screenProps={Object.assign(_screenProps, {activeIndex: 0})} />) :
+                        (<RootDrawerHU_settings screenProps={Object.assign(_screenProps, {activeIndex: 1})} />)
                     ) :
                     (this.state.onMainScreen ? 
-                        (<RootDrawerEN_main     screenProps={_screenProps} />) :
-                        (<RootDrawerEN_settings screenProps={_screenProps} />)
+                        (<RootDrawerEN_main     screenProps={Object.assign(_screenProps, {activeIndex: 0})} />) :
+                        (<RootDrawerEN_settings screenProps={Object.assign(_screenProps, {activeIndex: 1})} />)
                     )
             }
         </ThemeProvider>
