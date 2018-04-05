@@ -42,7 +42,7 @@ export default class MainScreen extends Component {
 
         this._unmounted = false;
         this.state = previousState ? previousState : {
-            action: ACTION.NONE,
+            action: ACTION.CAMERA,
             imagePath: '',
             base64_segmented_img: '',
             recipes: [],
@@ -55,7 +55,7 @@ export default class MainScreen extends Component {
             base64_segmented_img: DEFAULT_RECIPES["base64_segmented_img"],
             detected_objects: DEFAULT_RECIPES["detected_objects"],
             recipes: DEFAULT_RECIPES["recipes"],
-            action: ACTION.RESULT_ARRIVED,
+            // action: ACTION.RESULT_ARRIVED,
         });
 
         setTimeout(() => {

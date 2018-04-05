@@ -1,5 +1,6 @@
-import {AsyncStorage} from 'react-native'
-import DATABASE       from './database.json';
+import {AsyncStorage}   from 'react-native'
+import I18n             from './i18n/i18n'
+import DATABASE         from './database.json';
 
 export function GetDefaultLanguage() {
     return DATABASE.defaultLanguage;
@@ -7,7 +8,14 @@ export function GetDefaultLanguage() {
 
 export async function GetAppLanguage(callback) {
     let language = await ReadDatabase("language");
-    language = DATABASE.languages.indexOf(language) != -1 ? language : DATABASE.defaultLanguage;
+   
+    if (language == null) {
+        // after installation, language was not set, set it to system locale, if it's supported (if not, defaults to DB.default)
+        let sysLanguage = GetLanguageFromLocale(I18n.locale);
+        await WriteDatabase("language", sysLanguage);
+        language = sysLanguage;
+    }
+
     callback(language);
 }
 
@@ -17,10 +25,14 @@ export function GetLanguageFromLocale(locale) {
     return DATABASE.languages.indexOf(language) != -1 ? language : DATABASE.defaultLanguage;
 }
 
-export async function ReadDatabase(key) {
+export async function ReadDatabase(key, callback) {
     try {
         const value = await AsyncStorage.getItem(key);
-        return value;
+        if (callback) {
+            callback(value);
+        } else {
+            return value;
+        }
     } catch (error) {
         return null;
     }

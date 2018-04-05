@@ -74,10 +74,43 @@ export default class RootComponent extends Component {
 
     componentDidMount = () => {
         // After mount, set locale according to database, or to default value
-        GetAppLanguage((lang) => {
-            console.log("Root: get lang:" + lang);
-            I18n.locale = lang;
-            this.setState({locale: lang});
+        
+        ReadDatabase("currentSysLocale", (sysLocale) => {
+            if (!sysLocale) {
+                /**
+                 * This key not exists <=> app was freshly installed
+                 * Save this sys locale, and by default, set app language to sys language
+                 */
+                WriteDatabase("currentSysLocale", I18n.locale);
+                GetAppLanguage((lang) => {
+                    // console.log("Root: get lang:" + lang);
+                    I18n.locale = lang;
+                    this.setState({locale: lang});
+                });
+            } else {
+                /**
+                 * The previous sys locale was saved. Check if it changed since then.
+                 */
+                if (sysLocale != I18n.locale) {
+                    /**
+                     * If changed <=> sys language has changed, change app language, too
+                     */
+                    WriteDatabase("currentSysLocale", I18n.locale);
+                    let newLanguage = I18n.locale = GetLanguageFromLocale(I18n.locale);
+                    WriteDatabase("language", newLanguage);
+                    this.setState({locale: newLanguage});
+                    console.log("Sys Changed, to: " + newLanguage);
+                } else {
+                    /**
+                     * If not changed, get our preferred language from database
+                     */
+                    GetAppLanguage((lang) => {
+                        console.log("Root: get lang:" + lang);
+                        I18n.locale = lang;
+                        this.setState({locale: lang});
+                    });
+                }
+            }
         });
     }
 
