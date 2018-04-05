@@ -11,10 +11,12 @@ export default class NavigationBar extends Component {
         <View style={[STYLES.NAVIGATION_BAR, this.props.navBarStyle]}>
             <View style={{width: 60}}>
             <Icon.Button 
+                underlayColor="transparent"
+                activeOpacity={1}
                 name="menu"
                 size={40} 
                 color={this.props.hamburgerColor} 
-                backgroundColor={'rgba(0,0,0,0)'}
+                backgroundColor={'transparent'}
                 onPress={this.props.onClickMethod} >
             </Icon.Button>
             </View>
