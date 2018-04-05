@@ -1,0 +1,38 @@
+export default {  
+    ingredients: {
+        milk:     "milk",
+        cheese:   "cheese",
+        butter:   "butter"
+    },
+    languageBindings: {
+        hu: "Hungarian",
+        en: "English"
+    },
+    // React Navigator - Drawer
+    drawerLabel: {
+        main: "Main page",
+        settings: "Settings"
+    },
+    // Screen specific content
+    settings: {
+        language: "App language:",
+        site: "Recipe-site:",
+        recipeCount: "No. of shown recipes:"
+    },
+    preview: {
+        cancel: "Cancel",
+        upload: "Upload"
+    },
+    segmentationResult: {
+        message: "Swipe right to see suggested recipes",
+        detected: "detected: ",
+        recipe_no: "recipes found: ",
+        backToCamera: "Back to camera",
+        loadMore: "Load more recipes"
+    },
+    recipe: {
+        ingredients: "Ingredients:",
+        missing: "What's missing:",
+        steps: "Steps:"
+    },
+};

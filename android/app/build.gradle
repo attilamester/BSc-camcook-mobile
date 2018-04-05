@@ -143,9 +143,10 @@ android {
 }
 
 dependencies {
+    compile project(':react-native-i18n')
     compile project(':react-native-image-crop-picker')
     compile project(':react-native-vector-icons')
-    compile project(':react-native-camera')
+    // compile project(':react-native-camera')
     compile (project(':react-native-camera')) {
         exclude group: "com.google.android.gms"
     }
