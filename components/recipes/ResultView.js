@@ -72,10 +72,12 @@ console.log(I18n.locale)
             <View style={{flex: 1, flexDirection: 'row', justifyContent: 'flex-end', width: MODAL_WIDTH
                 }}>
                 <Icon.Button
+                    underlayColor="transparent"
+                    activeOpacity={1}
                     name="more-vert"
                     size={40}
                     color={this.state.moreIconIsSelected ? MAGIC_RED_COLOR : "white"}
-                    backgroundColor='rgba(0, 0, 0, 0)'
+                    backgroundColor='transparent'
                     borderRadius={0}
                     onPress={this._modalWillOpen}>
                 </Icon.Button>
