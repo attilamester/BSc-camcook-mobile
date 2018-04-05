@@ -1,10 +1,12 @@
 import {StyleSheet, Dimensions} from 'react-native';
 
+export const CAPTURE_BUTTON_COLOR= 'white';
 export const MAGIC_RED_COLOR     = "rgb(90, 5, 5)";
-export const MAGIC_RED_COLOR_HEX = "#5a0505";
 export const MAGIC_GREEN_COLOR   = "rgb(5, 90, 5)";
 export const MAGIC_BLACK_OVERLAY = "rgba(0, 0, 0, 0.75)";
 export const NAV_HEIGHT = 60;
+export const SIDE_BAR_ITEM_HEIGHT = 54;
+export const SIDE_BAR_FONT_SIZE = 14;
 export const STYLES = StyleSheet.create({
     CONTAINER: {
         flex: 1,
@@ -14,7 +16,6 @@ export const STYLES = StyleSheet.create({
         width: Dimensions.get('window').width,
     },
     NAVIGATION_BAR: {
-        flex: 1,
         position: 'absolute',
         zIndex: 100,
         top:  0,

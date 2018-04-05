@@ -26,7 +26,9 @@ export default {
     segmentationResult: {
         message: "Swipe right to see suggested recipes",
         detected: "detected: ",
-        recipe_no: "recipes found: "
+        recipe_no: "recipes found: ",
+        backToCamera: "Back to camera",
+        loadMore: "Load more recipes"
     },
     recipe: {
         ingredients: "Ingredients:",

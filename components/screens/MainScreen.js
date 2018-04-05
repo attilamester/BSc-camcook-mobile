@@ -14,8 +14,7 @@ import PicturePreview               from '../take_picture/PicturePreview';
 import ResultView                   from '../recipes/ResultView';
 import Icon                         from 'react-native-vector-icons/MaterialIcons';
 import {STYLES, 
-    MAGIC_RED_COLOR, 
-    MAGIC_RED_COLOR_HEX,
+    MAGIC_RED_COLOR,
     MAGIC_BLACK_OVERLAY}            from '../../styles/Style'
 import NavigationBar                from '../util/NavigationBar'
 import Loading                      from '../util/Loading'
@@ -174,8 +173,8 @@ export default class MainScreen extends Component {
     getHamburgerColor = () => {
         switch (this.state.action) {
             default:                    return 'white';
-            case ACTION.CAMERA:         return MAGIC_RED_COLOR;
-            case ACTION.PICTURE_PREVIEW:return MAGIC_RED_COLOR;
+            case ACTION.CAMERA:         return 'white';
+            case ACTION.PICTURE_PREVIEW:return 'white';
             case ACTION.RESULT_ARRIVED: return 'white';
         }
     }
@@ -227,13 +226,19 @@ export default class MainScreen extends Component {
                 return (<ResultView
                             base64_segmented_img={this.state.base64_segmented_img}
                             detected_objects={this.state.detected_objects}
+                            navigation={this.props.navigation}
                             recipes={this.state.recipes}
                         />)
 
             }
     }
-
+    
     render() {
+        if (this.props.navigation.state.params && this.props.navigation.state.params.navigatedFromResultView) {
+            this.props.navigation.state.params.navigatedFromResultView = false;
+            this.state.action = ACTION.CAMERA;
+        }
+        
         return (
             <View style={STYLES.CONTAINER}>
                 <NavigationBar
