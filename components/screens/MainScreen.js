@@ -119,7 +119,7 @@ export default class MainScreen extends Component {
     }
 
     doSend = () => {
-        this.setState({action: ACTION.NONE});
+        this.setState({action: ACTION.LOADING});
 
         const data = new FormData();
         data.append(UPLOAD_IMAGE_NAME, {
@@ -180,6 +180,7 @@ export default class MainScreen extends Component {
     }
 
     getComponent = () => {
+        console.log(this.state.action);
         switch (this.state.action) {
             case ACTION.CAMERA:
                 return (
@@ -238,7 +239,7 @@ export default class MainScreen extends Component {
             this.props.navigation.state.params.navigatedFromResultView = false;
             this.state.action = ACTION.CAMERA;
         }
-        
+
         return (
             <View style={STYLES.CONTAINER}>
                 <NavigationBar

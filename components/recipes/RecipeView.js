@@ -51,7 +51,7 @@ export default class RecipeView extends Component {
 
     renderRecipeListItem = ({item}, icon_name, icon_color, icon_size) => {
         return (
-        <View style={{flex: 1, flexDirection: 'row', justifyContent:'flex-start', alignItems: 'flex-start', paddingRight: LIST_ICON_SIZE}}>
+        <View style={{flex: 1, flexDirection: 'row', justifyContent:'flex-start', alignItems: 'center', paddingRight: LIST_ICON_SIZE}}>
             <Icon name={icon_name} size={icon_size} color={icon_color} fontWeight={'bold'}/>
             <Text style={[STYLES.BLACK, STYLES.RECIPE_LIST_ITEM]}>            
                 {item.text}
