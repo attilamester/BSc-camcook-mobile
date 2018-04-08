@@ -13,9 +13,8 @@ import CaptureButton                from '../take_picture/CaptureButton';
 import PicturePreview               from '../take_picture/PicturePreview';
 import ResultView                   from '../recipes/ResultView';
 import Icon                         from 'react-native-vector-icons/MaterialIcons';
-import {STYLES, 
-    MAGIC_RED_COLOR,
-    MAGIC_BLACK_OVERLAY}            from '../../styles/Style'
+import {STYLES,
+    STYLE_CONSTANTS}                from '../../styles/Style'
 import NavigationBar                from '../util/NavigationBar'
 import Loading                      from '../util/Loading'
 import {ReadDatabase}               from '../../util/Util'
@@ -165,7 +164,7 @@ export default class MainScreen extends Component {
             default:            return {};
             case ACTION.CAMERA: 
             case ACTION.PICTURE_PREVIEW: return {
-                backgroundColor: MAGIC_BLACK_OVERLAY
+                backgroundColor: STYLE_CONSTANTS.MAGIC_BLACK_OVERLAY
             };
         }
     }

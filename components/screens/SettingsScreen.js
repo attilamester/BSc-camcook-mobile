@@ -9,9 +9,8 @@ import {
     MultiWriteDatabase,
     GetLanguageFromLocale,
     WriteDatabase}                      from '../../util/Util';
-import {STYLES, 
-    MAGIC_RED_COLOR, 
-    NAV_HEIGHT}                         from '../../styles/Style';
+import {STYLES,
+    STYLE_CONSTANTS}                    from '../../styles/Style';
 import {APP_DEFAULT_LANGUAGE}           from '../../util/Config';
 import DATABASE                         from '../../util/database.json';
 import RadioForm                        from 'react-native-simple-radio-button'
@@ -99,17 +98,17 @@ export default class Settings extends Component {
             <NavigationBar 
                 onClickMethod={() => this.props.navigation.navigate('DrawerOpen')}
                 navBarStyle={{}}
-                hamburgerColor={MAGIC_RED_COLOR} />
+                hamburgerColor={STYLE_CONSTANTS.MAGIC_RED_COLOR} />
 
             { this.state.loadingDatabase ? (<Loading />) : 
             (
-            <View style={{flex: 1, width: '100%', paddingTop: NAV_HEIGHT, paddingHorizontal: 20}}>
+            <View style={{flex: 1, width: '100%', paddingTop: STYLE_CONSTANTS.NAV_HEIGHT, paddingHorizontal: 20}}>
 
                 {/* Language */}
 
                 <View style={{width: '100%', justifyContent: "flex-start"}}>
                     <View style={{flexDirection: 'row'}}>
-                        <Icon name="chevron-right" size={27} color={MAGIC_RED_COLOR} fontWeight={'bold'}/>
+                        <Icon name="chevron-right" size={27} color={STYLE_CONSTANTS.MAGIC_RED_COLOR} fontWeight={'bold'}/>
                         <Text style={STYLES.SETTINGS_LABEL}>{I18n.t('settings.language')}</Text>
                     </View>
                     <Picker selectedValue={this.state.language}
@@ -123,7 +122,7 @@ export default class Settings extends Component {
 
                 <View style={{width: '100%', justifyContent: "flex-start"}}>
                     <View style={{flexDirection: 'row'}}>
-                        <Icon name="chevron-right" size={27} color={MAGIC_RED_COLOR} fontWeight={'bold'}/>
+                        <Icon name="chevron-right" size={27} color={STYLE_CONSTANTS.MAGIC_RED_COLOR} fontWeight={'bold'}/>
                         <Text style={STYLES.SETTINGS_LABEL}>{I18n.t('settings.site')}</Text>
                     </View>
                     <Picker selectedValue={this.state.site}
@@ -140,7 +139,7 @@ export default class Settings extends Component {
 
                 <View style={{width: '100%', justifyContent: "flex-start"}}>
                     <View style={{flexDirection: 'row'}}>
-                        <Icon name="chevron-right" size={27} color={MAGIC_RED_COLOR} fontWeight={'bold'}/>
+                        <Icon name="chevron-right" size={27} color={STYLE_CONSTANTS.MAGIC_RED_COLOR} fontWeight={'bold'}/>
                         <Text style={STYLES.SETTINGS_LABEL}>{I18n.t('settings.recipeCount')}</Text>
                     </View>
                     <Picker selectedValue={this.state.recipeCount}

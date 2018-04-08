@@ -4,9 +4,7 @@ import {View, FlatList, Text, Picker,
 import {Button}                         from 'react-native-material-ui';
 import {
     STYLES,
-    SIDE_BAR_FONT_SIZE,
-    SIDE_BAR_ITEM_HEIGHT,
-    MAGIC_RED_COLOR}                    from '../../styles/Style';
+    STYLE_CONSTANTS}                    from '../../styles/Style';
 import SegmentationPreview              from './SegmentationPreview';
 import RecipeView                       from './RecipeView';
 import Icon                             from 'react-native-vector-icons/MaterialIcons';
@@ -68,15 +66,15 @@ console.log(I18n.locale)
                     renderItem={this.renderPreviewOrRecipe}
                 />
             </View>
-        <View style={{position: 'absolute', top: 0, right: 0, width: MODAL_WIDTH, zIndex: 200}}>
-            <View style={{flex: 1, flexDirection: 'row', justifyContent: 'flex-end', width: MODAL_WIDTH
-                }}>
+        <View style={{position: 'absolute', top: 0, right: 0, width: MODAL_WIDTH, zIndex: 200, height: STYLE_CONSTANTS.NAV_HEIGHT}}>
+            <View style={{flex: 1, justifyContent: 'center', alignItems: 'flex-end'}}>
                 <Icon.Button
                     underlayColor="transparent"
                     activeOpacity={1}
                     name="more-vert"
-                    size={40}
-                    color={this.state.moreIconIsSelected ? MAGIC_RED_COLOR : "white"}
+                    size={30}
+                    style={{paddingHorizontal: 0}}
+                    color={this.state.moreIconIsSelected ? STYLE_CONSTANTS.MAGIC_RED_COLOR : "white"}
                     backgroundColor='transparent'
                     borderRadius={0}
                     onPress={this._modalWillOpen}>
@@ -92,7 +90,7 @@ console.log(I18n.locale)
                     top:0,
                     right: 0,
                 }}
-                dropdownStyle={{height: 3 * SIDE_BAR_ITEM_HEIGHT + 2, borderWidth: 0}}
+                dropdownStyle={{height: 3 * STYLE_CONSTANTS.SIDE_BAR_ITEM_HEIGHT + 2, borderWidth: 0}}
                 showsVerticalScrollIndicator={false}
                 onDropdownWillHide={this._modalWillHide}
                 
@@ -121,13 +119,15 @@ console.log(I18n.locale)
                     flex: 1,
                     flexDirection: 'row',
                     justifyContent: 'flex-end',
+                    alignItems: 'center',
                     backgroundColor: 'white',
-                    height: SIDE_BAR_ITEM_HEIGHT,
+                    height: STYLE_CONSTANTS.NAV_HEIGHT,
                     width: MODAL_WIDTH}}>
                     <Icon.Button
                         name="more-vert"
-                        size={40}
-                        color={this.state.moreIconIsSelected ? MAGIC_RED_COLOR : "white"}
+                        size={30}
+                        style={{paddingHorizontal: 0}}
+                        color={this.state.moreIconIsSelected ? STYLE_CONSTANTS.MAGIC_RED_COLOR : "white"}
                         backgroundColor='rgba(0, 0, 0, 0)'
                         borderRadius={0}>
                     </Icon.Button>
@@ -142,7 +142,7 @@ console.log(I18n.locale)
                         justifyContent: 'center',
                         alignItems: 'flex-end',
                         paddingHorizontal: 20,
-                        height: SIDE_BAR_ITEM_HEIGHT,
+                        height: STYLE_CONSTANTS.SIDE_BAR_ITEM_HEIGHT,
                         width: MODAL_WIDTH}}>
                         <View style={{width:'100%', flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center'}}>
                             <Icon name={this._modalIcons[index - 1]} size={30} style={{marginRight: 5}}/>
@@ -150,7 +150,7 @@ console.log(I18n.locale)
                                 numberOfLines={1}
                                 style={{
                                 fontWeight: 'bold',
-                                fontSize: SIDE_BAR_FONT_SIZE
+                                fontSize: STYLE_CONSTANTS.SIDE_BAR_FONT_SIZE
                             }}>{option}</Text>
                         </View>
                     </View>
