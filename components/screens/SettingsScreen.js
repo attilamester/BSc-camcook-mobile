@@ -1,5 +1,6 @@
 import React, {Component}               from 'react';
-import {View, Text, Alert, Picker}      from 'react-native';
+import {View, Text, Alert, Picker, 
+    TextInput}                          from 'react-native';
 import {Button}                         from 'react-native-material-ui';
 import Icon                             from 'react-native-vector-icons/MaterialIcons';
 import NavigationBar                    from '../util/NavigationBar'
@@ -11,7 +12,8 @@ import {
     WriteDatabase}                      from '../../util/Util';
 import {STYLES,
     STYLE_CONSTANTS}                    from '../../styles/Style';
-import {APP_DEFAULT_LANGUAGE}           from '../../util/Config';
+import {APP_DEFAULT_LANGUAGE, 
+    SERVER_URL}                         from '../../util/Config';
 import DATABASE                         from '../../util/database.json';
 import RadioForm                        from 'react-native-simple-radio-button'
 import I18n                             from '../../util/i18n/i18n';
@@ -48,7 +50,8 @@ export default class Settings extends Component {
                     loadingDatabase: false,
                     language:    settings.language,
                     site:        settings.site        ? settings.site        : DATABASE.sites[0],
-                    recipeCount: settings.recipeCount ? settings.recipeCount : DATABASE.recipeCountMin
+                    recipeCount: settings.recipeCount ? settings.recipeCount : DATABASE.recipeCountMin,
+                    serverURL:   settings.serverURL   ? settings.serverURL   : SERVER_URL
                 });
             }
         });
@@ -62,7 +65,8 @@ export default class Settings extends Component {
         let language    = GetLanguageFromLocale(I18n.locale);
         let site        = await ReadDatabase("site");
         let recipeCount = await ReadDatabase("recipeCount");
-        return {language: language, site: site, recipeCount: recipeCount};
+        let serverURL   = await ReadDatabase("serverURL");
+        return {language: language, site: site, recipeCount: recipeCount, serverURL: serverURL};
     }
 
     updateLanguage = (newLang) => {
@@ -92,6 +96,33 @@ export default class Settings extends Component {
         });
     }
 
+    updateServerURL = (text) => {
+        this.setState({"serverURL": text}, () => {
+            if (!WriteDatabase("serverURL", text)) {
+                Alert("Warning", "Some settings could not be saved");
+            }
+        });
+    }
+
+    _renderSetting = (settingLabel, selectedValue, onValueSelect, label_values) => {
+        return (
+        <View style={{width: '100%', justifyContent: "flex-start"}}>
+            <View style={{flexDirection: 'row'}}>
+                <Icon name="chevron-right" size={27} color={STYLE_CONSTANTS.MAGIC_RED_COLOR} fontWeight={'bold'}/>
+                <Text style={STYLES.SETTINGS_LABEL}>{settingLabel}</Text>
+            </View>
+            <Picker selectedValue={selectedValue}
+                    onValueChange={(itemValue, intemKey) => onValueSelect(itemValue)}>
+                {
+                    label_values.map(([label, value]) => (
+                        <Picker.Item label={label} value={value} key={value} />
+                    ))
+                }
+            </Picker>
+        </View>
+        )
+    }
+
     render () {
         return (
         <View style={STYLES.CONTAINER}>
@@ -105,56 +136,58 @@ export default class Settings extends Component {
             <View style={{flex: 1, width: '100%', paddingTop: STYLE_CONSTANTS.NAV_HEIGHT, paddingHorizontal: 20}}>
 
                 {/* Language */}
-
-                <View style={{width: '100%', justifyContent: "flex-start"}}>
-                    <View style={{flexDirection: 'row'}}>
-                        <Icon name="chevron-right" size={27} color={STYLE_CONSTANTS.MAGIC_RED_COLOR} fontWeight={'bold'}/>
-                        <Text style={STYLES.SETTINGS_LABEL}>{I18n.t('settings.language')}</Text>
-                    </View>
-                    <Picker selectedValue={this.state.language}
-                            onValueChange={(itemValue, intemKey) => this.updateLanguage(itemValue)}>
-                        <Picker.Item label={"HU"} value="hu" />
-                        <Picker.Item label={"EN"} value="en" />
-                    </Picker>
-                </View>
+                {
+                    this._renderSetting(
+                        I18n.t('settings.language'), 
+                        this.state.language,
+                        this.updateLanguage,
+                        [["HU", "hu"], ["EN", "en"]]
+                    )
+                }
 
                 {/* Scraper-site */}
-
-                <View style={{width: '100%', justifyContent: "flex-start"}}>
-                    <View style={{flexDirection: 'row'}}>
-                        <Icon name="chevron-right" size={27} color={STYLE_CONSTANTS.MAGIC_RED_COLOR} fontWeight={'bold'}/>
-                        <Text style={STYLES.SETTINGS_LABEL}>{I18n.t('settings.site')}</Text>
-                    </View>
-                    <Picker selectedValue={this.state.site}
-                            onValueChange={this.updateSite}>
-                        {
-                            DATABASE.sites.map((site) => (
-                                <Picker.Item label={site} value={site} key={site} />
-                            ))
-                        }
-                    </Picker>
-                </View>
+                {
+                    this._renderSetting(
+                        I18n.t('settings.site'), 
+                        this.state.site,
+                        this.updateSite,
+                        DATABASE.sites.map((site) => [site, site])
+                    )
+                }
 
                 {/* Max. recipes / request */}
+                {
+                    this._renderSetting(
+                        I18n.t('settings.recipeCount'), 
+                        this.state.recipeCount,
+                        this.updateRecipeCount,
+                        Array(parseInt(DATABASE.recipeCountMax) - parseInt(DATABASE.recipeCountMin) + 1).fill().map((_, i) => 
+                            {
+                                let index = String(i + parseInt(DATABASE.recipeCountMin));
+                                return [index, index];
+                            }
+                        )
+                    )
+                }
 
+                {/* Server IP */}
                 <View style={{width: '100%', justifyContent: "flex-start"}}>
                     <View style={{flexDirection: 'row'}}>
                         <Icon name="chevron-right" size={27} color={STYLE_CONSTANTS.MAGIC_RED_COLOR} fontWeight={'bold'}/>
-                        <Text style={STYLES.SETTINGS_LABEL}>{I18n.t('settings.recipeCount')}</Text>
+                        <Text style={STYLES.SETTINGS_LABEL}>{I18n.t('settings.serverURL')}</Text>
                     </View>
-                    <Picker selectedValue={this.state.recipeCount}
-                            onValueChange={this.updateRecipeCount}>
-                        {
-                            Array(parseInt(DATABASE.recipeCountMax) - parseInt(DATABASE.recipeCountMin) + 1).fill().map((_, i) => 
-                                {
-                                    let index = String(i + parseInt(DATABASE.recipeCountMin));
-                                    return (<Picker.Item label={index} value={index} key={index} />);
-                                }
-                            )
-                        }
-                    </Picker>
+                    <TextInput
+                        underlineColorAndroid='transparent'
+                        style={{
+                            fontSize: 16,
+                            height: 40,
+                            borderBottomColor: STYLE_CONSTANTS.MAGIC_RED_COLOR, 
+                            borderBottomWidth: 2}}
+                        onChangeText={this.updateServerURL}
+                        value={this.state.serverURL}
+                    />
                 </View>
-
+                
             </View>
             )}
         </View>

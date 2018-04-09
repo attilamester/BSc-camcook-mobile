@@ -19,7 +19,6 @@ export default class ResultView extends Component {
         super(props);
 
         console.log("=== ResultView constr. ===");
-console.log(I18n.locale)
         // Generate random key-string for preview page; not to ever happen, that a recipe has same title as this key
         preview_page_id = (Math.floor(Math.random() * 1000 + 1000)).toString();
 

@@ -31,6 +31,9 @@ const ACTION = {
     RESULT_ARRIVED: 5,
 };
 
+const REQUEST_TIMEOUT = 10000;
+const SHOWING_DEFAULT_MESSAGE = "Showing results for default scenario."
+
 var previousState = null;
 
 export default class MainScreen extends Component {    
@@ -119,27 +122,49 @@ export default class MainScreen extends Component {
 
     doSend = () => {
         this.setState({action: ACTION.LOADING});
+                
+        this._timeout = null;
 
-        const data = new FormData();
+        let tryRequestServer = new Promise((resolve, reject) => {
+            this._timeout = setTimeout(() => {
+                reject(new Error("Request timeout reached"));
+            }, REQUEST_TIMEOUT);
+
+            this._fetchRequest();
+        });
+        
+        tryRequestServer.catch(error => {
+            this._timeout = null;
+            Alert.alert(error.message, SHOWING_DEFAULT_MESSAGE);
+            this.setState({action: ACTION.RESULT_ARRIVED});
+        });
+    }
+
+    _fetchRequest = () => {
+        let data = new FormData();
         data.append(UPLOAD_IMAGE_NAME, {
             uri: this.state.imagePath,
             type: 'image/jpeg',
-            name: UPLOAD_IMAGE_NAME
+            name: 'image.jpg'
         });
-        
+
         fetch(SERVER_URL, {
             method: 'post',
             body: data,
             headers: {
-                'Accept': 'application/json',
+                Accept: 'application/json',
                 'Content-Type': 'multipart/form-data',
             }
         })
-        .then(response => {
+        .then((response) => {
+            if (this._timeout == null) {
+                return;
+            }
+            clearTimeout(this._timeout);
+            this._timeout = null;
+
             console.log("=== Response ===")
-            // console.log(response)
-            console.log("================")
-            // data = JSON.parse(response["_bodyInit"])
+            let data = JSON.parse(response["_bodyInit"]);
             // console.log(data["recipes"])
             
             this.setState({
@@ -149,12 +174,11 @@ export default class MainScreen extends Component {
                 detected_objects:       data["detected_objects"]
             });
         })
-        .catch((err) => {
-            console.log(err)
+        .catch(error => {
+            console.log(error)
             // Alert.alert("Something went wrong", "Check yout internet connection and try again.");
             // this.setState({action: ACTION.CAMERA});
-
-            Alert.alert("Network failure", "Showing results for default scenario.");
+            Alert.alert("Network failure", SHOWING_DEFAULT_MESSAGE);
             this.setState({action: ACTION.RESULT_ARRIVED});
         });
     }
@@ -179,7 +203,6 @@ export default class MainScreen extends Component {
     }
 
     getComponent = () => {
-        console.log(this.state.action);
         switch (this.state.action) {
             case ACTION.CAMERA:
                 return (

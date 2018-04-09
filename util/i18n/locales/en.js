@@ -17,7 +17,8 @@ export default {
     settings: {
         language: "App language:",
         site: "Recipe-site:",
-        recipeCount: "No. of shown recipes:"
+        recipeCount: "No. of shown recipes:",
+        serverURL: 'Server URL:'
     },
     preview: {
         cancel: "Cancel",

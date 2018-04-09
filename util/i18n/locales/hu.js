@@ -17,7 +17,8 @@ export default {
     settings: {
         language: "Alkalmazás nyelve:",
         site: "Recept-weboldal:",
-        recipeCount: "Lekért receptek száma:"
+        recipeCount: "Lekért receptek száma:",
+        serverURL: 'Szerver URL:'
     },
     preview: {
         cancel: "Mégse",
