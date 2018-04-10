@@ -175,7 +175,14 @@ export default class MainScreen extends Component {
             });
         })
         .catch(error => {
+            if (this._timeout == null) {
+                return;
+            }
+            clearTimeout(this._timeout);
+            this._timeout = null;
+
             console.log(error)
+            
             // Alert.alert("Something went wrong", "Check yout internet connection and try again.");
             // this.setState({action: ACTION.CAMERA});
             Alert.alert("Network failure", SHOWING_DEFAULT_MESSAGE);

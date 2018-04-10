@@ -96,12 +96,10 @@ export default class Settings extends Component {
         });
     }
 
-    updateServerURL = (text) => {
-        this.setState({"serverURL": text}, () => {
-            if (!WriteDatabase("serverURL", text)) {
-                Alert("Warning", "Some settings could not be saved");
-            }
-        });
+    updateServerURL = () => {
+        if (!WriteDatabase("serverURL", this.state.serverURL)) {
+            Alert("Warning", "Some settings could not be saved");
+        }
     }
 
     _renderSetting = (settingLabel, selectedValue, onValueSelect, label_values) => {
@@ -183,7 +181,8 @@ export default class Settings extends Component {
                             height: 40,
                             borderBottomColor: STYLE_CONSTANTS.MAGIC_RED_COLOR, 
                             borderBottomWidth: 2}}
-                        onChangeText={this.updateServerURL}
+                        onChangeText={(text) => this.setState({serverURL: text})}
+                        onEndEditing={this.updateServerURL}
                         value={this.state.serverURL}
                     />
                 </View>
