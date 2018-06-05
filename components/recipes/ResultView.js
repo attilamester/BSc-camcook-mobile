@@ -30,9 +30,11 @@ export default class ResultView extends Component {
                 "detected_objects": this.props.detected_objects
             }
         ];
-        pages = pages.concat(this.props.recipes.map(
-            (recipe) => { recipe["key"] = recipe["title"]; return recipe; })
-        );
+        if (this.props.recipes.length != 0) {
+            pages = pages.concat(this.props.recipes.map(
+                (recipe) => { recipe["key"] = recipe["title"]; return recipe; })
+            );
+        }
         
         this.state = {
             'recipes': this.props.recipes,
@@ -95,7 +97,7 @@ export default class ResultView extends Component {
                 
                 renderRow={this._renderModalOption}
                 renderSeparator={() => (null)}
-                onSelect={(index, value) => this._modalActions[index - 1]()}
+                onSelect={(index, value) => index != 0 ? this._modalActions[index - 1]():null }
             />
         </View>
         </View>

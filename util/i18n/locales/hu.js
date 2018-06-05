@@ -2,7 +2,8 @@ export default {
     ingredients: {
         milk:     "tej",
         cheese:   "sajt",
-        butter:   "vaj"
+        butter:   "vaj",
+        yogurt:   "joghurt"
     },
     languageBindings: {
         hu: "Magyar",

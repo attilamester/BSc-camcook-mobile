@@ -31,7 +31,7 @@ const ACTION = {
     RESULT_ARRIVED: 5,
 };
 
-const REQUEST_TIMEOUT = 10000;
+const REQUEST_TIMEOUT = 300000;
 const SHOWING_DEFAULT_MESSAGE = "Showing results for default scenario."
 
 var previousState = null;
@@ -65,6 +65,13 @@ export default class MainScreen extends Component {
                 this.setState({delayCameraLoading: false});
             }
         }, 500);
+
+        
+        ReadDatabase("serverURL").then((value) => {
+            this._site = value;
+            // Alert.alert(this._site);
+            this._site = this._site ? this._site : SERVER_URL;
+        })
     }
 
     componentWillUnmount = () => {
@@ -76,6 +83,23 @@ export default class MainScreen extends Component {
     handleError = (error) => {
         console.log(error);
         this.setState({ action: ACTION.ERROR });
+    }
+
+    openFolderImage = () => {
+        ImagePicker.openPicker({
+            width: 300,
+            height: 400,
+            cropping: false
+        }).then(data => {
+            this.setState({
+                imagePath: data.path,
+                action: ACTION.PICTURE_PREVIEW,
+            });
+
+        })
+        .catch(err => {
+            this.setState({action: ACTION.CAMERA });
+        });
     }
 
     capture = () => {
@@ -147,8 +171,8 @@ export default class MainScreen extends Component {
             type: 'image/jpeg',
             name: 'image.jpg'
         });
-
-        fetch(SERVER_URL, {
+        // Alert.alert(this._site);
+        fetch(this._site, {
             method: 'post',
             body: data,
             headers: {
@@ -224,6 +248,28 @@ export default class MainScreen extends Component {
                         </Camera>
                         )
                     }
+                        <View style={{
+                            position: 'absolute',
+                            zIndex: 100,
+                            top:  0,
+                            right:0,
+                            width: 60,
+                            height: STYLE_CONSTANTS.NAV_HEIGHT,
+                            alignItems: 'flex-end',
+                            backgroundColor: 'rgba(0, 0, 0, 0)'}}>
+                            <View style={{width: 60, flex: 1, justifyContent: 'center'}}>
+                            <Icon.Button 
+                                underlayColor="transparent"
+                                activeOpacity={1}
+                                name="folder"
+                                size={30} 
+                                color={this.props.hamburgerColor} 
+                                // style={{borderWidth: 1, borderColor: 'red'}}
+                                backgroundColor={'transparent'}
+                                onPress={this.openFolderImage} >
+                            </Icon.Button>
+                            </View>
+                        </View>
                         <CaptureButton onClickMethod={this.capture} />
                     </View>
                 );

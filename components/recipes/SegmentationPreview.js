@@ -31,7 +31,7 @@ export default class SegmentationPreview extends Component {
                 
                 <View style={STYLES.PREVIEW_BOTTOM_TEXT_CONTAINER}>
                     <Text style={STYLES.PREVIEW_BOTTOM_TEXT}>
-                        {I18n.t('segmentationResult.message')}
+                        {this.state.recipe_no ? I18n.t('segmentationResult.message'):''}
                     </Text>
                     
                     <View style={{flexDirection: 'row', justifyContent:'flex-start', alignItems: 'flex-start'}}>
