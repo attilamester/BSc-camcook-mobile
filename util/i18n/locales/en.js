@@ -12,7 +12,8 @@ export default {
     // React Navigator - Drawer
     drawerLabel: {
         main: "Main page",
-        settings: "Settings"
+        settings: "Settings",
+        history: "History"
     },
     // Screen specific content
     settings: {

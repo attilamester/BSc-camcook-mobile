@@ -12,7 +12,8 @@ export default {
     // React Navigator - Drawer
     drawerLabel: {
         main: "Főoldal",
-        settings: "Beállítások"
+        settings: "Beállítások",
+        history: "Előzmények"
     },
     // Screen specific content
     settings: {

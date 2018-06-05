@@ -69,6 +69,7 @@ export default class SideBar extends Component {
                 <View style={{paddingTop: 8,}}>
                     {this.renderSideBarItem(this.state.activeIndex == 0, I18n.t('drawerLabel.main'),     "home",     "MainScreen", 0)}
                     {this.renderSideBarItem(this.state.activeIndex == 1, I18n.t('drawerLabel.settings'), "settings", "SettingsScreen", 1)}
+                    {this.renderSideBarItem(this.state.activeIndex == 2, I18n.t('drawerLabel.history'),  "history",  "HistoryScreen", 2)}
                 </View>
             </SafeAreaView>
         </ScrollView>
