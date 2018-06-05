@@ -17,7 +17,7 @@ import {STYLES,
     STYLE_CONSTANTS}                from '../../styles/Style'
 import NavigationBar                from '../util/NavigationBar'
 import Loading                      from '../util/Loading'
-import {ReadDatabase}               from '../../util/Util'
+import {ReadDatabase, WriteDatabase}               from '../../util/Util'
 import {SERVER_URL, CROP_SIZE, UPLOAD_IMAGE_NAME} from '../../util/Config';
 import DEFAULT_RECIPES              from '../../util/default_recipes.json';
 import I18n                         from '../../util/i18n/i18n';
@@ -160,6 +160,7 @@ export default class MainScreen extends Component {
         tryRequestServer.catch(error => {
             this._timeout = null;
             Alert.alert(error.message, SHOWING_DEFAULT_MESSAGE);
+            this.saveToHistory(this.state.base64_segmented_img, this.state.detected_objects, this.state.recipes);
             this.setState({action: ACTION.RESULT_ARRIVED});
         });
     }
@@ -191,6 +192,8 @@ export default class MainScreen extends Component {
             let data = JSON.parse(response["_bodyInit"]);
             // console.log(data["recipes"])
             
+            this.saveToHistory(data["base64_segmented_img"], data["detected_objects"], data["recipes"]);
+
             this.setState({
                 action: ACTION.RESULT_ARRIVED, 
                 recipes:                data["recipes"],
@@ -210,8 +213,28 @@ export default class MainScreen extends Component {
             // Alert.alert("Something went wrong", "Check yout internet connection and try again.");
             // this.setState({action: ACTION.CAMERA});
             Alert.alert("Network failure", SHOWING_DEFAULT_MESSAGE);
+            this.saveToHistory(this.state.base64_segmented_img, this.state.detected_objects, this.state.recipes);
             this.setState({action: ACTION.RESULT_ARRIVED});
         });
+    }
+
+    saveToHistory = async (base64_segmented_img, detected_objects, recipes) => {
+        console.log("-- Saving to history")
+        let history  = await ReadDatabase("history");
+        if (history == null) {
+            history = [];
+        } else {
+            history = JSON.parse(history);
+        }
+        let now = new Date();
+        history.unshift({
+            date: now.toDateString(),
+            base64_segmented_img: base64_segmented_img,
+            detected_objects: detected_objects,
+            recipes: recipes
+        });
+        let state = await WriteDatabase("history", JSON.stringify(history));
+        console.log("-- save: " + state)
     }
 
     getNavBarStyle = () => {

@@ -37,8 +37,7 @@ export default class HistoryScreen extends Component {
     }
 
     componentDidMount = () => {
-        this.getSettings().then((settings) => {
-            // console.log(settings);
+        this.readDatabase().then((data) => {
     
             if (!this._unmounted) {
                 /**
@@ -46,23 +45,37 @@ export default class HistoryScreen extends Component {
                  * During this wait, component may have been reinitialized, due to local change.
                  * This does happen, on app start.
                  */
+                if (data.history == null) {
+                    Alert.alert("Empty history", "Take some photos to create your history.", 
+                        [
+                            {text: 'OK', onPress: () => this.props.navigation.navigate('MainScreen')}
+                        ],
+                        {
+                            onDismiss: () => this.props.navigation.navigate('MainScreen')
+                        }
+                    );
+                    return;
+                }
                 this.setState({
                     loadingDatabase: false,
-                    language:    settings.language
+                    history: data.history
+                    // language:    settings.language
                 });
+                console.log("=== History ===")
+                console.log(data.history);
             }
         });
     }
 
     componentWillUnmount() {
         this._unmounted = true;
-     }
-
-    getSettings = async () => {
-        let language    = GetLanguageFromLocale(I18n.locale);
-        return {language: language};
     }
 
+    readDatabase = async () => {
+        let language = GetLanguageFromLocale(I18n.locale);
+        let history  = await ReadDatabase("history");
+        return {language: language, history: history};
+    }
     
     render () {
         return (
@@ -76,7 +89,6 @@ export default class HistoryScreen extends Component {
             (
             <View style={{flex: 1, width: '100%', paddingTop: STYLE_CONSTANTS.NAV_HEIGHT, paddingHorizontal: 20}}>
 
-               <Text>Szia</Text>
                 
             </View>
             )}

@@ -43,6 +43,7 @@ export async function WriteDatabase(key, value) {
         await AsyncStorage.setItem(key, value);
         return true;
     } catch (error) {
+        console.log(error)
         return false;
     }
 }
