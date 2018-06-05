@@ -2,7 +2,8 @@ export default {
     ingredients: {
         milk:     "tej",
         cheese:   "sajt",
-        butter:   "vaj"
+        butter:   "vaj",
+        yogurt:   "joghurt"
     },
     languageBindings: {
         hu: "Magyar",
@@ -17,7 +18,8 @@ export default {
     settings: {
         language: "Alkalmazás nyelve:",
         site: "Recept-weboldal:",
-        recipeCount: "Lekért receptek száma:"
+        recipeCount: "Lekért receptek száma:",
+        serverURL: 'Szerver URL:'
     },
     preview: {
         cancel: "Mégse",

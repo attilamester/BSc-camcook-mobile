@@ -13,9 +13,8 @@ import CaptureButton                from '../take_picture/CaptureButton';
 import PicturePreview               from '../take_picture/PicturePreview';
 import ResultView                   from '../recipes/ResultView';
 import Icon                         from 'react-native-vector-icons/MaterialIcons';
-import {STYLES, 
-    MAGIC_RED_COLOR,
-    MAGIC_BLACK_OVERLAY}            from '../../styles/Style'
+import {STYLES,
+    STYLE_CONSTANTS}                from '../../styles/Style'
 import NavigationBar                from '../util/NavigationBar'
 import Loading                      from '../util/Loading'
 import {ReadDatabase}               from '../../util/Util'
@@ -31,6 +30,9 @@ const ACTION = {
     NONE: 42,
     RESULT_ARRIVED: 5,
 };
+
+const REQUEST_TIMEOUT = 300000;
+const SHOWING_DEFAULT_MESSAGE = "Showing results for default scenario."
 
 var previousState = null;
 
@@ -63,6 +65,13 @@ export default class MainScreen extends Component {
                 this.setState({delayCameraLoading: false});
             }
         }, 500);
+
+        
+        ReadDatabase("serverURL").then((value) => {
+            this._site = value;
+            // Alert.alert(this._site);
+            this._site = this._site ? this._site : SERVER_URL;
+        })
     }
 
     componentWillUnmount = () => {
@@ -74,6 +83,23 @@ export default class MainScreen extends Component {
     handleError = (error) => {
         console.log(error);
         this.setState({ action: ACTION.ERROR });
+    }
+
+    openFolderImage = () => {
+        ImagePicker.openPicker({
+            width: 300,
+            height: 400,
+            cropping: false
+        }).then(data => {
+            this.setState({
+                imagePath: data.path,
+                action: ACTION.PICTURE_PREVIEW,
+            });
+
+        })
+        .catch(err => {
+            this.setState({action: ACTION.CAMERA });
+        });
     }
 
     capture = () => {
@@ -119,28 +145,50 @@ export default class MainScreen extends Component {
     }
 
     doSend = () => {
-        this.setState({action: ACTION.NONE});
+        this.setState({action: ACTION.LOADING});
+                
+        this._timeout = null;
 
-        const data = new FormData();
+        let tryRequestServer = new Promise((resolve, reject) => {
+            this._timeout = setTimeout(() => {
+                reject(new Error("Request timeout reached"));
+            }, REQUEST_TIMEOUT);
+
+            this._fetchRequest();
+        });
+        
+        tryRequestServer.catch(error => {
+            this._timeout = null;
+            Alert.alert(error.message, SHOWING_DEFAULT_MESSAGE);
+            this.setState({action: ACTION.RESULT_ARRIVED});
+        });
+    }
+
+    _fetchRequest = () => {
+        let data = new FormData();
         data.append(UPLOAD_IMAGE_NAME, {
             uri: this.state.imagePath,
             type: 'image/jpeg',
-            name: UPLOAD_IMAGE_NAME
+            name: 'image.jpg'
         });
-        
-        fetch(SERVER_URL, {
+        // Alert.alert(this._site);
+        fetch(this._site, {
             method: 'post',
             body: data,
             headers: {
-                'Accept': 'application/json',
+                Accept: 'application/json',
                 'Content-Type': 'multipart/form-data',
             }
         })
-        .then(response => {
+        .then((response) => {
+            if (this._timeout == null) {
+                return;
+            }
+            clearTimeout(this._timeout);
+            this._timeout = null;
+
             console.log("=== Response ===")
-            // console.log(response)
-            console.log("================")
-            // data = JSON.parse(response["_bodyInit"])
+            let data = JSON.parse(response["_bodyInit"]);
             // console.log(data["recipes"])
             
             this.setState({
@@ -150,12 +198,18 @@ export default class MainScreen extends Component {
                 detected_objects:       data["detected_objects"]
             });
         })
-        .catch((err) => {
-            console.log(err)
+        .catch(error => {
+            if (this._timeout == null) {
+                return;
+            }
+            clearTimeout(this._timeout);
+            this._timeout = null;
+
+            console.log(error)
+            
             // Alert.alert("Something went wrong", "Check yout internet connection and try again.");
             // this.setState({action: ACTION.CAMERA});
-
-            Alert.alert("Network failure", "Showing results for default scenario.");
+            Alert.alert("Network failure", SHOWING_DEFAULT_MESSAGE);
             this.setState({action: ACTION.RESULT_ARRIVED});
         });
     }
@@ -165,7 +219,7 @@ export default class MainScreen extends Component {
             default:            return {};
             case ACTION.CAMERA: 
             case ACTION.PICTURE_PREVIEW: return {
-                backgroundColor: MAGIC_BLACK_OVERLAY
+                backgroundColor: STYLE_CONSTANTS.MAGIC_BLACK_OVERLAY
             };
         }
     }
@@ -194,6 +248,28 @@ export default class MainScreen extends Component {
                         </Camera>
                         )
                     }
+                        <View style={{
+                            position: 'absolute',
+                            zIndex: 100,
+                            top:  0,
+                            right:0,
+                            width: 60,
+                            height: STYLE_CONSTANTS.NAV_HEIGHT,
+                            alignItems: 'flex-end',
+                            backgroundColor: 'rgba(0, 0, 0, 0)'}}>
+                            <View style={{width: 60, flex: 1, justifyContent: 'center'}}>
+                            <Icon.Button 
+                                underlayColor="transparent"
+                                activeOpacity={1}
+                                name="folder"
+                                size={30} 
+                                color={this.props.hamburgerColor} 
+                                // style={{borderWidth: 1, borderColor: 'red'}}
+                                backgroundColor={'transparent'}
+                                onPress={this.openFolderImage} >
+                            </Icon.Button>
+                            </View>
+                        </View>
                         <CaptureButton onClickMethod={this.capture} />
                     </View>
                 );
@@ -238,7 +314,7 @@ export default class MainScreen extends Component {
             this.props.navigation.state.params.navigatedFromResultView = false;
             this.state.action = ACTION.CAMERA;
         }
-        
+
         return (
             <View style={STYLES.CONTAINER}>
                 <NavigationBar

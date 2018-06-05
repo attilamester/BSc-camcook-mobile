@@ -13,9 +13,7 @@ import {
     GetDefaultLanguage}         from '../util/Util';
 import {
     STYLES, 
-    MAGIC_RED_COLOR, 
-    MAGIC_RED_COLOR_HEX,
-    MAGIC_BLACK_OVERLAY}        from '../styles/Style';
+    STYLE_CONSTANTS}            from '../styles/Style';
 import I18n                     from '../util/i18n/i18n';
 import SideBar                  from './util/SideBar';
 
@@ -36,14 +34,14 @@ function createDrawerNavigatorWithLocale(locale, activeIndex) {
         },
         {
             initialRouteName: screens[activeIndex],
-            drawerBackgroundColor: MAGIC_BLACK_OVERLAY,
+            drawerBackgroundColor: STYLE_CONSTANTS.MAGIC_BLACK_OVERLAY,
             // drawerWidth: 60,
             style: {},
             containerConfig: '',
-            contentComponent: (props) => (<SideBar {...props}  /*activeIndex={activeIndex} */ />),
+            contentComponent: (props) => (<SideBar {...props}  activeIndex={activeIndex} />),
             contentOptions: {
                 activeTintColor: 'white',
-                activeBackgroundColor: MAGIC_RED_COLOR,
+                activeBackgroundColor: STYLE_CONSTANTS.MAGIC_RED_COLOR,
                 inactiveTintColor: 'white',
                 inactiveBackgroundColor: 'black',
                 itemsContainerStyle: {},

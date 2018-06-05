@@ -8,23 +8,25 @@ import {SafeAreaView}                   from 'react-navigation'
 import {Button}                         from 'react-native-material-ui';
 import Icon                             from 'react-native-vector-icons/MaterialIcons';
 import {STYLES,
-    SIDE_BAR_FONT_SIZE,
-    SIDE_BAR_ITEM_HEIGHT,
-    MAGIC_RED_COLOR}                    from '../../styles/Style'
+    STYLE_CONSTANTS}                    from '../../styles/Style'
 import I18n                             from '../../util/i18n/i18n';
 
 export default class SideBar extends Component {
     constructor() {
         super();
-        // console.log("=== Side bar constr ===");
+        console.log("=== Side bar constr ===");
 
         this.state = {
             activeIndex: 0,
             activeTintColor: 'white',
             inactiveTintColor: 'rgb(200, 200, 200)',
-            activeBackgroundColor: MAGIC_RED_COLOR,
+            activeBackgroundColor: STYLE_CONSTANTS.MAGIC_RED_COLOR,
             inactiveBackgroundColor: 'transparent'
         }
+    }
+
+    componentWillMount = () => {
+        this.state.activeIndex = this.props.screenProps.activeIndex;
     }
 
     renderSideBarItem = (active, label, iconName, route, index) => {
@@ -43,7 +45,7 @@ export default class SideBar extends Component {
             <View style={{
                 flexDirection: 'row', 
                 alignItems: 'center', 
-                height: SIDE_BAR_ITEM_HEIGHT,
+                height: STYLE_CONSTANTS.SIDE_BAR_ITEM_HEIGHT,
                 paddingLeft: 10,
                 backgroundColor: backgroundColor,
                 }}
@@ -51,7 +53,7 @@ export default class SideBar extends Component {
                 <Icon name={iconName} size={27} color={tintColor}/>
                 <Text style={{
                     color: tintColor,
-                    fontSize: SIDE_BAR_FONT_SIZE,
+                    fontSize: STYLE_CONSTANTS.SIDE_BAR_FONT_SIZE,
                     fontWeight: 'bold',
                     paddingLeft: 25,
                 }}>{label}</Text>

@@ -1,12 +1,14 @@
 import {StyleSheet, Dimensions} from 'react-native';
 
-export const CAPTURE_BUTTON_COLOR= 'white';
-export const MAGIC_RED_COLOR     = "rgb(90, 5, 5)";
-export const MAGIC_GREEN_COLOR   = "rgb(5, 90, 5)";
-export const MAGIC_BLACK_OVERLAY = "rgba(0, 0, 0, 0.75)";
-export const NAV_HEIGHT = 60;
-export const SIDE_BAR_ITEM_HEIGHT = 54;
-export const SIDE_BAR_FONT_SIZE = 14;
+export const STYLE_CONSTANTS = {
+    CAPTURE_BUTTON_COLOR: 'white',
+    MAGIC_RED_COLOR: 'rgb(90, 5, 5)',
+    MAGIC_GREEN_COLOR: 'rgb(5, 90, 5)',
+    MAGIC_BLACK_OVERLAY: 'rgba(0, 0, 0, 0.75)',
+    NAV_HEIGHT: 60,
+    SIDE_BAR_ITEM_HEIGHT: 54,
+    SIDE_BAR_FONT_SIZE: 14,
+}; 
 export const STYLES = StyleSheet.create({
     CONTAINER: {
         flex: 1,
@@ -22,7 +24,7 @@ export const STYLES = StyleSheet.create({
         left: 0,
         right:0,
         width: '100%',
-        height: NAV_HEIGHT,
+        height: STYLE_CONSTANTS.NAV_HEIGHT,
         backgroundColor: 'rgba(0, 0, 0, 0)'
     },
 
@@ -176,7 +178,7 @@ export const STYLES = StyleSheet.create({
 
     SETTINGS_LABEL: {
         fontFamily: 'serif',
-        color: MAGIC_RED_COLOR,
+        color: STYLE_CONSTANTS.MAGIC_RED_COLOR,
         fontSize: 20,
     }
 });
