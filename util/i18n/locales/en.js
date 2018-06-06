@@ -38,4 +38,15 @@ export default {
         missing: "What's missing:",
         steps: "Steps:"
     },
+    // History
+    history: {
+        date: 'Date: ',
+        detected: 'Detected: ',
+        found: 'Recipes found: ',
+        delete: {
+            message: 'Confirm delete?',
+            cancel: 'Cancel',
+            ok: 'OK'
+        }
+    }
 };

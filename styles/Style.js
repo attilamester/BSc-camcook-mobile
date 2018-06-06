@@ -111,7 +111,7 @@ export const STYLES = StyleSheet.create({
         alignItems: 'flex-start',
     },
    
-    RECIPE_SEPARATOR: {
+    CONTENT_SEPARATOR: {
         width: '100%',
         height: 10,
         backgroundColor: 'rgb(220, 220, 220)',

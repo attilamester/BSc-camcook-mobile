@@ -1,6 +1,6 @@
 import React, {Component}               from 'react';
 import {View, Text, Alert, Picker, 
-    TextInput}                          from 'react-native';
+    TextInput, FlatList}                from 'react-native';
 import {Button}                         from 'react-native-material-ui';
 import Icon                             from 'react-native-vector-icons/MaterialIcons';
 import NavigationBar                    from '../util/NavigationBar'
@@ -15,8 +15,9 @@ import {STYLES,
 import {APP_DEFAULT_LANGUAGE, 
     SERVER_URL}                         from '../../util/Config';
 import DATABASE                         from '../../util/database.json';
-import RadioForm                        from 'react-native-simple-radio-button'
+import RadioForm                        from 'react-native-simple-radio-button';
 import I18n                             from '../../util/i18n/i18n';
+import HistoryItem                      from '../recipes/HistoryItem';
 
 export default class HistoryScreen extends Component {
 
@@ -34,10 +35,31 @@ export default class HistoryScreen extends Component {
             recipeCount: ''
         };
 
+        this.deleteItem = this.deleteItem.bind(this)
+    }
+
+    deleteItem = (index) => {
+        let newHistory = this.state.history;
+        newHistory.splice(index, 1);
+        this.setState({
+            loadingDatabase: true
+        });
+        this.setState({
+            history: newHistory,
+            count: newHistory.length,
+        }, () => {
+            console.warn("Deletd");
+            this.setState({
+                loadingDatabase: false
+            });
+            if (!WriteDatabase("history", JSON.stringify(newHistory))) {
+                Alert("Warning", "Some settings could not be saved");
+            }
+        });
     }
 
     componentDidMount = () => {
-        this.readDatabase().then((data) => {
+        this.readDatabase().then((history) => {
     
             if (!this._unmounted) {
                 /**
@@ -45,24 +67,44 @@ export default class HistoryScreen extends Component {
                  * During this wait, component may have been reinitialized, due to local change.
                  * This does happen, on app start.
                  */
-                if (data.history == null) {
+                if (history == null || history.length == 0) {
                     Alert.alert("Empty history", "Take some photos to create your history.", 
                         [
-                            {text: 'OK', onPress: () => this.props.navigation.navigate('MainScreen')}
+                            {
+                                text: 'OK', onPress: () => {
+                                    this.props.screenProps.backToMainFromHistory();
+                                    // this.props.navigation.navigate('MainScreen');
+                                }
+                            }
                         ],
                         {
-                            onDismiss: () => this.props.navigation.navigate('MainScreen')
+                            onDismiss: () => {
+                                this.props.screenProps.backToMainFromHistory();
+                                // this.props.navigation.navigate('MainScreen')
+                            }
                         }
                     );
                     return;
                 }
+                
+                // At render, first item should show a separator View
+                history[0].first = true;
+
+                // FlatList needs each of its elements to have a `key` attr.
+                for (let i = 0; i < history.length; ++i) {                    
+                    history[i].key = i.toString();
+                    history[i].index = i;
+                    // history[i].deleteItem = this.deleteItem;
+                }
+
                 this.setState({
                     loadingDatabase: false,
-                    history: data.history
+                    history: history,
+                    count: history.length, // just for sake of re-rendering
                     // language:    settings.language
                 });
                 console.log("=== History ===")
-                console.log(data.history);
+                console.log(history);
             }
         });
     }
@@ -72,10 +114,15 @@ export default class HistoryScreen extends Component {
     }
 
     readDatabase = async () => {
-        let language = GetLanguageFromLocale(I18n.locale);
+        console.log("-- readingdatabase: history");
         let history  = await ReadDatabase("history");
-        return {language: language, history: history};
+        console.log("-- read: OK");
+        return JSON.parse(history);
     }
+
+    renderHistory = ({item}) => (
+            <HistoryItem {...item} deleteItem={this.deleteItem}/>
+        )
     
     render () {
         return (
@@ -87,9 +134,15 @@ export default class HistoryScreen extends Component {
 
             { this.state.loadingDatabase ? (<Loading />) : 
             (
-            <View style={{flex: 1, width: '100%', paddingTop: STYLE_CONSTANTS.NAV_HEIGHT, paddingHorizontal: 20}}>
-
-                
+            <View style={{flex: 1, width: '100%', paddingTop: STYLE_CONSTANTS.NAV_HEIGHT}}>
+                <FlatList
+                    removeClippedSubviews={false}
+                    scrollEventThrottle={0}
+                    data={this.state.history}
+                    pagingEnabled={true}
+                    showsHorizontalScrollIndicator={true}
+                    renderItem={this.renderHistory}
+                />
             </View>
             )}
         </View>

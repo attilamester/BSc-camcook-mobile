@@ -34,6 +34,7 @@ export async function ReadDatabase(key, callback) {
             return value;
         }
     } catch (error) {
+        console.log(error);
         return null;
     }
 }

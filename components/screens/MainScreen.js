@@ -228,7 +228,13 @@ export default class MainScreen extends Component {
         }
         let now = new Date();
         history.unshift({
-            date: now.toDateString(),
+            date: {
+                year: now.getFullYear(),
+                month: now.getMonth() + 1,
+                day: now.getDate(),
+                hour: now.getHours(),
+                min: now.getMinutes()
+            },
             base64_segmented_img: base64_segmented_img,
             detected_objects: detected_objects,
             recipes: recipes

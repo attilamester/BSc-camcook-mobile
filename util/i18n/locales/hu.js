@@ -38,6 +38,16 @@ export default {
         missing: "Ami még hiányzik:",
         steps: "Útmutató:"
     },
-    
+    // History
+    history: {
+        date: 'Dátum: ',
+        detected: 'Azonosítva: ',
+        found: 'Találatok száma: ',
+        delete: {
+            message: 'Biztos törli?',
+            cancel: 'Mégse',
+            ok: 'OK'
+        }
+    }
     
 };

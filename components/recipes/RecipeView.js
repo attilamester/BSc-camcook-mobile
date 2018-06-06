@@ -250,7 +250,7 @@ export default class RecipeView extends Component {
                 <View style={[STYLES.RECIPE_BODY, {paddingTop: HEADER_MAX_HEIGHT}]}>
                     {this.renderRecipeBodyIngredients()}
 
-                    <View style={STYLES.RECIPE_SEPARATOR}></View>                    
+                    <View style={STYLES.CONTENT_SEPARATOR}></View>
 
                     {this.renderRecipeBodySteps()}
                 </View>

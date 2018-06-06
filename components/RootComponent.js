@@ -135,6 +135,17 @@ export default class RootComponent extends Component {
         });
     }
 
+    backToMainFromHistory = () => {
+        this.setState({
+            screen: SCREENS.HISTORY
+        });
+        this.setState({
+            screen: SCREENS.HOME
+            // this is needed to refresh the state, because navigation within `SideBar` does not
+            // alter this components state, just calls `navigation.navigate`
+        });
+    }
+
     render() {
         console.log("== Rendering ROOT " + I18n.locale);
         return (
@@ -148,7 +159,7 @@ export default class RootComponent extends Component {
     }
 
     _renderRootDrawer = (activeScreenIndex) => {
-        let _screenProps = {languageUpdate: this.languageUpdate};
+        let _screenProps = {languageUpdate: this.languageUpdate, backToMainFromHistory: this.backToMainFromHistory};
         switch (activeScreenIndex) {
             case SCREENS.HOME: return (
                 (<RootDrawer_main screenProps={Object.assign(_screenProps, {activeIndex: 0})} />)
