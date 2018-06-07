@@ -160,7 +160,7 @@ export default class MainScreen extends Component {
         tryRequestServer.catch(error => {
             this._timeout = null;
             Alert.alert(error.message, SHOWING_DEFAULT_MESSAGE);
-            this.saveToHistory(this.state.base64_segmented_img, this.state.detected_objects, this.state.recipes);
+            // this.saveToHistory(this.state.base64_segmented_img, this.state.detected_objects, this.state.recipes);
             this.setState({action: ACTION.RESULT_ARRIVED});
         });
     }
@@ -208,18 +208,18 @@ export default class MainScreen extends Component {
             clearTimeout(this._timeout);
             this._timeout = null;
 
-            console.log(error)
+            console.log(error);
             
             // Alert.alert("Something went wrong", "Check yout internet connection and try again.");
             // this.setState({action: ACTION.CAMERA});
             Alert.alert("Network failure", SHOWING_DEFAULT_MESSAGE);
-            this.saveToHistory(this.state.base64_segmented_img, this.state.detected_objects, this.state.recipes);
+            // this.saveToHistory(this.state.base64_segmented_img, this.state.detected_objects, this.state.recipes);
             this.setState({action: ACTION.RESULT_ARRIVED});
         });
     }
 
     saveToHistory = async (base64_segmented_img, detected_objects, recipes) => {
-        console.log("-- Saving to history")
+        console.warn("-- Saving to history")
         let history  = await ReadDatabase("history");
         if (history == null) {
             history = [];
@@ -240,7 +240,7 @@ export default class MainScreen extends Component {
             recipes: recipes
         });
         let state = await WriteDatabase("history", JSON.stringify(history));
-        console.log("-- save: " + state)
+        console.warn("-- save: " + state)
     }
 
     getNavBarStyle = () => {
@@ -329,6 +329,7 @@ export default class MainScreen extends Component {
             
             case ACTION.RESULT_ARRIVED:
                 return (<ResultView
+                            time={'present'}
                             base64_segmented_img={this.state.base64_segmented_img}
                             detected_objects={this.state.detected_objects}
                             navigation={this.props.navigation}

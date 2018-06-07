@@ -18,8 +18,7 @@ import DATABASE                         from '../../util/database.json';
 import RadioForm                        from 'react-native-simple-radio-button';
 import I18n                             from '../../util/i18n/i18n';
 import HistoryItem                      from '../recipes/HistoryItem';
-
-let nothing = () => {}
+import ResultView                       from '../recipes/ResultView';
 
 export default class HistoryScreen extends Component {
 
@@ -35,6 +34,7 @@ export default class HistoryScreen extends Component {
             language: '',
             site: '',
             recipeCount: '',
+            showHistory: -1
         };
 
         this.deleteItem = this.deleteItem.bind(this)
@@ -89,6 +89,12 @@ export default class HistoryScreen extends Component {
         });
     }
 
+    showHistory = (index) => {
+        this.setState({
+            showHistory: index
+        });
+    }
+
     componentDidMount = () => {
         this.readDatabase().then((history) => {
     
@@ -137,30 +143,15 @@ export default class HistoryScreen extends Component {
 
     renderHistory = ({item}) => (
         <HistoryItem {...item}
-            deleteItem={this.deleteItem} 
+            deleteItem={this.deleteItem}
+            onPress={this.showHistory}
         />
     )
     
-    renderHistoryContent = () => (
-        <View style={{flex: 1, width: '100%'}}>
-
-            {/* {this.state.selectedForDelete != 0 ? 
-            (<View style={{position: 'absolute', top: 0, right: 0, width: 250, zIndex: 200, height: STYLE_CONSTANTS.NAV_HEIGHT}}>
-                <View style={{flex: 1, justifyContent: 'center', alignItems: 'flex-end'}}>
-                    <Icon.Button
-                        underlayColor="transparent"
-                        activeOpacity={1}
-                        name="delete"
-                        size={30}
-                        style={{paddingHorizontal: 0}}
-                        color={STYLE_CONSTANTS.MAGIC_RED_COLOR}
-                        backgroundColor='transparent'
-                        borderRadius={0}
-                        onPress={this.bulkDelete}>
-                    </Icon.Button>
-                </View>
-            </View>) : (null)} */}
-
+    renderHistoryContent = () => {
+        if (this.state.showHistory == -1) {
+            return (
+            <View style={{flex: 1, width: '100%'}}>
             <View style={{flex: 1, width: '100%', paddingTop: STYLE_CONSTANTS.NAV_HEIGHT}}>
                 <FlatList
                     removeClippedSubviews={false}
@@ -171,17 +162,32 @@ export default class HistoryScreen extends Component {
                     renderItem={this.renderHistory}
                 />
             </View>
-        </View>
-    )
+            </View>);
+        } else {
+            return (
+            <ResultView
+                time={'history'}
+                base64_segmented_img={this.state.history[this.state.showHistory].base64_segmented_img}
+                detected_objects={this.state.history[this.state.showHistory].detected_objects}
+                navigation={this.props.navigation}
+                recipes={this.state.history[this.state.showHistory].recipes}
+            />);
+        }        
+    }
     
 
     render () {
+        if (this.props.navigation.state.params && this.props.navigation.state.params.navigatedFromResultView) {
+            this.props.navigation.state.params.navigatedFromResultView = false;
+            this.state.showHistory = -1
+        }
+
         return (
         <View style={STYLES.CONTAINER}>
             <NavigationBar 
                 onClickMethod={() => this.props.navigation.navigate('DrawerOpen')}
                 navBarStyle={{}}
-                hamburgerColor={STYLE_CONSTANTS.MAGIC_RED_COLOR} />
+                hamburgerColor={this.state.showHistory == -1 ? STYLE_CONSTANTS.MAGIC_RED_COLOR : 'white'} />
 
             { this.state.loadingDatabase ? (<Loading />) : 
                 this.renderHistoryContent()

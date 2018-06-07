@@ -42,9 +42,18 @@ export default class ResultView extends Component {
             'moreIconIsSelected': false,
         };
 
-        this._modalOptions = ['', I18n.t('segmentationResult.backToCamera'), I18n.t('segmentationResult.loadMore')];
-        this._modalActions = [this._modal_returnToCameraView, this._modal_loadMoreResults];
-        this._modalIcons   = ["camera-alt", "more-horiz"];
+        let present_modalOptions = ['', I18n.t('segmentationResult.backToCamera'), I18n.t('segmentationResult.loadMore')];
+        let present_modalActions = [this._modal_returnToCameraView, this._modal_loadMoreResults];
+        let present_modalIcons   = ["camera-alt", "more-horiz"];
+
+        let history_modalOptions = ['', I18n.t('segmentationResult.backToHistory')];
+        let history_modalActions = [this._modal_returnToHistoryView];
+        let history_modalIcons   = ["history"];
+
+        this._modalOptions = this.props.time == 'present' ? present_modalOptions : history_modalOptions;
+        this._modalActions = this.props.time == 'present' ? present_modalActions : history_modalActions;
+        this._modalIcons   = this.props.time == 'present' ? present_modalIcons   : history_modalIcons;
+
     }
 
     renderPreviewOrRecipe = ({item}) => (
@@ -91,7 +100,7 @@ export default class ResultView extends Component {
                     top:0,
                     right: 0,
                 }}
-                dropdownStyle={{height: 3 * STYLE_CONSTANTS.SIDE_BAR_ITEM_HEIGHT + 2, borderWidth: 0}}
+                dropdownStyle={{height: this._modalOptions.length * STYLE_CONSTANTS.SIDE_BAR_ITEM_HEIGHT + 2, borderWidth: 0}}
                 showsVerticalScrollIndicator={false}
                 onDropdownWillHide={this._modalWillHide}
                 
@@ -168,6 +177,12 @@ export default class ResultView extends Component {
 
     _modal_loadMoreResults = () => {
         Alert.alert("Feature unimplemented", "Sorry, maybe later :)");
+    }
+
+    _modal_returnToHistoryView = () => {
+        this.props.navigation.navigate("HistoryScreen", {
+            navigatedFromResultView: true
+        });
     }
 
 }

@@ -31,7 +31,8 @@ export default {
         detected: "azonosítva: ",
         recipe_no: "receptek száma: ",
         backToCamera: "Vissza a kamerához",
-        loadMore: "További receptek betöltése"
+        loadMore: "További receptek betöltése",
+        backToHistory: "Vissza az előzményekhez"
     },
     recipe: {
         ingredients: "Hozzávalók:",

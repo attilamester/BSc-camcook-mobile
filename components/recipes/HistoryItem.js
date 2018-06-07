@@ -19,11 +19,12 @@ export default class HistoryItem extends Component {
             first: this.props.first,
             index: this.props.index,
             deleteItem: this.props.deleteItem,
+            onPress: this.props.onPress,
             
             base64_segmented_img: this.props.base64_segmented_img,
             date: this.props.date,
             recipes: this.props.recipes,
-            detected_objects: this.props.detected_objects,
+            detected_objects: this.props.detected_objects.map(item => I18n.t('ingredients.' + item)).join(", "),
 
             selectedForDelete: this.props.selectedForDelete
         }
@@ -42,7 +43,6 @@ export default class HistoryItem extends Component {
     }
 
     _dateToString = (date) => {
-        return 'na';
         let dateString = '';
         let parts = [];
         if (GetLanguageFromLocale(I18n.locale) == 'hu') {
@@ -79,7 +79,9 @@ export default class HistoryItem extends Component {
         <View>
             {this.state.first ? 
             (<View style={STYLES.CONTENT_SEPARATOR}></View>) : null}
-            <TouchableOpacity>
+            <TouchableOpacity
+                onPress={() => {this.state.onPress(this.state.index)}}
+            >
                 <View style={{
                     flex: 1,
                     flexDirection: 'row',
@@ -100,7 +102,6 @@ export default class HistoryItem extends Component {
                         {this._renderLine(I18n.t('history.date'), this._dateToString(this.state.date))}
                         {this._renderLine(I18n.t('history.detected'), this.state.detected_objects)}
                         {this._renderLine(I18n.t('history.found'), this.state.recipes.length)}
-                        {this._renderLine('Index', this.state.index)}
                     </View>
                     
                     <View style={{position: 'absolute',

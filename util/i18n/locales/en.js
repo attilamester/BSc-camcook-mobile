@@ -31,7 +31,8 @@ export default {
         detected: "detected: ",
         recipe_no: "recipes found: ",
         backToCamera: "Back to camera",
-        loadMore: "Load more recipes"
+        loadMore: "Load more recipes",
+        backToHistory: "Back to history"
     },
     recipe: {
         ingredients: "Ingredients:",
