@@ -1,5 +1,6 @@
 import React, {Component}               from 'react';
-import {View, Text, Image, Alert}       from 'react-native';
+import {View, Text, Image, Alert,
+    TouchableOpacity}                   from 'react-native';
 import {STYLES, STYLE_CONSTANTS}        from '../../styles/Style'
 import {Button}                         from 'react-native-material-ui';
 import Icon                             from 'react-native-vector-icons/MaterialIcons';
@@ -11,13 +12,32 @@ const LIST_ICON_SIZE = 30;
 
 export default class HistoryItem extends Component {
 
+    constructor(props) {
+        super(props);
+
+        this.state = {
+            first: this.props.first,
+            index: this.props.index,
+            deleteItem: this.props.deleteItem,
+            longPress: this.props.longPress,
+            onPress: this.props.onPress,
+            
+            base64_segmented_img: this.props.base64_segmented_img,
+            date: this.props.date,
+            recipes: this.props.recipes,
+            detected_objects: this.props.detected_objects,
+
+            selectedForDelete: this.props.selectedForDelete
+        }
+    }
+
     confirmDelete = () => {
         Alert.alert(
             I18n.t('history.delete.message'),
             '',
             [
               {text: I18n.t('history.delete.cancel'), onPress: () => {}, style: 'cancel'},
-              {text: I18n.t('history.delete.ok'),     onPress: () => {this.props.deleteItem(this.props.index);}}
+              {text: I18n.t('history.delete.ok'),     onPress: () => {this.state.deleteItem(this.state.index);}}
             ],
             { cancelable: false }
           );
@@ -57,45 +77,55 @@ export default class HistoryItem extends Component {
     )
 
     render () {
+        console.warn("item render");
         return (
         <View>
-            {this.props.first ? 
+            {this.state.first ? 
             (<View style={STYLES.CONTENT_SEPARATOR}></View>) : null}
-            <View style={{
-                flex: 1,
-                flexDirection: 'row',
-                // borderWidth: 1,
-                height: ITEM_HEIGHT,
-            }}>
-                <View style={{flex: 1}}>
-                    <Image style={{
-                            // width: 100, 
-                            height: ITEM_HEIGHT, 
-                            resizeMode: Image.resizeMode.contain, 
-                            // borderWidth: 1, 
-                            // borderColor: 'red',
-                            flex: 1,
-                        }}
-                        source={{uri: 'data:image/png;base64,' + this.props.base64_segmented_img}}/>
-                </View>
-                <View style={{flex: 2}}>
-                    {this._renderLine(I18n.t('history.date'), this._dateToString(this.props.date))}
-                    {this._renderLine(I18n.t('history.detected'), this.props.detected_objects)}
-                    {this._renderLine(I18n.t('history.found'), this.props.recipes.length)}
-                    {this._renderLine('Index', this.props.index)}
+            <TouchableOpacity
+                onPress={() => this.state.onPress(this.state.index)}
+                onLongPress={() => this.state.longPress(this.state.index)}>
+                <View style={{
+                    flex: 1,
+                    flexDirection: 'row',
+                    height: ITEM_HEIGHT,
+                }}>
+                    <View style={{flex: 1}}>
+                        <Image style={{
+                                // width: 100, 
+                                height: ITEM_HEIGHT, 
+                                resizeMode: Image.resizeMode.contain, 
+                                // borderWidth: 1, 
+                                // borderColor: 'red',
+                                flex: 1,
+                            }}
+                            source={{uri: 'data:image/png;base64,' + this.state.base64_segmented_img}}/>
+                    </View>
+                    <View style={{flex: 2}}>
+                        {this._renderLine(I18n.t('history.date'), this._dateToString(this.state.date))}
+                        {this._renderLine(I18n.t('history.detected'), this.state.detected_objects)}
+                        {this._renderLine(I18n.t('history.found'), this.state.recipes.length)}
+                        {this._renderLine('Index', this.state.index)}
+                    </View>
+                    {this.state.selectedForDelete ? 
+                    (<View style={{position: 'absolute',
+                                bottom: 0,
+                                right: 0}}>
                     <Icon.Button
-                        underlayColor="transparent"
-                        activeOpacity={1}
-                        name="delete"
-                        size={30}
-                        style={{paddingHorizontal: 0}}
-                        color={STYLE_CONSTANTS.MAGIC_RED_COLOR}
-                        backgroundColor='transparent'
-                        borderRadius={0}
-                        onPress={this.confirmDelete}>
-                </Icon.Button>
+                            underlayColor="transparent"
+                            activeOpacity={1}
+                            name="delete"
+                            size={40}
+                            style={{paddingHorizontal: 0}}
+                            color={STYLE_CONSTANTS.MAGIC_RED_COLOR}
+                            backgroundColor='transparent'
+                            borderRadius={0}
+                            onPress={this.confirmDelete}>
+                    </Icon.Button>
+                    </View>) : (null)
+                    }
                 </View>
-            </View>
+            </TouchableOpacity>
             <View style={STYLES.CONTENT_SEPARATOR}></View>
         </View>
         );
