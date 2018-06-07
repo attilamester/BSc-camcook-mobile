@@ -35,15 +35,39 @@ export default class HistoryScreen extends Component {
             language: '',
             site: '',
             recipeCount: '',
-            selectedForDelete: 0
         };
 
         this.deleteItem = this.deleteItem.bind(this)
     }
 
+    displayEmpytHistoryAlert = () => {
+        Alert.alert("Empty history", "Take some photos to create your history.", 
+            [
+                {
+                    text: 'OK', onPress: () => {
+                        this.props.screenProps.backToMainFromHistory();
+                        // this.props.navigation.navigate('MainScreen');
+                    }
+                }
+            ],
+            {
+                onDismiss: () => {
+                    this.props.screenProps.backToMainFromHistory();
+                    // this.props.navigation.navigate('MainScreen')
+                }
+            }
+        );
+    }
+
     deleteItem = (index) => {
         let newHistory = this.state.history;
         newHistory.splice(index, 1);
+        if (newHistory.length > 0) {
+            newHistory[0].first = true;
+            for (let i = index; i < newHistory.length; ++i) {
+                newHistory[i].index -= 1;
+            }
+        }
         this.setState({
             loadingDatabase: true
         });
@@ -52,59 +76,17 @@ export default class HistoryScreen extends Component {
             count: newHistory.length,
             selectedForDelete: this.state.selectedForDelete - 1,
         }, () => {
-            console.warn("Deletd");
             this.setState({
                 loadingDatabase: false
             });
             if (!WriteDatabase("history", JSON.stringify(newHistory))) {
                 Alert("Warning", "Some settings could not be saved");
             }
-        });
-    }
 
-    bulkDelete = () => {
-        let newHistory = this.state.history.filter(h => !h.selectedForDelete);
-        this.setState({
-            loadingDatabase: true
-        });
-        this.setState({
-            history: newHistory,
-            selectedForDelete: 0
-        }, () => {
-            this.setState({
-                loadingDatabase: false
-            });
-            if (!WriteDatabase("history", JSON.stringify(newHistory))) {
-                Alert("Warning", "Some settings could not be saved");
+            if (newHistory.length == 0) {
+                this.displayEmpytHistoryAlert();
             }
-        })
-
-    }
-
-    deselecteItem = (index) => {
-        this.state.history[index].selectedForDelete = false;
-        let tmp = this.state.history;
-        this.setState({
-            history: tmp,
-            selectedForDelete: this.state.selectedForDelete - 1
         });
-    }
-
-    selectItem = (index) => {
-        this.state.history[index].selectedForDelete = true;
-        let tmp = this.state.history;
-        this.setState({
-            history: []
-        });
-        this.setState({
-            history: tmp,
-            selectedForDelete: this.state.selectedForDelete + 1
-        });
-    }
-
-    onItemLongPress = (index) => {
-        // triggered from child `HistoryItem` component
-        this.selectItem(index);
     }
 
     componentDidMount = () => {
@@ -117,22 +99,7 @@ export default class HistoryScreen extends Component {
                  * This does happen, on app start.
                  */
                 if (history == null || history.length == 0) {
-                    Alert.alert("Empty history", "Take some photos to create your history.", 
-                        [
-                            {
-                                text: 'OK', onPress: () => {
-                                    this.props.screenProps.backToMainFromHistory();
-                                    // this.props.navigation.navigate('MainScreen');
-                                }
-                            }
-                        ],
-                        {
-                            onDismiss: () => {
-                                this.props.screenProps.backToMainFromHistory();
-                                // this.props.navigation.navigate('MainScreen')
-                            }
-                        }
-                    );
+                    this.displayEmpytHistoryAlert();
                     return;
                 }
                 
@@ -143,7 +110,6 @@ export default class HistoryScreen extends Component {
                 for (let i = 0; i < history.length; ++i) {                    
                     history[i].key = i.toString();
                     history[i].index = i;
-                    history[i].selectedForDelete = false;
                 }
 
                 this.setState({
@@ -172,23 +138,13 @@ export default class HistoryScreen extends Component {
     renderHistory = ({item}) => (
         <HistoryItem {...item}
             deleteItem={this.deleteItem} 
-            longPress={this.onItemLongPress} 
-            onPress={() => {
-                if (this.state.selectedForDelete != 0) {
-                    if (item.selectedForDelete) {
-                        this.deselecteItem(item.index);
-                    } else {
-                        this.selectItem(item.index);
-                    }
-                }
-            }
-            }/>
+        />
     )
     
     renderHistoryContent = () => (
         <View style={{flex: 1, width: '100%'}}>
 
-            {this.state.selectedForDelete != 0 ? 
+            {/* {this.state.selectedForDelete != 0 ? 
             (<View style={{position: 'absolute', top: 0, right: 0, width: 250, zIndex: 200, height: STYLE_CONSTANTS.NAV_HEIGHT}}>
                 <View style={{flex: 1, justifyContent: 'center', alignItems: 'flex-end'}}>
                     <Icon.Button
@@ -203,7 +159,7 @@ export default class HistoryScreen extends Component {
                         onPress={this.bulkDelete}>
                     </Icon.Button>
                 </View>
-            </View>) : (null)}
+            </View>) : (null)} */}
 
             <View style={{flex: 1, width: '100%', paddingTop: STYLE_CONSTANTS.NAV_HEIGHT}}>
                 <FlatList

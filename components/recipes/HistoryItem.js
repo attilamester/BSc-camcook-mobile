@@ -19,8 +19,6 @@ export default class HistoryItem extends Component {
             first: this.props.first,
             index: this.props.index,
             deleteItem: this.props.deleteItem,
-            longPress: this.props.longPress,
-            onPress: this.props.onPress,
             
             base64_segmented_img: this.props.base64_segmented_img,
             date: this.props.date,
@@ -77,14 +75,11 @@ export default class HistoryItem extends Component {
     )
 
     render () {
-        console.warn("item render");
         return (
         <View>
             {this.state.first ? 
             (<View style={STYLES.CONTENT_SEPARATOR}></View>) : null}
-            <TouchableOpacity
-                onPress={() => this.state.onPress(this.state.index)}
-                onLongPress={() => this.state.longPress(this.state.index)}>
+            <TouchableOpacity>
                 <View style={{
                     flex: 1,
                     flexDirection: 'row',
@@ -107,8 +102,8 @@ export default class HistoryItem extends Component {
                         {this._renderLine(I18n.t('history.found'), this.state.recipes.length)}
                         {this._renderLine('Index', this.state.index)}
                     </View>
-                    {this.state.selectedForDelete ? 
-                    (<View style={{position: 'absolute',
+                    
+                    <View style={{position: 'absolute',
                                 bottom: 0,
                                 right: 0}}>
                     <Icon.Button
@@ -122,8 +117,8 @@ export default class HistoryItem extends Component {
                             borderRadius={0}
                             onPress={this.confirmDelete}>
                     </Icon.Button>
-                    </View>) : (null)
-                    }
+                    </View>
+                    
                 </View>
             </TouchableOpacity>
             <View style={STYLES.CONTENT_SEPARATOR}></View>
