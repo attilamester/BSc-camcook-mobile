@@ -1,6 +1,8 @@
 import React, {Component}   from 'react';
 import {View, Image,
-    TouchableOpacity}       from 'react-native';
+    TouchableOpacity,
+    PanResponder,
+    Animated}               from 'react-native';
 import {Button, Icon}       from 'react-native-material-ui';
 import I18n                 from '../../util/i18n/i18n';
 import {STYLES,
@@ -34,8 +36,32 @@ export default class ShelfDraggable extends Component {
         
         this.state = {
             shelves: shelves,
-            shelfOffset: offsets
+            shelfOffset: offsets,
+            pan: new Animated.ValueXY()
         };
+    }
+
+    //  ===================
+    //  PanResponder system events
+    //  ===================
+    componentWillMount() {
+        this._panResponder = PanResponder.create({
+            onMoveShouldSetResponderCapture: () => true,
+            onMoveShouldSetPanResponderCapture: () => true,
+      
+            onPanResponderGrant: (e, gestureState) => {
+                this.state.pan.setOffset({x: this.state.pan.x._value, y: this.state.pan.y._value});
+                this.state.pan.setValue({x: 0, y: 0});
+            },
+
+            onPanResponderMove: Animated.event([
+                null, {dx: this.state.pan.x, dy: this.state.pan.y},
+            ]),
+      
+            onPanResponderRelease: (e, {vx, vy}) => {
+                this.state.pan.flattenOffset();
+            }
+        });
     }
 
     render () {
@@ -58,13 +84,18 @@ export default class ShelfDraggable extends Component {
 
         let offsetTop = this.state.shelfOffset[i];
 
+        let pan = this.state.pan;
+        let [translateX, translateY] = [pan.x, pan.y];
+        let imageStyle = {transform: [{translateX}, {translateY}]};
+
         return (
-            <TouchableOpacity key={i} style={{
+            <Animated.View key={i} style={[{
                 height: touchableHeight, width: '90%',
                 top: offsetTop
-            }}
+            }, imageStyle]}
             onPressIn={(e) => {this.onPressInShelf(e, i)}}
             onPressOut={(e) => {this.onPressOutShelf(e, i)}}
+            {...this._panResponder.panHandlers}
             >
                 
                 {this._renderShelfPadding(padding)}
@@ -74,7 +105,7 @@ export default class ShelfDraggable extends Component {
                 {this._renderShelfMargin(vLineHeight, vLineWidth, vLineColor, {right: 0}, vLineTopOffset)}
                 
                 {this._renderShelfPadding(padding)}
-            </TouchableOpacity>
+            </Animated.View>
         );
     }
 
