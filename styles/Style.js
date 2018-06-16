@@ -8,14 +8,18 @@ export const STYLE_CONSTANTS = {
     NAV_HEIGHT: 60,
     SIDE_BAR_ITEM_HEIGHT: 54,
     SIDE_BAR_FONT_SIZE: 14,
+    WINDOW: {
+        HEIGHT: Dimensions.get('window').height,
+        WIDTH: Dimensions.get('window').width
+    }
 }; 
 export const STYLES = StyleSheet.create({
     CONTAINER: {
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
-        height: Dimensions.get('window').height,
-        width: Dimensions.get('window').width,
+        height: STYLE_CONSTANTS.WINDOW.HEIGHT,
+        width: STYLE_CONSTANTS.WINDOW.WIDTH,
     },
     NAVIGATION_BAR: {
         position: 'absolute',
@@ -41,8 +45,8 @@ export const STYLES = StyleSheet.create({
 
     PREVIEW: {
         flex: 1,
-        height: Dimensions.get('window').height,
-        width:  Dimensions.get('window').width,
+        height: STYLE_CONSTANTS.WINDOW.HEIGHT,
+        width:  STYLE_CONSTANTS.WINDOW.WIDTH,
     },
     BUTTON_CONTAINER: {
         width: 65,
