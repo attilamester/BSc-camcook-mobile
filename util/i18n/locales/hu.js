@@ -20,7 +20,8 @@ export default {
         language: "Alkalmazás nyelve:",
         site: "Recept-weboldal:",
         recipeCount: "Lekért receptek száma:",
-        serverURL: 'Szerver URL:'
+        serverURL: 'Szerver URL:',
+        shelves: 'Polc-vonalak:'
     },
     preview: {
         cancel: "Mégse",

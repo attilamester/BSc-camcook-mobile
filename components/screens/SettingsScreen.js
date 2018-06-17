@@ -31,7 +31,8 @@ export default class Settings extends Component {
             loadingDatabase: true,
             language: '',
             site: '',
-            recipeCount: ''
+            recipeCount: '',
+            shelfCount: ''
         };
 
     }
@@ -51,6 +52,7 @@ export default class Settings extends Component {
                     language:    settings.language,
                     site:        settings.site        ? settings.site        : DATABASE.sites[0],
                     recipeCount: settings.recipeCount ? settings.recipeCount : DATABASE.recipeCountMin,
+                    shelfCount:  settings.shelfCount  ? settings.shelfCount  : 0,
                     serverURL:   settings.serverURL   ? settings.serverURL   : SERVER_URL
                 });
             }
@@ -65,8 +67,9 @@ export default class Settings extends Component {
         let language    = GetLanguageFromLocale(I18n.locale);
         let site        = await ReadDatabase("site");
         let recipeCount = await ReadDatabase("recipeCount");
+        let shelfCount  = await ReadDatabase("shelfCount");
         let serverURL   = await ReadDatabase("serverURL");
-        return {language: language, site: site, recipeCount: recipeCount, serverURL: serverURL};
+        return {language: language, site: site, recipeCount: recipeCount, shelfCount: shelfCount, serverURL: serverURL};
     }
 
     updateLanguage = (newLang) => {
@@ -93,6 +96,15 @@ export default class Settings extends Component {
             if (!WriteDatabase("recipeCount", itemValue)) {
                 Alert("Warning", "Some settings could not be saved");
             }
+        });
+    }
+
+    updateShelfCount = (itemValue, itemKey) => {
+        this.setState({"shelfCount": itemValue}, () => {
+            if (!WriteDatabase("shelfCount", itemValue)) {
+                Alert("Warning", "Some settings could not be saved");
+            }
+            this.props.screenProps.shelvesUpdated();
         });
     }
 
@@ -162,6 +174,21 @@ export default class Settings extends Component {
                         Array(parseInt(DATABASE.recipeCountMax) - parseInt(DATABASE.recipeCountMin) + 1).fill().map((_, i) => 
                             {
                                 let index = String(i + parseInt(DATABASE.recipeCountMin));
+                                return [index, index];
+                            }
+                        )
+                    )
+                }
+
+                {/* Fridge shelves - guide lines */}
+                {
+                    this._renderSetting(
+                        I18n.t('settings.shelves'), 
+                        this.state.shelfCount,
+                        this.updateShelfCount,
+                        Array(7).fill().map((_, i) => 
+                            {
+                                let index = String(i);
                                 return [index, index];
                             }
                         )

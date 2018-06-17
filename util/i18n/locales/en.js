@@ -20,7 +20,8 @@ export default {
         language: "App language:",
         site: "Recipe-site:",
         recipeCount: "No. of shown recipes:",
-        serverURL: 'Server URL:'
+        serverURL: 'Server URL:',
+        shelves: 'Rulers for shelves:'
     },
     preview: {
         cancel: "Cancel",

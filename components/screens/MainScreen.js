@@ -50,6 +50,7 @@ export default class MainScreen extends Component {
             base64_segmented_img: '',
             recipes: [],
             delayCameraLoading: true,
+            shelfCount: 0
         };
     }
 
@@ -67,12 +68,20 @@ export default class MainScreen extends Component {
             }
         }, 500);
 
+
         
         ReadDatabase("serverURL").then((value) => {
             this._site = value;
             // Alert.alert(this._site);
             this._site = this._site ? this._site : SERVER_URL;
-        })
+        });
+
+        ReadDatabase("shelfCount").then((value) => {
+            if (value != null) {
+                value = parseInt(value);
+                this.setState({shelfCount: value});
+            }
+        });
     }
 
     componentWillUnmount = () => {
@@ -104,7 +113,7 @@ export default class MainScreen extends Component {
     }
 
     capture = () => {
-        this.shelfOffsets = this.shelves.getOffsets();
+
         this.camera.capture()
             .then((data) => {
                 
@@ -147,6 +156,8 @@ export default class MainScreen extends Component {
     }
 
     doSend = () => {
+        this.shelfOffsets = this.shelves.getOffsets();
+
         this.setState({action: ACTION.LOADING});
                 
         this._timeout = null;
@@ -176,6 +187,7 @@ export default class MainScreen extends Component {
         });
         console.log("Sending:");
         console.log(this.shelfOffsets)
+        data.append('WINDOW_HEIGHT', STYLE_CONSTANTS.WINDOW.HEIGHT);
         data.append('SHELF_OFFSETS', JSON.stringify(
             this.shelfOffsets
         ));
@@ -225,7 +237,7 @@ export default class MainScreen extends Component {
     }
 
     saveToHistory = async (base64_segmented_img, detected_objects, recipes) => {
-        console.warn("-- Saving to history")
+        
         let history  = await ReadDatabase("history");
         if (history == null) {
             history = [];
@@ -246,7 +258,7 @@ export default class MainScreen extends Component {
             recipes: recipes
         });
         let state = await WriteDatabase("history", JSON.stringify(history));
-        console.warn("-- save: " + state)
+        
     }
 
     getNavBarStyle = () => {
@@ -305,7 +317,6 @@ export default class MainScreen extends Component {
                             </Icon.Button>
                             </View>
                         </View>
-                        <Shelves n={3} ref={(shelves) => {this.shelves = shelves; }}/>
                         <CaptureButton onClickMethod={this.capture} />
                     </View>
                 );
@@ -315,11 +326,16 @@ export default class MainScreen extends Component {
 
             case ACTION.PICTURE_PREVIEW:
                 return (
-                    <PicturePreview 
-                        path={this.state.imagePath} 
-                        onSendMethod={this.doSend}
-                        onCancelMethod={this.cancelSend}
-                        loading={false}/>
+                    <View style={{flex:1, width: '100%'}}>
+                        <PicturePreview 
+                            path={this.state.imagePath} 
+                            onSendMethod={this.doSend}
+                            onCancelMethod={this.cancelSend}
+                            loading={false}/>
+                        {this.state.shelfCount ? 
+                            (<Shelves n={this.state.shelfCount} ref={(shelves) => {this.shelves = shelves; }}/>)
+                            : (null)}
+                    </View>
                 );
             
             case ACTION.LOADING:

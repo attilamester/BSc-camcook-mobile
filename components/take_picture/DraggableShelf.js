@@ -37,11 +37,7 @@ export default class DraggableShelf extends Component {
         let offset = STYLE_CONSTANTS.NAV_HEIGHT 
             + (index+1) * this.shelvesDistance 
             + index * shelfHeight;
-
-        // console.log("Window height:" + STYLE_CONSTANTS.WINDOW.HEIGHT);
-        // console.log("Shelf dist:" + this.shelvesDistance)
-        // console.log("Shelf top offset:" + offset);
-        
+                
         this.state = {
             n: n,
             index: index,

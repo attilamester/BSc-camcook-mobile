@@ -146,6 +146,15 @@ export default class RootComponent extends Component {
         });
     }
 
+    shelvesUpdated = () => {
+        this.setState({
+            screen: SCREENS.SETTINGS
+        });
+        this.setState({
+            screen: SCREENS.HOME
+        });
+    }
+
     render() {
         console.log("== Rendering ROOT " + I18n.locale);
         return (
@@ -159,7 +168,7 @@ export default class RootComponent extends Component {
     }
 
     _renderRootDrawer = (activeScreenIndex) => {
-        let _screenProps = {languageUpdate: this.languageUpdate, backToMainFromHistory: this.backToMainFromHistory};
+        let _screenProps = {languageUpdate: this.languageUpdate, backToMainFromHistory: this.backToMainFromHistory, shelvesUpdated: this.shelvesUpdated};
         switch (activeScreenIndex) {
             case SCREENS.HOME: return (
                 (<RootDrawer_main screenProps={Object.assign(_screenProps, {activeIndex: 0})} />)
