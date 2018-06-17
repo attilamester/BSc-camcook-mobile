@@ -3,7 +3,11 @@ export default {
         milk:     "tej",
         cheese:   "sajt",
         butter:   "vaj",
-        yogurt:   "joghurt"
+        yogurt:   "joghurt",
+        broccoli: "brokkoli",
+        apple:    "alma",
+        banana:   "banán",
+        strawberry: "eper"
     },
     languageBindings: {
         hu: "Magyar",

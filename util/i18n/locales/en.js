@@ -3,7 +3,11 @@ export default {
         milk:     "milk",
         cheese:   "cheese",
         butter:   "butter",
-        yogurt:   "yogurt"
+        yogurt:   "yogurt",
+        broccoli: "broccoli",
+        apple:    "apple",
+        banana:   "banana",
+        strawberry: "strawberry"
     },
     languageBindings: {
         hu: "Hungarian",

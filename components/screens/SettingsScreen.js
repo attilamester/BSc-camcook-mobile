@@ -155,6 +155,25 @@ export default class Settings extends Component {
                     )
                 }
 
+                {/* Server IP */}
+                <View style={{width: '100%', justifyContent: "flex-start"}}>
+                    <View style={{flexDirection: 'row'}}>
+                        <Icon name="chevron-right" size={27} color={STYLE_CONSTANTS.MAGIC_RED_COLOR} fontWeight={'bold'}/>
+                        <Text style={STYLES.SETTINGS_LABEL}>{I18n.t('settings.serverURL')}</Text>
+                    </View>
+                    <TextInput
+                        underlineColorAndroid='transparent'
+                        style={{
+                            fontSize: 16,
+                            height: 40,
+                            borderBottomColor: STYLE_CONSTANTS.MAGIC_RED_COLOR, 
+                            borderBottomWidth: 2}}
+                        onChangeText={(text) => this.setState({serverURL: text})}
+                        onEndEditing={this.updateServerURL}
+                        value={this.state.serverURL}
+                    />
+                </View>
+
                 {/* Scraper-site */}
                 {
                     this._renderSetting(
@@ -194,25 +213,6 @@ export default class Settings extends Component {
                         )
                     )
                 }
-
-                {/* Server IP */}
-                <View style={{width: '100%', justifyContent: "flex-start"}}>
-                    <View style={{flexDirection: 'row'}}>
-                        <Icon name="chevron-right" size={27} color={STYLE_CONSTANTS.MAGIC_RED_COLOR} fontWeight={'bold'}/>
-                        <Text style={STYLES.SETTINGS_LABEL}>{I18n.t('settings.serverURL')}</Text>
-                    </View>
-                    <TextInput
-                        underlineColorAndroid='transparent'
-                        style={{
-                            fontSize: 16,
-                            height: 40,
-                            borderBottomColor: STYLE_CONSTANTS.MAGIC_RED_COLOR, 
-                            borderBottomWidth: 2}}
-                        onChangeText={(text) => this.setState({serverURL: text})}
-                        onEndEditing={this.updateServerURL}
-                        value={this.state.serverURL}
-                    />
-                </View>
                 
             </View>
             )}
