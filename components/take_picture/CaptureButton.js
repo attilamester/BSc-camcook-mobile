@@ -8,7 +8,13 @@ import {STYLES,
 export default class CaptureButton extends Component {
     render () {
         return (
-            <View style={{flex: 1, width: '100%', flexDirection: 'row', justifyContent: 'center', position: 'absolute', bottom: 0, 
+            <View style={{flex: 1, 
+                height: STYLE_CONSTANTS.NAV_HEIGHT, 
+                width: '100%', 
+                flexDirection: 'row', 
+                justifyContent: 'center', 
+                alignItems: 'center',
+                position: 'absolute', bottom: 0, 
                 backgroundColor: STYLE_CONSTANTS.MAGIC_BLACK_OVERLAY}}>
                 <Icon.Button
                     underlayColor="transparent"

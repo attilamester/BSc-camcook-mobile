@@ -2,6 +2,7 @@ import React, {Component}   from 'react';
 import {View, Image,
     TouchableOpacity,
     PanResponder,
+    Dimensions,
     Animated}               from 'react-native';
 import {Button, Icon}       from 'react-native-material-ui';
 import I18n                 from '../../util/i18n/i18n';
@@ -13,32 +14,45 @@ let hLineHeight = 5;
 let hLineColor = 'white';
 let vLineColor = 'white';//STYLE_CONSTANTS.MAGIC_RED_COLOR;
 let vLineWidth = 5;
-let vLineHeight = 15;
+let vLineHeight = 10;
 let touchableHeight = 2 * padding + hLineHeight;
 let vLineTopOffset = (touchableHeight - vLineHeight) / 2;
 
-export default class ShelfDraggable extends Component {
+let shelfHeight = (2 * padding + hLineHeight);
+
+export default class DraggableShelf extends Component {
 
     constructor(props) {
         super(props)
         
-        let shelves = this.props.n ? this.props.n : 3;
+        let n = this.props.n;
+        let index = this.props.index;
+
         this.shelvesDistance = 
             (STYLE_CONSTANTS.WINDOW.HEIGHT 
                 - 2 * STYLE_CONSTANTS.NAV_HEIGHT
-                - shelves * (2 * padding + hLineHeight)) /
-            (shelves + 1);
+                - n * shelfHeight) /
+            (n + 1);
         
-        let offsets = [];
-        for (let i = 0; i < shelves; ++i) {
-            offsets.push(STYLE_CONSTANTS.NAV_HEIGHT + (i+1) * this.shelvesDistance);
-        }
+        let offset = STYLE_CONSTANTS.NAV_HEIGHT 
+            + (index+1) * this.shelvesDistance 
+            + index * shelfHeight;
+
+        // console.log("Window height:" + STYLE_CONSTANTS.WINDOW.HEIGHT);
+        // console.log("Shelf dist:" + this.shelvesDistance)
+        // console.log("Shelf top offset:" + offset);
         
         this.state = {
-            shelves: shelves,
-            shelfOffset: offsets,
-            pan: new Animated.ValueXY()
+            n: n,
+            index: index,
+            pan: new Animated.ValueXY({x: 0, y:offset})
         };
+        
+        // At start, relative to root top
+        this.shelfOffset = offset;
+
+        // This will be used to calculate the offset_y of the shelf
+        this.touch_start_offset_y = 0.0;
     }
 
     //  ===================
@@ -52,52 +66,59 @@ export default class ShelfDraggable extends Component {
             onPanResponderGrant: (e, gestureState) => {
                 this.state.pan.setOffset({x: this.state.pan.x._value, y: this.state.pan.y._value});
                 this.state.pan.setValue({x: 0, y: 0});
+
+                this.touch_start_offset_y = e.nativeEvent.pageY;
             },
 
-            onPanResponderMove: Animated.event([
-                null, {dx: this.state.pan.x, dy: this.state.pan.y},
-            ]),
+            onPanResponderMove: (evt, gestureState) => {
+                let movement_dy = evt.nativeEvent.pageY - this.touch_start_offset_y;
+        
+                if (!this.isValidTopOffset(this.shelfOffset + movement_dy)) {
+                    evt.preventDefault();
+                    return;
+                }
+
+                Animated.event([
+                    null, {dy: this.state.pan.y},
+                ])(evt, gestureState);
+
+                this.shelfOffset += movement_dy;
+                this.touch_start_offset_y = evt.nativeEvent.pageY;
+            },
       
-            onPanResponderRelease: (e, {vx, vy}) => {
+            onPanResponderRelease: (evt, {vx, vy}) => {
                 this.state.pan.flattenOffset();
+                // console.log("--offset: " + this.state.pan.y._value)
             }
         });
     }
 
-    render () {
-        return (
-            <View style={{position: 'absolute', width: '100%', height: '100%', alignItems: 'center'}}>
-                {this._renderShelves()}
-            </View>
-        );
-    }
-
-    _renderShelves = () => {
-        let shelves = [];
-        for (let i = 0; i < this.state.shelves; ++i) {
-            shelves.push(this._renderShelf(i));
+    isValidTopOffset = (offset) => {
+        if (offset <= STYLE_CONSTANTS.NAV_HEIGHT) {
+            return false;
         }
-        return shelves;
+
+        if (offset + shelfHeight + 10 >= STYLE_CONSTANTS.WINDOW.HEIGHT - STYLE_CONSTANTS.NAV_HEIGHT) {
+            return false;
+        }
+        return true;
     }
 
-    _renderShelf = (i) => {
+    render () {
 
-        let offsetTop = this.state.shelfOffset[i];
-
-        let pan = this.state.pan;
-        let [translateX, translateY] = [pan.x, pan.y];
+        let [translateX, translateY] = [this.state.pan.x, this.state.pan.y];
         let imageStyle = {transform: [{translateX}, {translateY}]};
-
+        
         return (
-            <Animated.View key={i} style={[{
+            <Animated.View style={[{
+                position: 'absolute',
                 height: touchableHeight, width: '90%',
-                top: offsetTop
+                // top: this.shelfOffset
             }, imageStyle]}
-            onPressIn={(e) => {this.onPressInShelf(e, i)}}
-            onPressOut={(e) => {this.onPressOutShelf(e, i)}}
+            onPressIn={(e) => {this.onPressInShelf(e, this.state.index)}}
+            onPressOut={(e) => {this.onPressOutShelf(e, this.state.index)}}
             {...this._panResponder.panHandlers}
-            >
-                
+            >                
                 {this._renderShelfPadding(padding)}
 
                 {this._renderShelfHL(hLineHeight, hLineColor)}
@@ -124,16 +145,7 @@ export default class ShelfDraggable extends Component {
         <View style={[{position: 'absolute', top: offset, height:height, width:width, backgroundColor:color}, posStyle]}></View>
     )
 
-    //  ===================
-    // Drag events
-    //  ===================
-
-    onPressInShelf = (e, i) => {
-        console.warn("Pressed in: " + i)
-    }
-
-    onPressOutShelf = (e, i) => {
-        console.warn("Pressed out: " + i)
-        console.warn(e.nativeEvent.locationX)
+    getOffset = () => {
+        return this.shelfOffset;
     }
 }

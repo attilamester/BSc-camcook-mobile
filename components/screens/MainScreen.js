@@ -11,7 +11,7 @@ import Camera                       from 'react-native-camera';
 import ImagePicker                  from 'react-native-image-crop-picker';
 import CaptureButton                from '../take_picture/CaptureButton';
 import PicturePreview               from '../take_picture/PicturePreview';
-import ShelfDraggable               from '../take_picture/ShelfDraggable';
+import Shelves                      from '../take_picture/Shelves';
 import ResultView                   from '../recipes/ResultView';
 import Icon                         from 'react-native-vector-icons/MaterialIcons';
 import {STYLES,
@@ -172,7 +172,7 @@ export default class MainScreen extends Component {
             uri: this.state.imagePath,
             type: 'image/jpeg',
             name: 'image.jpg'
-        });
+        });        
         // Alert.alert(this._site);
         fetch(this._site, {
             method: 'post',
@@ -300,7 +300,7 @@ export default class MainScreen extends Component {
                             </Icon.Button>
                             </View>
                         </View>
-                        <ShelfDraggable n={3} />
+                        <Shelves n={3} ref={(shelves) => {this.shelves = shelves; }}/>
                         <CaptureButton onClickMethod={this.capture} />
                     </View>
                 );
