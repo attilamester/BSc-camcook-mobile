@@ -42,15 +42,15 @@ export default class RecipeView extends Component {
         })
     }
 
-    renderRecipeListItem_all = ({item}) => this.renderRecipeListItem({item}, 'add-circle-outline', STYLE_CONSTANTS.MAGIC_RED_COLOR, LIST_ICON_SIZE)
+    renderRecipeListItem_all = ({item}) => this.renderRecipeListItem({item}, 'add-circle-outline', STYLE_CONSTANTS.MAGIC_RED_COLOR, LIST_ICON_SIZE, 'center')
 
-    renderRecipeListItem_missing = ({item}) => this.renderRecipeListItem({item}, 'clear', 'red', LIST_ICON_SIZE)
+    renderRecipeListItem_missing = ({item}) => this.renderRecipeListItem({item}, 'clear', 'red', LIST_ICON_SIZE, 'center')
 
-    renderRecipeListItem_steps = ({item}) => this.renderRecipeListItem({item}, 'chevron-right', STYLE_CONSTANTS.MAGIC_RED_COLOR, LIST_ICON_SIZE)
+    renderRecipeListItem_steps = ({item}) => this.renderRecipeListItem({item}, 'chevron-right', STYLE_CONSTANTS.MAGIC_RED_COLOR, LIST_ICON_SIZE, 'flex-start')
 
-    renderRecipeListItem = ({item}, icon_name, icon_color, icon_size) => {
+    renderRecipeListItem = ({item}, icon_name, icon_color, icon_size, vAlign) => {
         return (
-        <View style={{flex: 1, flexDirection: 'row', justifyContent:'flex-start', alignItems: 'center', paddingRight: LIST_ICON_SIZE}}>
+        <View style={{flex: 1, flexDirection: 'row', justifyContent:'flex-start', alignItems: vAlign, paddingRight: LIST_ICON_SIZE}}>
             <Icon name={icon_name} size={icon_size} color={icon_color} fontWeight={'bold'}/>
             <Text style={[STYLES.BLACK, STYLES.RECIPE_LIST_ITEM]}>            
                 {item.text}

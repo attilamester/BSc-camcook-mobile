@@ -32,7 +32,7 @@ const ACTION = {
     RESULT_ARRIVED: 5,
 };
 
-const REQUEST_TIMEOUT = 300000;
+const REQUEST_TIMEOUT = 30000;
 const SHOWING_DEFAULT_MESSAGE = "Showing results for default scenario."
 
 var previousState = null;
@@ -104,6 +104,7 @@ export default class MainScreen extends Component {
     }
 
     capture = () => {
+        this.shelfOffsets = this.shelves.getOffsets();
         this.camera.capture()
             .then((data) => {
                 
@@ -172,8 +173,12 @@ export default class MainScreen extends Component {
             uri: this.state.imagePath,
             type: 'image/jpeg',
             name: 'image.jpg'
-        });        
-        // Alert.alert(this._site);
+        });
+        console.log("Sending:");
+        console.log(this.shelfOffsets)
+        data.append('SHELF_OFFSETS', JSON.stringify(
+            this.shelfOffsets
+        ));
         fetch(this._site, {
             method: 'post',
             body: data,
