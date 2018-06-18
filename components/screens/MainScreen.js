@@ -21,6 +21,7 @@ import Loading                      from '../util/Loading'
 import {ReadDatabase, WriteDatabase}               from '../../util/Util'
 import {SERVER_URL, CROP_SIZE, UPLOAD_IMAGE_NAME} from '../../util/Config';
 import DEFAULT_RECIPES              from '../../util/default_recipes.json';
+import DATABASE                     from '../../util/database.json';
 import I18n                         from '../../util/i18n/i18n';
 
 const ACTION = {
@@ -55,12 +56,15 @@ export default class MainScreen extends Component {
     }
 
     componentDidMount = () => {
-        this.setState({
-            base64_segmented_img: DEFAULT_RECIPES["base64_segmented_img"],
-            detected_objects: DEFAULT_RECIPES["detected_objects"],
-            recipes: DEFAULT_RECIPES["recipes"],
-            // action: ACTION.RESULT_ARRIVED,
-        });
+        
+        if (this.state.base64_segmented_img == '') {
+            this.setState({
+                base64_segmented_img: DEFAULT_RECIPES["base64_segmented_img"],
+                detected_objects: DEFAULT_RECIPES["detected_objects"],
+                recipes: DEFAULT_RECIPES["recipes"],
+                // action: ACTION.RESULT_ARRIVED,
+            });
+        }
 
         setTimeout(() => {
             if (!this._unmounted) {
@@ -68,7 +72,9 @@ export default class MainScreen extends Component {
             }
         }, 500);
 
-
+        ReadDatabase("recipeCount").then((value) => {
+            this._recipeCount = value == null ? DATABASE.recipeCountMin : value;
+        });
         
         ReadDatabase("serverURL").then((value) => {
             this._site = value;
@@ -156,7 +162,7 @@ export default class MainScreen extends Component {
     }
 
     doSend = () => {
-        this.shelfOffsets = this.shelves.getOffsets();
+        this.shelfOffsets = this.state.shelfCount ? this.shelves.getOffsets() : [];
 
         this.setState({action: ACTION.LOADING});
                 
@@ -188,6 +194,7 @@ export default class MainScreen extends Component {
         console.log("Sending:");
         console.log(this.shelfOffsets)
         data.append('WINDOW_HEIGHT', STYLE_CONSTANTS.WINDOW.HEIGHT);
+        data.append('RECIPE_COUNT', this._recipeCount);
         data.append('SHELF_OFFSETS', JSON.stringify(
             this.shelfOffsets
         ));

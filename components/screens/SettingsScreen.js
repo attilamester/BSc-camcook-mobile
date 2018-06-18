@@ -15,7 +15,6 @@ import {STYLES,
 import {APP_DEFAULT_LANGUAGE, 
     SERVER_URL}                         from '../../util/Config';
 import DATABASE                         from '../../util/database.json';
-import RadioForm                        from 'react-native-simple-radio-button'
 import I18n                             from '../../util/i18n/i18n';
 
 export default class Settings extends Component {
@@ -166,8 +165,8 @@ export default class Settings extends Component {
                         style={{
                             fontSize: 16,
                             height: 40,
-                            borderBottomColor: STYLE_CONSTANTS.MAGIC_RED_COLOR, 
-                            borderBottomWidth: 2}}
+                            
+                            }}
                         onChangeText={(text) => this.setState({serverURL: text})}
                         onEndEditing={this.updateServerURL}
                         value={this.state.serverURL}

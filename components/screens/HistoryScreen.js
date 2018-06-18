@@ -20,6 +20,8 @@ import I18n                             from '../../util/i18n/i18n';
 import HistoryItem                      from '../recipes/HistoryItem';
 import ResultView                       from '../recipes/ResultView';
 
+let MAX_HISTORY_ITEMS = 15;
+
 export default class HistoryScreen extends Component {
 
 
@@ -107,6 +109,15 @@ export default class HistoryScreen extends Component {
                 if (history == null || history.length == 0) {
                     this.displayEmpytHistoryAlert();
                     return;
+                }
+
+                // Check for too long history
+                if (history.length > MAX_HISTORY_ITEMS) {
+                    history.length = MAX_HISTORY_ITEMS;
+                    Alert.alert(I18n.t('history.alertTooMany'), I18n.t('history.messageTooMany'));
+                    if (!WriteDatabase("history", JSON.stringify(history))) {
+                        Alert("Warning", "Could not update history");
+                    }
                 }
                 
                 // At render, first item should show a separator View

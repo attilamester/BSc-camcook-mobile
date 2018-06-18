@@ -52,8 +52,10 @@ export default {
         delete: {
             message: 'Biztos törli?',
             cancel: 'Mégse',
-            ok: 'OK'
-        }
+            ok: 'OK',
+        },
+        alertTooMany: 'Túllépte az előzményekre szabott határt',
+        messageTooMany: 'Megtartjuk a 15 legutolsó előzményt.'
     }
     
 };

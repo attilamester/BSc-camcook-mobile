@@ -53,6 +53,8 @@ export default {
             message: 'Confirm delete?',
             cancel: 'Cancel',
             ok: 'OK'
-        }
+        },
+        alertTooMany: 'Too many history items',
+        messageTooMany: 'We will keep Your last 15 history items.'
     }
 };
