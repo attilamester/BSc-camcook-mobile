@@ -17,7 +17,8 @@ export default {
     drawerLabel: {
         main: "Main page",
         settings: "Settings",
-        history: "History"
+        history: "History",
+        sample: "Sample"
     },
     // Screen specific content
     settings: {

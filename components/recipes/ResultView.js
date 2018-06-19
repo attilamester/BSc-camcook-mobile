@@ -49,11 +49,24 @@ export default class ResultView extends Component {
         let history_modalOptions = ['', I18n.t('segmentationResult.backToHistory')];
         let history_modalActions = [this._modal_returnToHistoryView];
         let history_modalIcons   = ["history"];
-
-        this._modalOptions = this.props.time == 'present' ? present_modalOptions : history_modalOptions;
-        this._modalActions = this.props.time == 'present' ? present_modalActions : history_modalActions;
-        this._modalIcons   = this.props.time == 'present' ? present_modalIcons   : history_modalIcons;
-
+        
+        switch (this.props.time) {
+            case 'present': 
+                this._modalOptions = present_modalOptions;
+                this._modalActions = present_modalActions;
+                this._modalIcons   = present_modalIcons;
+                break;
+            case 'history':
+                this._modalOptions = history_modalOptions;
+                this._modalActions = history_modalActions;
+                this._modalIcons   = history_modalIcons;
+                break;
+            case 'sample':
+                this._modalOptions = [];
+                this._modalActions = [];
+                this._modalIcons   = [];
+                break;
+        }
     }
 
     renderPreviewOrRecipe = ({item}) => (
@@ -76,6 +89,7 @@ export default class ResultView extends Component {
                     renderItem={this.renderPreviewOrRecipe}
                 />
             </View>
+        {(this._modalOptions && this._modalOptions.length > 0) ? (
         <View style={{position: 'absolute', top: 0, right: 0, width: MODAL_WIDTH, zIndex: 200, height: STYLE_CONSTANTS.NAV_HEIGHT}}>
             <View style={{flex: 1, justifyContent: 'center', alignItems: 'flex-end'}}>
                 <Icon.Button
@@ -109,6 +123,7 @@ export default class ResultView extends Component {
                 onSelect={(index, value) => index != 0 ? this._modalActions[index - 1]():null }
             />
         </View>
+        ) : (null)}
         </View>
         );
     };

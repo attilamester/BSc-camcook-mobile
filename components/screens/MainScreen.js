@@ -20,7 +20,6 @@ import NavigationBar                from '../util/NavigationBar'
 import Loading                      from '../util/Loading'
 import {ReadDatabase, WriteDatabase}               from '../../util/Util'
 import {SERVER_URL, CROP_SIZE, UPLOAD_IMAGE_NAME} from '../../util/Config';
-import DEFAULT_RECIPES              from '../../util/default_recipes.json';
 import DATABASE                     from '../../util/database.json';
 import I18n                         from '../../util/i18n/i18n';
 
@@ -34,7 +33,9 @@ const ACTION = {
 };
 
 const REQUEST_TIMEOUT = 30000;
-const SHOWING_DEFAULT_MESSAGE = "Showing results for default scenario."
+const REQUEST_TIMEOUT_MESSAGE = "Request timeout reached";
+const SHOWING_DEFAULT_MESSAGE = "Sample result can be seen from sidebar menu."
+const MAX_HISTORY_ITEMS = 15;
 
 var previousState = null;
 
@@ -53,19 +54,11 @@ export default class MainScreen extends Component {
             delayCameraLoading: true,
             shelfCount: 0
         };
+        this.state.delayCameraLoading = true;
     }
 
     componentDidMount = () => {
         
-        if (this.state.base64_segmented_img == '') {
-            this.setState({
-                base64_segmented_img: DEFAULT_RECIPES["base64_segmented_img"],
-                detected_objects: DEFAULT_RECIPES["detected_objects"],
-                recipes: DEFAULT_RECIPES["recipes"],
-                // action: ACTION.RESULT_ARRIVED,
-            });
-        }
-
         setTimeout(() => {
             if (!this._unmounted) {
                 this.setState({delayCameraLoading: false});
@@ -166,22 +159,18 @@ export default class MainScreen extends Component {
 
         this.setState({action: ACTION.LOADING});
                 
+        this._timeout = setTimeout(this.requestTimeOut, REQUEST_TIMEOUT);
+        this._responseArrived = false;
+        this._fetchRequest();
+    }
+
+    requestTimeOut = () => {
         this._timeout = null;
-
-        let tryRequestServer = new Promise((resolve, reject) => {
-            this._timeout = setTimeout(() => {
-                reject(new Error("Request timeout reached"));
-            }, REQUEST_TIMEOUT);
-
-            this._fetchRequest();
-        });
-        
-        tryRequestServer.catch(error => {
-            this._timeout = null;
-            Alert.alert(error.message, SHOWING_DEFAULT_MESSAGE);
-            // this.saveToHistory(this.state.base64_segmented_img, this.state.detected_objects, this.state.recipes);
-            this.setState({action: ACTION.RESULT_ARRIVED});
-        });
+        if (this._responseArrived) {
+            return;
+        }
+        Alert.alert(REQUEST_TIMEOUT_MESSAGE, SHOWING_DEFAULT_MESSAGE);
+        this.setState({action: ACTION.CAMERA});
     }
 
     _fetchRequest = () => {
@@ -239,7 +228,7 @@ export default class MainScreen extends Component {
             // this.setState({action: ACTION.CAMERA});
             Alert.alert("Network failure", SHOWING_DEFAULT_MESSAGE);
             // this.saveToHistory(this.state.base64_segmented_img, this.state.detected_objects, this.state.recipes);
-            this.setState({action: ACTION.RESULT_ARRIVED});
+            this.setState({action: ACTION.CAMERA});
         });
     }
 
@@ -250,6 +239,12 @@ export default class MainScreen extends Component {
             history = [];
         } else {
             history = JSON.parse(history);
+
+            // Check for too long history
+            if (history.length > MAX_HISTORY_ITEMS) {
+                history.length = MAX_HISTORY_ITEMS;
+                Alert.alert(I18n.t('history.alertTooMany'), I18n.t('history.messageTooMany'));
+            }
         }
         let now = new Date();
         history.unshift({
@@ -358,7 +353,8 @@ export default class MainScreen extends Component {
                 return (<Text style={{ color: 'gray' }}>Something went wrong. Please restart the app.</Text>);
             
             case ACTION.RESULT_ARRIVED:
-                return (<ResultView
+                return this.state.delayCameraLoading ? (<Loading />) :
+                        (<ResultView
                             time={'present'}
                             base64_segmented_img={this.state.base64_segmented_img}
                             detected_objects={this.state.detected_objects}

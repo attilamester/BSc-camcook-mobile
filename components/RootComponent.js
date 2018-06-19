@@ -4,6 +4,7 @@ import { DrawerNavigator }      from 'react-navigation';
 import MainScreen               from './screens/MainScreen';
 import SettingsScreen           from './screens/SettingsScreen'
 import HistoryScreen            from './screens/HistoryScreen'
+import SampleScreen             from './screens/SampleScreen'
 import {
     ResolveLanguage,
     ReadDatabase,
@@ -18,7 +19,7 @@ import {
 import I18n                     from '../util/i18n/i18n';
 import SideBar                  from './util/SideBar';
 
-let screens = ["MainScreen", "SettingsScreen", "HistoryScreen"];
+let screens = ["MainScreen", "SettingsScreen", "HistoryScreen", "SampleScreen"];
 
 function createDrawerNavigatorWithSelectedScreen(activeIndex) {
     return DrawerNavigator(
@@ -34,6 +35,9 @@ function createDrawerNavigatorWithSelectedScreen(activeIndex) {
             },
             HistoryScreen: {
                 screen: HistoryScreen
+            },
+            SampleScreen: {
+                screen: SampleScreen
             }
         },
         {
@@ -63,11 +67,13 @@ function createDrawerNavigatorWithSelectedScreen(activeIndex) {
 const RootDrawer_main     = createDrawerNavigatorWithSelectedScreen(0);
 const RootDrawer_settings = createDrawerNavigatorWithSelectedScreen(1);
 const RootDrawer_history  = createDrawerNavigatorWithSelectedScreen(2);
+const RootDrawer_sample   = createDrawerNavigatorWithSelectedScreen(3);
 
 const SCREENS = {
     HOME: 0,
     SETTINGS: 1,
-    HISTORY: 2
+    HISTORY: 2,
+    SAMPLE: 3
 }
 
 export default class RootComponent extends Component {
@@ -178,6 +184,9 @@ export default class RootComponent extends Component {
             );
             case SCREENS.HISTORY: return (
                 (<RootDrawer_history screenProps={Object.assign(_screenProps, {activeIndex: 2})} />)
+            );
+            case SCREENS.SAMPLE: return (
+                (<RootDrawer_sample screenProps={Object.assign(_screenProps, {activeIndex: 3})} />)
             );
         }
 

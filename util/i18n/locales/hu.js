@@ -17,7 +17,8 @@ export default {
     drawerLabel: {
         main: "Főoldal",
         settings: "Beállítások",
-        history: "Előzmények"
+        history: "Előzmények",
+        sample: "Minta"
     },
     // Screen specific content
     settings: {
