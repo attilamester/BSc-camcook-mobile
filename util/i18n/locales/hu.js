@@ -18,7 +18,8 @@ export default {
         main: "Főoldal",
         settings: "Beállítások",
         history: "Előzmények",
-        sample: "Minta"
+        sample: "Minta",
+        about: "Az alkalmazásról"
     },
     // Screen specific content
     settings: {
@@ -56,7 +57,16 @@ export default {
             ok: 'OK',
         },
         alertTooMany: 'Túllépte az előzményekre szabott határt',
-        messageTooMany: 'Megtartjuk a 15 legutolsó előzményt.'
+        messageTooMany: 'Megtartjuk a 15 legutolsó előzményt.',
+        emptyTitle: "Még nincsenek előzmények",
+        emptyContent: "Az app elmenti a 15 legutolsó előzményt."
+    },
+    about: {
+        project: 'B.Sc. szakdolgozat',
+        dev: 'Szerző',
+        supervisor: 'Témavezető',
+        profTitle: 'egyetemi docens',
+        university: 'Babeș–Bolyai Tudományegyetem, Kolozsvár'
     }
     
 };

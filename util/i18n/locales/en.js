@@ -18,7 +18,8 @@ export default {
         main: "Main page",
         settings: "Settings",
         history: "History",
-        sample: "Sample"
+        sample: "Sample",
+        about: "About"
     },
     // Screen specific content
     settings: {
@@ -56,6 +57,15 @@ export default {
             ok: 'OK'
         },
         alertTooMany: 'Too many history items',
-        messageTooMany: 'We will keep Your last 15 history items.'
+        messageTooMany: 'We will keep Your last 15 history items.',
+        emptyTitle: "Empty history",
+        emptyContent: "Take some photos to create your history. The app will save Your last 15 items."
+    },
+    about: {
+        project: 'B.Sc. licence project',
+        dev: 'Student',
+        supervisor: 'Supervisor teacher',
+        profTitle: 'associate professor',
+        university: 'Babeş-Bolyai University, Cluj-Napoca'
     }
 };

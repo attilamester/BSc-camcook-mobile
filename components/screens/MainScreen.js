@@ -243,7 +243,7 @@ export default class MainScreen extends Component {
             // Check for too long history
             if (history.length > MAX_HISTORY_ITEMS) {
                 history.length = MAX_HISTORY_ITEMS;
-                Alert.alert(I18n.t('history.alertTooMany'), I18n.t('history.messageTooMany'));
+                // Alert.alert(I18n.t('history.alertTooMany'), I18n.t('history.messageTooMany'));
             }
         }
         let now = new Date();

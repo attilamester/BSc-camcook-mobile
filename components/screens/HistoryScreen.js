@@ -41,7 +41,7 @@ export default class HistoryScreen extends Component {
     }
 
     displayEmpytHistoryAlert = () => {
-        Alert.alert("Empty history", "Take some photos to create your history.", 
+        Alert.alert(I18n.t('history.emptyTitle'), I18n.t('history.emptyContent'),
             [
                 {
                     text: 'OK', onPress: () => {
