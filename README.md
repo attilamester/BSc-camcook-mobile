@@ -2,6 +2,7 @@
 
 ## Method 1: Install pregenerated signed apk to device (~5 minutes):
 * Allow installation of apk on device from *Settings &rarr; Security &rarr; Unknown Sources &rarr; Allow installation of apps from unknown sources*
+* Copy one of apk/.apk files to your device, depending on its architecture, and open it
 
 ## Method 2: Build and deploy app locally to physical device (min. 30 minutes)
 
