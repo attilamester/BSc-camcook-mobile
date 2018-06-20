@@ -93,7 +93,7 @@ export default class RootComponent extends Component {
         this.state = {
             locale: I18n.locale,
             // onMainScreen: true,
-            screen: SCREENS.ABOUT
+            screen: SCREENS.HOME
         };
     }
 
