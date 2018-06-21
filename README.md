@@ -13,6 +13,10 @@
     * Android development environment
 
     https://facebook.github.io/react-native/docs/getting-started.html:
+* Install project dependencies:
+```bash
+npm install
+```
 * Deploy app on physically connected device
 
     https://facebook.github.io/react-native/docs/running-on-device.html
